@@ -1,18 +1,19 @@
 "use client";
 
-
-import { useState } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
-  Sparkles, Lightbulb, ArrowRight, TrendingUp, FlaskConical, X, ChevronRight, Zap, Loader2, AlertTriangle
+  Lightbulb, ArrowRight, X, ChevronDown, Loader2, Search, Bookmark, Check, PenLine, Library, RotateCcw, Info,
 } from "lucide-react";
-import { motion } from "framer-motion";
-
+import { motion, AnimatePresence } from "framer-motion";
 
 const GenerateResearchModal = dynamic(() => import("@/components/GenerateResearchModal"), { ssr: false });
-import type { GeneratedData } from "@/components/GenerateResearchModal";
+import type { GeneratedData, GeneratedTopic } from "@/components/GenerateResearchModal";
 import { useEscapeKey } from "@/lib/useEscapeKey";
-
+import { useDialogFocus } from "@/lib/useDialogFocus";
+import { useLibrary } from "@/lib/libraryContext";
 
 /* ─── Types ─────────────────────────────────────────────────── */
 interface Topic {
@@ -25,7 +26,6 @@ interface Topic {
   nextSteps: string[];
 }
 
-
 interface Frontier {
   title: string;
   desc: string;
@@ -37,9 +37,20 @@ interface Frontier {
   nextSteps: string[];
 }
 
+type ResultTopic = GeneratedTopic & { gapType?: string };
 
-/* ─── Data ───────────────────────────────────────────────────── */
-// Colors synced to brand maroon #521118
+interface Results {
+  kind: "area" | "problem" | "gap";
+  heading: string;
+  basis: string;
+  topics: ResultTopic[];
+}
+
+const RESULTS_KEY = "saliksi_topic_results";
+const TOPIC_FOLDER_NAME = "Topic ideas";
+const STARTER_COUNT = 6;
+
+/* ─── Starter data (written by the saLiksi team; figures not yet checked against sources) ─── */
 const phTopics: Topic[] = [
   {
     rank: 1, title: "PUV Modernization Socio-Economic Displacement", tag: "Transport", match: 94,
@@ -246,7 +257,7 @@ const phTopics: Topic[] = [
 
 const researchFrontiers: Frontier[] = [
   {
-    title: "Project NOAH: AI Disaster Resilience", desc: "Award-winning high-resolution flood hazard mapping & forecasting systems.", match: 98, author: "UP RESILIENCE INST.", dark: true,
+    title: "Project NOAH Flood Hazard Maps", desc: "High-resolution flood hazard maps from the UP-led program, now available as open data.", match: 98, author: "UP Resilience Institute", dark: true,
     problem: "Project NOAH (Nationwide Operational Assessment of Hazards) developed LiDAR-derived flood hazard maps covering 18 river basins and 19 cities. Despite decommissioning in 2017, its open datasets remain the most accurate hazard reference for Philippine disaster risk reduction, yet many LGUs lack capacity to use them.",
     opportunity: "Integrating NOAH's flood models with real-time IoT rain gauge networks and AI-driven early warning dissemination via SMS and mobile apps can extend forecast lead times from 6 hours to 72 hours, enabling proactive community evacuation.",
     nextSteps: [
@@ -276,7 +287,7 @@ const researchFrontiers: Frontier[] = [
     ]
   },
   {
-    title: "Mango Defect Detection AI", desc: "Machine vision for automated export-grade Carabao mango sorting.", match: 91, author: "MAPÚA UNIVERSITY", dark: false,
+    title: "Mango Defect Detection AI", desc: "Machine vision for automated export-grade Carabao mango sorting.", match: 91, author: "Mapúa University", dark: false,
     problem: "Philippines exports over 34,000 MT of Carabao mangoes annually, but rejection rates at destination markets in Japan and South Korea reach 12–18% due to cosmetic defects undetected during manual sorting. Each rejected shipment costs exporters PHP 500,000–1.2M in losses and damages bilateral trade relationships.",
     opportunity: "Mapúa University's embedded systems lab has prototyped a conveyor-mounted multispectral vision system achieving 94.3% defect detection accuracy in lab trials. Scaling this to full sorting lines could reduce rejection rates by 80% at a fraction of manual sorting costs.",
     nextSteps: [
@@ -306,7 +317,7 @@ const researchFrontiers: Frontier[] = [
     ]
   },
   {
-    title: "Telehealth Networks in GIDAs", desc: "RxBox implementations improving maternal care in isolated municipalities.", match: 86, author: "UP MANILA / DOST", dark: false,
+    title: "Telehealth Networks in GIDAs", desc: "RxBox implementations improving maternal care in isolated municipalities.", match: 86, author: "UP Manila / DOST", dark: false,
     problem: "Maternal mortality in geographically isolated and disadvantaged areas (GIDAs) remains 3x higher than the national average, primarily due to lack of OB-GYN specialists and diagnostic equipment in rural health units. Routine prenatal check-up rates fall below 30% in many island and highland municipalities.",
     opportunity: "RxBox—a DOST-UPM developed telemedicine device with an embedded diagnostics suite—has been deployed in 350 RHUs. Integrating AI-assisted fetal heart rate interpretation and store-and-forward teleconsultation with PGH maternal specialists can reduce high-risk misclassification errors by 55%.",
     nextSteps: [
@@ -316,7 +327,7 @@ const researchFrontiers: Frontier[] = [
     ]
   },
   {
-    title: "Agri-Blockchain Supply Chain", desc: "Traceability frameworks for fair-trade local coffee and cacao producers.", match: 88, author: "AGRITECH PH", dark: false,
+    title: "Agri-Blockchain Supply Chain", desc: "Traceability frameworks for fair-trade local coffee and cacao producers.", match: 88, author: "AgriTech PH", dark: false,
     problem: "Small-scale Philippine coffee and cacao farmers receive only 8–12% of final retail value due to multi-layer intermediary chains. Buyers in Europe and US demand Farm-to-Cup transparency certifications, which Filipino cooperatives cannot afford through conventional third-party audit processes.",
     opportunity: "Distributed ledger traceability anchored on locally maintained nodes (using Hyperledger Fabric) can automate certification documentation at minimal cost, enabling direct B2B relationships with specialty roasters in Berlin, Tokyo, and New York willing to pay 30–60% premiums for verified provenance.",
     nextSteps: [
@@ -326,7 +337,7 @@ const researchFrontiers: Frontier[] = [
     ]
   },
   {
-    title: "Coral Reef Restoration Tech", desc: "3D-printed biodegradable reef structures to accelerate coral polyps growth.", match: 97, author: "DE LA SALLE UNIVERSITY", dark: true,
+    title: "Coral Reef Restoration Tech", desc: "3D-printed biodegradable reef structures to accelerate coral polyps growth.", match: 97, author: "De La Salle University", dark: true,
     problem: "Philippine coral reefs cover 25,000 km² but 70% are classified as poor to fair condition (SEAFDEC 2023). Traditional coral gardening requires 3–5 years for recruits to reach reproductive size. No local university has validated a scalable, cost-efficient artificial substrate proven in Philippine reef conditions.",
     opportunity: "DLSU's engineering faculty have developed PLA-limestone composite 3D-printed structures with 86% larval settlement rates in controlled tank trials. Scaling production and deploying in Batangas and Cagayan coral triangle sites could restore 2 km² of reef at 70% lower cost than conventional transplantation.",
     nextSteps: [
@@ -338,616 +349,525 @@ const researchFrontiers: Frontier[] = [
 ];
 
 
-/* ─── Helper: is item a Frontier? ────────────────────────────── */
+/* ─── Helpers ────────────────────────────────────────────────── */
 function isFrontier(item: Topic | Frontier): item is Frontier {
   return "author" in item;
 }
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* ─── Popup component ────────────────────────────────────────── */
+/** The notebook text saved to the Library for one topic. */
+function topicToHtml(t: ResultTopic, basis: string) {
+  const parts = [
+    `<h1>${escapeHtml(t.title)}</h1>`,
+    `<p><strong>Field:</strong> ${escapeHtml(t.field)} · <strong>Level:</strong> ${escapeHtml(t.difficulty)}</p>`,
+    `<h2>Problem</h2><p>${escapeHtml(t.problem)}</p>`,
+    `<h2>Research direction</h2><p>${escapeHtml(t.opportunity)}</p>`,
+  ];
+  if (t.resourceLink) parts.push(`<h2>Relies on</h2><p>${escapeHtml(t.resourceLink)}</p>`);
+  if (t.novelty) parts.push(`<h2>Why it may be new</h2><p>${escapeHtml(t.novelty)}</p>`);
+  if (t.nextSteps?.length) parts.push(`<h2>Next steps</h2><ol>${t.nextSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`);
+  parts.push(`<p><em>AI-suggested by the saLiksi Topic Generator (${escapeHtml(basis)}). Check every fact and claim before you use it.</em></p>`);
+  return parts.join("");
+}
+
+const searchHref = (q: string) => `/researcher?q=${encodeURIComponent(q)}`;
+
+const LABEL = "text-xs font-semibold uppercase tracking-[0.12em] text-[#521118]/80";
+
+/* ─── Popup for a starter problem or existing project ────────── */
 function ResearchPopup({
   item,
   onClose,
-  onUseAsTopic,
-  onGenerateGaps,
+  onGenerate,
 }: {
   item: Topic | Frontier;
   onClose: () => void;
-  onUseAsTopic?: () => void;   // for phTopics → opens GenerateResearchModal
-  onGenerateGaps?: () => void; // for frontiers → generate gap topics
+  onGenerate: () => void;
 }) {
   useEscapeKey(true, onClose);
-  const tag = isFrontier(item) ? item.author : item.tag;
-  const isResearchFrontier = isFrontier(item);
-
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(panelRef);
+  const titleId = useId();
+  const frontier = isFrontier(item);
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#2b090d]/55 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-8 md:p-12 max-w-2xl w-full shadow-2xl relative flex flex-col max-h-[90vh] border border-[#2b090d]/10 ring-8 ring-[#e8e4df]/40"
-        onClick={e => e.stopPropagation()}
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="bg-[#fdfcfa] rounded-3xl p-6 md:p-10 max-w-2xl w-full shadow-2xl relative flex flex-col max-h-[90vh] border border-[#2b090d]/10"
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Header row */}
-        <div className="flex items-center justify-between mb-6 flex-shrink-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[11px] font-black uppercase tracking-widest text-[#521118]">
-            <Sparkles size={12} />
-            <span>{tag}</span>
+        <div className="flex items-start justify-between gap-4 mb-5 flex-shrink-0">
+          <div className="min-w-0">
+            <p className={LABEL}>{frontier ? item.author : item.tag}</p>
+            <h2 id={titleId} className="font-serif text-2xl md:text-3xl font-semibold text-[#2b090d] leading-tight mt-2 text-balance">
+              {item.title}
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#521118]/5 hover:bg-[#521118]/10 text-[#521118]/70 hover:text-[#521118] transition-all duration-300"
+            aria-label="Close"
+            className="w-11 h-11 shrink-0 rounded-full grid place-items-center text-[#521118]/70 hover:bg-[#521118]/5 hover:text-[#521118] transition-colors"
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
-
-        {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 pr-1">
-          <h2 className="text-2xl md:text-3xl font-black text-stone-900 mb-2 leading-tight">{item.title}</h2>
-
-          <div className="flex items-center gap-3 mb-8 text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.25em]">
-            <span>Curated Research Data</span>
-          </div>
-
-
-          <div className="space-y-6 text-sm leading-relaxed">
-            <div>
-              <strong className="text-stone-900 block mb-2 text-[11px] font-black uppercase tracking-widest text-[#521118]/70">Problem Statement</strong>
-              <p className="bg-[#521118]/5 p-5 rounded-2xl border border-[#521118]/10 text-stone-700">{item.problem}</p>
-            </div>
-            <div>
-              <strong className="text-stone-900 block mb-2 text-[11px] font-black uppercase tracking-widest text-[#521118]/70">
-                Potential Direction
-              </strong>
-              <p>{item.opportunity}</p>
-            </div>
-            <div className="rounded-2xl bg-[#F9F8F6] p-5">
-              <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-900 mb-4">Recommended Next Steps</h4>
-              <ul className="list-disc pl-4 space-y-2 text-sm">
-                {item.nextSteps.map((s, i) => <li key={i}>{s}</li>)}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-
-        {/* Footer */}
-        <div className="mt-8 flex-shrink-0 flex flex-col gap-4">
-          {isResearchFrontier ? (
-            <>
-              <button
-                onClick={() => { onGenerateGaps?.(); onClose(); }}
-                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
-              >
-                <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                <AlertTriangle size={18} className="transition-transform group-hover:scale-110" /> Find Research Gaps & Improvements
-              </button>
-              <p className="text-center text-[11px] text-stone-600 font-black uppercase tracking-widest">
-                AI will identify key missing elements or areas for improvement
-              </p>
-            </>
-          ) : (
-            <>
-              <button
-                onClick={() => { onUseAsTopic?.(); onClose(); }}
-                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
-              >
-                <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                <Sparkles size={18} className="transition-transform group-hover:scale-110" /> Auto-Generate Topics
-              </button>
-              <p className="text-center text-[11px] text-stone-600 font-black uppercase tracking-widest">
-                AI will instantly generate 5 research topics for this problem
-              </p>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
-/* ─── Frontier card ──────────────────────────────────────────── */
-function FrontierCard({ trend, height, onClick }: { trend: Frontier; height: string; onClick?: () => void }) {
-  const isDark = trend.dark;
-  return (
-    <div
-      onClick={onClick}
-      className={`p-6 md:p-8 rounded-[2.5rem] border transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between group w-full cursor-pointer min-h-[220px] ring-4 ring-transparent hover:ring-[#e8e4df]/30
-       ${isDark
-          ? "bg-[#521118] text-[#e8e4df] border-[#521118] shadow-xl shadow-[#521118]/20"
-          : "bg-white/85 backdrop-blur-md text-stone-800 border-[#2b090d]/10 shadow-sm hover:border-[#521118]/30"
-        }`}
-      style={height !== "auto" ? { minHeight: height } : undefined}
-    >
-      <div>
-        <div className={`w-12 h-12 rounded-2xl mb-6 flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 ${isDark ? "bg-white/10" : "bg-[#521118]/5"}`}>
-          <FlaskConical size={24} className={isDark ? "text-white" : "text-[#521118]"} />
-        </div>
-        <h3 className={`font-black text-xl md:text-2xl mb-3 leading-tight tracking-tight text-balance transition-colors
-         ${isDark ? "text-white" : "text-stone-900 group-hover:text-[#521118]"}`}>
-          {trend.title}
-        </h3>
-        <p className={`text-sm leading-relaxed ${isDark ? "text-white/70" : "text-stone-600"}`}>
-          {trend.desc}
-        </p>
-      </div>
-      <div className={`flex items-center justify-between pt-6 mt-6 border-t font-semibold ${isDark ? "border-white/10" : "border-[#2b090d]/5"}`}>
-        <p className={`text-[11px] md:text-[11px] font-black tracking-[0.2em] uppercase ${isDark ? "text-white/60" : "text-stone-600"} max-w-[60%] truncate`}>
-          {trend.author}
-        </p>
-        <div className={`text-[11px] md:text-[11px] font-black italic uppercase tracking-widest ${isDark ? "text-white/90" : "text-[#521118]"}`}>
-          TOP TIER
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
-/* ─── Generated Results View ───────────────────────────────────── */
-function GeneratedResultsView({
-  data,
-  onClear
-}: {
-  data: GeneratedData;
-  onClear: () => void;
-}) {
-  const [expanded, setExpanded] = useState<number | null>(0);
-  const difficultyColor: Record<string, string> = {
-    Undergraduate: "bg-green-100 text-green-700",
-    Graduate: "bg-amber-100 text-amber-700",
-    Doctoral: "bg-purple-100 text-purple-700"
-  };
-
-
-  return (
-    <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-4 border-b border-[#2b090d]/5 gap-4">
-        <div>
-          <h2 className="text-2xl font-black text-stone-900 mb-1">Generated Research Topics</h2>
-          <p className="text-stone-600 text-sm font-medium">
-            AI-generated for <span className="font-bold text-[#521118]">{data.location.name.split(",")[0]}</span> · {data.fields.length} field{data.fields.length > 1 ? "s" : ""}
+        <div className="overflow-y-auto flex-1 pr-1 space-y-6 text-[15px] leading-relaxed text-stone-700">
+          <p className="flex gap-2 rounded-xl bg-amber-50 border border-amber-200/70 px-4 py-3 text-sm text-amber-900">
+            <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>Starter notes from the saLiksi team. The figures and institution details haven&apos;t been checked against sources, so confirm them before you cite anything.</span>
           </p>
+          <section>
+            <h3 className={`${LABEL} mb-2`}>{frontier ? "What it set out to solve" : "The problem"}</h3>
+            <p className="max-w-[68ch]">{item.problem}</p>
+          </section>
+          <section>
+            <h3 className={`${LABEL} mb-2`}>Possible direction</h3>
+            <p className="max-w-[68ch]">{item.opportunity}</p>
+          </section>
+          <section>
+            <h3 className={`${LABEL} mb-2`}>Where to start</h3>
+            <ul className="list-disc pl-5 space-y-1.5 max-w-[68ch]">
+              {item.nextSteps.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </section>
         </div>
-        <button
-          onClick={onClear}
-          className="text-xs font-bold uppercase tracking-widest text-stone-600 hover:text-stone-700 transition-colors"
-        >
-          Clear Results
-        </button>
-      </div>
 
-
-      <div className="flex flex-col gap-6">
-        {data.topics.map((t, i) => (
-          <div
-            key={i}
-            className={`rounded-3xl border transition-all duration-300 overflow-hidden bg-white ${expanded === i ? "border-[#8B1538] shadow-xl shadow-rose-900/10" : "border-stone-200 hover:border-rose-200"}`}
+        <div className="mt-6 flex-shrink-0 flex flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            onClick={onGenerate}
+            className="flex-1 min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-5 rounded-2xl font-semibold transition-colors flex items-center justify-center gap-2"
           >
-            <button
-              onClick={() => setExpanded(expanded === i ? null : i)}
-              className="w-full flex flex-col md:flex-row items-start gap-4 p-6 text-left hover:bg-rose-50/50 transition-colors"
-            >
-              <div className="flex items-center gap-3 w-full md:w-auto md:flex-col">
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-[#8B1538] text-white" : "bg-stone-100 text-stone-600"}`}>
-                  {i + 1}
-                </span>
-                <div className="md:hidden flex-1" />
-                <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
-              </div>
-
-              <div className="flex-1 min-w-0 w-full">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-white bg-[#8B1538] px-2.5 py-1 rounded-full">{t.field}</span>
-                  <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
-                </div>
-                <h3 className="font-bold text-lg md:text-xl text-stone-900 leading-snug mb-2">{t.title}</h3>
-                <p className={`text-sm text-stone-600 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
-                  {t.problem}
-                </p>
-              </div>
-              <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
-            </button>
-
-
-            {expanded === i && (
-              <div className="px-6 pb-8 md:pl-[88px] space-y-6 border-t border-stone-100 pt-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
-                      <Zap size={12} className="text-amber-500" /> Research Opportunity
-                    </h4>
-                    <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.opportunity}</p>
-                  </div>
-                  <div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
-                      <Sparkles size={12} className="text-amber-500" /> Novelty & Innovation
-                    </h4>
-                    <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.novelty}</p>
-                  </div>
-                </div>
-
-                <div className="bg-[#8B1538]/5 border border-rose-100 rounded-2xl p-5">
-                  <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-3 flex items-center gap-2">
-                    <FlaskConical size={12} /> Local Resource Integrated
-                  </h4>
-                  <p className="text-sm text-stone-700 font-semibold">{t.resourceLink}</p>
-                </div>
-
-
-                <div className="rounded-2xl bg-stone-900 text-white p-6 shadow-xl">
-                  <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-600 mb-4">Recommended Next Steps</h4>
-                  <ul className="space-y-3">
-                    {t.nextSteps.map((s, si) => (
-                      <li key={si} className="flex items-start gap-3 text-sm text-stone-200">
-                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[11px] mt-0.5">{si + 1}</span>
-                        <span className="leading-relaxed">{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
+            <Lightbulb size={18} aria-hidden="true" />
+            {frontier ? "Find gaps in this project" : "Suggest 5 topics for this problem"}
+          </button>
+          <Link
+            href={searchHref(item.title)}
+            className="min-h-12 px-5 rounded-2xl border border-[#521118]/20 text-[#521118] font-semibold hover:bg-[#521118]/5 transition-colors flex items-center justify-center gap-2"
+          >
+            <Search size={17} aria-hidden="true" /> Find sources
+          </Link>
+        </div>
       </div>
     </div>
   );
 }
 
+/* ─── Card for an existing project ───────────────────────────── */
+function FrontierCard({ trend, onClick }: { trend: Frontier; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group text-left p-6 rounded-3xl border border-[#2b090d]/10 bg-white/85 hover:border-[#521118]/35 hover:shadow-lg hover:shadow-[#521118]/5 transition-[border-color,box-shadow] flex flex-col justify-between gap-6 min-h-[200px]"
+    >
+      <span className="block">
+        <span className="block font-serif font-semibold text-xl text-[#2b090d] leading-snug text-balance group-hover:text-[#521118] transition-colors">
+          {trend.title}
+        </span>
+        <span className="block mt-2 text-sm leading-relaxed text-stone-600">{trend.desc}</span>
+      </span>
+      <span className="flex items-center justify-between gap-3 pt-4 border-t border-[#2b090d]/5 text-sm">
+        <span className="text-stone-600 truncate">{trend.author}</span>
+        <span className="shrink-0 inline-flex items-center gap-1 font-semibold text-[#521118]">
+          Find gaps <ArrowRight size={15} aria-hidden="true" className="motion-safe:group-hover:translate-x-0.5 transition-transform" />
+        </span>
+      </span>
+    </button>
+  );
+}
 
-/* ─── Gap Results View ───────────────────────────────────────── */
-function GapResultsView({
-  basedOn,
-  topics,
+/* ─── Results ────────────────────────────────────────────────── */
+function TopicResults({
+  results,
+  savedTitles,
+  onSave,
+  onWrite,
   onClear,
 }: {
-  basedOn: Frontier;
-  topics: GeneratedData["topics"];
+  results: Results;
+  savedTitles: Map<string, unknown>;
+  onSave: (t: ResultTopic) => void;
+  onWrite: (t: ResultTopic) => void;
   onClear: () => void;
 }) {
   const [expanded, setExpanded] = useState<number | null>(0);
-  const difficultyColor: Record<string, string> = {
-    Undergraduate: "bg-green-100 text-green-700",
-    Graduate: "bg-amber-100 text-amber-700",
-    Doctoral: "bg-purple-100 text-purple-700"
-  };
-  const gapTypeColor: Record<string, string> = {
-    Methodological: "bg-blue-100 text-blue-700",
-    Geographic: "bg-teal-100 text-teal-700",
-    Population: "bg-orange-100 text-orange-700",
-    Temporal: "bg-indigo-100 text-indigo-700",
-    Scalability: "bg-violet-100 text-violet-700",
-    Policy: "bg-rose-100 text-rose-700",
-  };
-
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: false });
+  }, []);
 
   return (
-    <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-4 border-b border-[#2b090d]/5 gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black uppercase tracking-widest text-amber-700 mb-3 leading-none">
-            <AlertTriangle size={12} /> Research Gaps Found
-          </div>
-          <h2 className="text-2xl font-black text-stone-900 mb-1">Gaps & Improvements</h2>
-          <p className="text-stone-600 text-sm font-medium">
-            Based on: <span className="font-bold text-[#521118]">{basedOn.title}</span>
+    <section className="w-full" aria-labelledby="results-heading">
+      <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-6 pb-4 border-b border-[#2b090d]/10 gap-4">
+        <div className="min-w-0">
+          <h2 id="results-heading" ref={headingRef} tabIndex={-1} className="font-serif text-3xl font-semibold text-[#2b090d] outline-none">
+            {results.heading}
+          </h2>
+          <p className="text-stone-600 text-sm mt-1">
+            {results.basis}
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 text-sm text-amber-900 bg-amber-50 border border-amber-200/70 rounded-lg px-3 py-1.5">
+            <Info size={15} aria-hidden="true" /> AI-suggested. Check every fact and claim before using a topic.
           </p>
         </div>
         <button
+          type="button"
           onClick={onClear}
-          className="text-[11px] font-black uppercase tracking-[0.2em] text-stone-600 hover:text-[#521118] transition-colors"
+          className="min-h-11 px-4 rounded-xl text-sm font-semibold text-stone-600 hover:text-[#521118] hover:bg-[#521118]/5 transition-colors"
         >
-          Clear Results
+          Clear results
         </button>
       </div>
 
-
-      <div className="flex flex-col gap-6">
-        {topics.map((t, i) => (
-          <div
-            key={i}
-            className={`rounded-[2rem] border transition-all duration-500 overflow-hidden bg-white/85 backdrop-blur-md ${expanded === i ? "border-amber-400 shadow-xl shadow-amber-900/10 ring-4 ring-amber-400/10" : "border-[#2b090d]/10 hover:border-amber-200"
-              }`}
-          >
-            <button
-              onClick={() => setExpanded(expanded === i ? null : i)}
-              className="w-full flex flex-col md:flex-row items-start gap-4 p-6 text-left hover:bg-amber-50/30 transition-colors"
+      <ol className="flex flex-col gap-4">
+        {results.topics.map((t, i) => {
+          const open = expanded === i;
+          const saved = savedTitles.has(t.title);
+          const panelId = `topic-panel-${i}`;
+          return (
+            <li
+              key={i}
+              className={`rounded-3xl border bg-white/90 transition-[border-color,box-shadow] ${open ? "border-[#521118]/40 shadow-lg shadow-[#521118]/5" : "border-[#2b090d]/10 hover:border-[#521118]/25"}`}
             >
-              <div className="flex items-center gap-3 w-full md:w-auto md:flex-col">
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-amber-500 text-white" : "bg-stone-100 text-stone-600"
-                  }`}>
+              <button
+                type="button"
+                onClick={() => setExpanded(open ? null : i)}
+                aria-expanded={open}
+                aria-controls={panelId}
+                className="w-full flex items-start gap-4 p-5 md:p-6 text-left rounded-3xl"
+              >
+                <span aria-hidden="true" className={`w-9 h-9 rounded-full grid place-items-center text-sm font-semibold shrink-0 ${open ? "bg-[#521118] text-[#f5f2ed]" : "bg-[#521118]/5 text-[#521118]"}`}>
                   {i + 1}
                 </span>
-                <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
-              </div>
-              <div className="flex-1 min-w-0 w-full">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-white bg-amber-500 px-2.5 py-1 rounded-full">{t.field}</span>
-                  <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
-                  {(t as any).gapType && (
-                    <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${gapTypeColor[(t as any).gapType] || "bg-stone-100 text-stone-600"}`}>
-                      {(t as any).gapType} Gap
-                    </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-serif font-semibold text-lg md:text-xl text-[#2b090d] leading-snug">{t.title}</span>
+                  <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-stone-600">
+                    <span>{t.field}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{t.difficulty}</span>
+                    {t.gapType && (<><span aria-hidden="true">·</span><span>{t.gapType} gap</span></>)}
+                  </span>
+                  {!open && <span className="block mt-2 text-sm text-stone-600 leading-relaxed line-clamp-2">{t.problem}</span>}
+                </span>
+                <ChevronDown size={20} aria-hidden="true" className={`shrink-0 mt-1 text-stone-500 transition-transform ${open ? "rotate-180" : ""}`} />
+              </button>
+
+              {open && (
+                <div id={panelId} className="px-5 md:px-6 pb-6 md:pl-[76px] space-y-5 text-[15px] leading-relaxed text-stone-700">
+                  <section>
+                    <h3 className={`${LABEL} mb-1.5`}>{results.kind === "gap" ? "The gap it fills" : "The problem"}</h3>
+                    <p>{t.problem}</p>
+                  </section>
+                  <section>
+                    <h3 className={`${LABEL} mb-1.5`}>Research direction</h3>
+                    <p>{t.opportunity}</p>
+                  </section>
+                  {t.resourceLink && (
+                    <section>
+                      <h3 className={`${LABEL} mb-1.5`}>Relies on</h3>
+                      <p>{t.resourceLink}</p>
+                    </section>
                   )}
-                </div>
-                <h3 className="font-bold text-lg md:text-xl text-stone-900 leading-snug mb-2">{t.title}</h3>
-                <p className={`text-sm text-stone-600 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
-                  {t.problem}
-                </p>
-              </div>
-              <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
-            </button>
-
-
-            {expanded === i && (
-              <div className="px-6 pb-8 md:pl-[88px] space-y-6 border-t border-stone-100 pt-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-amber-600 mb-2 flex items-center gap-2">
-                      <AlertTriangle size={12} /> Gap This Fills
-                    </h4>
-                    <p className="text-sm text-stone-700 leading-relaxed bg-amber-50 p-4 rounded-2xl border border-amber-100 h-full">{t.problem}</p>
+                  {t.novelty && (
+                    <section>
+                      <h3 className={`${LABEL} mb-1.5`}>{results.kind === "gap" ? "How it differs from the original" : "Why it may be new"}</h3>
+                      <p>{t.novelty}</p>
+                      <p className="mt-1.5 text-sm text-stone-600">This is the AI&apos;s claim. Use Find sources to check whether it has been studied.</p>
+                    </section>
+                  )}
+                  {t.nextSteps?.length > 0 && (
+                    <section>
+                      <h3 className={`${LABEL} mb-1.5`}>Next steps</h3>
+                      <ol className="list-decimal pl-5 space-y-1">
+                        {t.nextSteps.map((s, si) => <li key={si}>{s}</li>)}
+                      </ol>
+                    </section>
+                  )}
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onSave(t)}
+                      disabled={saved}
+                      className="min-h-11 px-4 rounded-xl bg-[#521118] text-[#f5f2ed] font-semibold hover:bg-[#2b090d] disabled:bg-[#521118]/10 disabled:text-[#521118] transition-colors inline-flex items-center gap-2"
+                    >
+                      {saved ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}
+                      {saved ? "Saved to Library" : "Save to Library"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onWrite(t)}
+                      className="min-h-11 px-4 rounded-xl border border-[#521118]/20 text-[#521118] font-semibold hover:bg-[#521118]/5 transition-colors inline-flex items-center gap-2"
+                    >
+                      <PenLine size={17} aria-hidden="true" /> Start in Writer
+                    </button>
+                    <Link
+                      href={searchHref(t.title)}
+                      className="min-h-11 px-4 rounded-xl border border-[#521118]/20 text-[#521118] font-semibold hover:bg-[#521118]/5 transition-colors inline-flex items-center gap-2"
+                    >
+                      <Search size={17} aria-hidden="true" /> Find sources
+                    </Link>
                   </div>
-                  <div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
-                      <Sparkles size={12} /> Proposed Direction
-                    </h4>
-                    <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.opportunity}</p>
-                  </div>
                 </div>
-                <div>
-                  <h4 className="text-[11px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
-                    <Zap size={12} /> How It Differs from the Existing Study
-                  </h4>
-                  <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100">{t.novelty}</p>
-                </div>
-                <div className="rounded-2xl bg-stone-900 text-white p-6 shadow-xl">
-                  <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-600 mb-4">Recommended Next Steps</h4>
-                  <ul className="space-y-3">
-                    {t.nextSteps.map((s, si) => (
-                      <li key={si} className="flex items-start gap-3 text-sm text-stone-200">
-                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[11px] mt-0.5">{si + 1}</span>
-                        <span className="leading-relaxed">{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
+type ToastState =
+  | { kind: "saved"; notebookId: string; folderId: string }
+  | { kind: "cleared"; previous: Results };
 
 /* ─── Main page ──────────────────────────────────────────────── */
 export default function TopicGenerator() {
+  const router = useRouter();
+  const { folders, addFolder, addNotebook, editNotebook } = useLibrary();
   const [selectedItem, setSelectedItem] = useState<Topic | Frontier | null>(null);
   const [showGenerator, setShowGenerator] = useState(false);
-  const [generatedData, setGeneratedData] = useState<GeneratedData | null>(null);
-  const [gapData, setGapData] = useState<{ basedOn: Frontier; topics: GeneratedData["topics"] } | null>(null);
-  const [generatingGaps, setGeneratingGaps] = useState(false);
-  const [gapError, setGapError] = useState("");
-  const [generatingProblem, setGeneratingProblem] = useState(false);
-  const [problemError, setProblemError] = useState("");
+  const [results, setResults] = useState<Results | null>(null);
+  const [loading, setLoading] = useState<null | "problem" | "gap">(null);
+  const [error, setError] = useState<{ message: string; retry: () => void } | null>(null);
+  const [tagFilter, setTagFilter] = useState<string>("All");
+  const [showAll, setShowAll] = useState(false);
+  const [savedTitles, setSavedTitles] = useState<Map<string, { folderId: string; notebookId: string }>>(new Map());
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const toastTimer = useRef<NodeJS.Timeout | null>(null);
+  const loadingRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(loadingRef, loading !== null);
 
-
-  const handleGenerateProblemTopics = async (topic: Topic) => {
-    setGeneratingProblem(true);
-    setProblemError("");
-    setGeneratedData(null);
+  // Bring back the last results after a refresh or a trip to another page.
+  useEffect(() => {
     try {
-      const res = await fetch("/api/generate-problem-topics", {
+      const raw = localStorage.getItem(RESULTS_KEY);
+      if (raw) setResults(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (results) localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
+      else localStorage.removeItem(RESULTS_KEY);
+    } catch {}
+  }, [results]);
+
+  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
+
+  const showToast = (t: ToastState) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast(t);
+    toastTimer.current = setTimeout(() => setToast(null), 8000);
+  };
+
+  const tags = ["All", ...Array.from(new Set(phTopics.map((t) => t.tag)))];
+  const filtered = tagFilter === "All" ? phTopics : phTopics.filter((t) => t.tag === tagFilter);
+  const visible = showAll || tagFilter !== "All" ? filtered : filtered.slice(0, STARTER_COUNT);
+
+  const request = async (
+    kind: "problem" | "gap",
+    url: string,
+    body: unknown,
+    toResults: (topics: ResultTopic[]) => Results
+  ) => {
+    const run = () => request(kind, url, body, toResults);
+    setLoading(kind);
+    setError(null);
+    try {
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(topic),
+        body: JSON.stringify(body),
       });
       const data = await res.json();
-      if (data.topics) {
-        setGeneratedData({
-          topics: data.topics,
-          location: { name: "Local Priority Problem", lat: 0, lng: 0, problems: [], resources: [] },
-          fields: [topic.tag]
-        });
+      if (data.topics?.length) {
+        setResults(toResults(data.topics));
+        window.scrollTo({ top: 0 });
       } else {
-        setProblemError(data.error || "Failed to generate topics.");
+        setError({ message: "We couldn't come up with topics this time.", retry: run });
       }
     } catch {
-      setProblemError("Network error. Please try again.");
+      setError({ message: "We couldn't reach the topic service. Check your connection.", retry: run });
     } finally {
-      setGeneratingProblem(false);
+      setLoading(null);
     }
   };
 
+  const generateForProblem = (topic: Topic) =>
+    request("problem", "/api/generate-problem-topics", { ...topic, level: "Undergraduate" }, (topics) => ({
+      kind: "problem",
+      heading: "Topics for this problem",
+      basis: `Based on: ${topic.title}`,
+      topics,
+    }));
 
-  const handleGenerateGaps = async (frontier: Frontier) => {
-    setGeneratingGaps(true);
-    setGapError("");
-    setGapData(null);
-    try {
-      const res = await fetch("/api/generate-gap-topics", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: frontier.title,
-          author: frontier.author,
-          problem: frontier.problem,
-          opportunity: frontier.opportunity,
-        }),
-      });
-      const data = await res.json();
-      if (data.topics) {
-        setGapData({ basedOn: frontier, topics: data.topics });
-      } else {
-        setGapError(data.error || "Failed to generate gap topics.");
-      }
-    } catch {
-      setGapError("Network error. Please try again.");
-    } finally {
-      setGeneratingGaps(false);
-    }
+  const generateGaps = (f: Frontier) =>
+    request(
+      "gap",
+      "/api/generate-gap-topics",
+      { title: f.title, author: f.author, problem: f.problem, opportunity: f.opportunity, level: "Undergraduate" },
+      (topics) => ({ kind: "gap", heading: "Gaps you could study", basis: `Based on: ${f.title}`, topics })
+    );
+
+  const saveTopic = (t: ResultTopic) => {
+    if (!results) return null;
+    const already = savedTitles.get(t.title);
+    if (already) return already;
+    const existing = folders.find((f) => f.name === TOPIC_FOLDER_NAME);
+    const folderId = existing ? existing.id : addFolder(TOPIC_FOLDER_NAME);
+    const notebookId = addNotebook(folderId, t.title);
+    editNotebook(folderId, notebookId, { content: topicToHtml(t, results.basis) });
+    const ids = { folderId, notebookId };
+    setSavedTitles((prev) => new Map(prev).set(t.title, ids));
+    return ids;
   };
 
+  const handleSave = (t: ResultTopic) => {
+    const ids = saveTopic(t);
+    if (ids) showToast({ kind: "saved", ...ids });
+  };
+
+  const handleWrite = (t: ResultTopic) => {
+    const ids = saveTopic(t);
+    if (ids) router.push(`/writer?folderId=${ids.folderId}&notebookId=${ids.notebookId}`);
+  };
+
+  const handleClear = () => {
+    if (!results) return;
+    showToast({ kind: "cleared", previous: results });
+    setResults(null);
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
       className="flex-1 w-full text-stone-800 flex flex-col"
     >
-      <div className="w-full flex flex-col gap-14 p-6 md:p-14 md:px-20 pb-32">
-
-
+      <div className="w-full max-w-6xl mx-auto flex flex-col gap-12 p-6 md:p-12 pb-32">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="w-full flex flex-col xl:flex-row justify-between items-start xl:items-end gap-8 pt-4">
+        <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pt-2">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 text-[11px] font-black uppercase tracking-[0.2em] text-[#521118] mb-6">
-              <Sparkles size={12} /> Research Synthesis
-            </div>
-            <div className="w-fit mr-auto text-left">
-              <h1 className="page-title mb-3">Topic Generator</h1>
-              <p className="w-full text-base font-semibold italic text-[#521118]/80 leading-tight" style={{ textAlign: 'justify', textAlignLast: 'justify' }}>
-                synthesize global innovations with local problems
-              </p>
-            </div>
+            <h1 className="page-title mb-3">Topic Generator</h1>
+            <p className="text-base md:text-lg text-stone-600 max-w-[52ch]">
+              Find a thesis topic that fits your field and the problems in your community.
+            </p>
           </div>
-
-
           <button
+            type="button"
             onClick={() => setShowGenerator(true)}
-            className="group relative self-start xl:self-auto bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] px-8 py-4 rounded-2xl font-bold shadow-2xl shadow-[#521118]/20 transition-all duration-300 flex items-center gap-4 overflow-hidden active:scale-95">
-            <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-            <Lightbulb size={24} className="text-amber-300 transition-transform group-hover:scale-110" />
-            <span className="whitespace-nowrap uppercase tracking-widest text-xs font-black">Generate New Research</span>
-            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            className="self-start lg:self-auto min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-6 rounded-2xl font-semibold shadow-lg shadow-[#521118]/15 transition-colors flex items-center gap-3"
+          >
+            <Lightbulb size={20} className="text-[#f2c879]" aria-hidden="true" />
+            Suggest topics for my area
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
 
-
-        {/* Loading overlay for problem/gap generation */}
-        {(generatingGaps || generatingProblem) && (
-          <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2b090d]/60 backdrop-blur-md">
-            <div className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-12 flex flex-col items-center gap-6 shadow-2xl border border-[#2b090d]/10 ring-8 ring-[#e8e4df]/40">
-              <div className="relative">
-                <div className="absolute inset-0 bg-[#521118]/20 blur-xl rounded-full scale-150 animate-pulse" />
-                <Loader2 size={48} className="text-[#521118] animate-spin relative" />
-              </div>
-              <div className="text-center">
-                <p className="font-black text-xl text-stone-900 mb-1">
-                  {generatingGaps ? "Finding Research Gaps" : "Synthesizing Topics"}
-                </p>
-                <p className="text-xs font-black text-[#521118]/70 uppercase tracking-widest">
-                  {generatingGaps ? "Analyzing domain limitations" : "Creating local solutions"}
-                </p>
-              </div>
-            </div>
+        {error && (
+          <div role="alert" className="flex flex-wrap items-center gap-3 bg-red-50 border border-red-200 rounded-2xl px-5 py-4">
+            <p className="text-red-800 text-sm font-medium flex-1 min-w-[12rem]">{error.message}</p>
+            <button
+              type="button"
+              onClick={error.retry}
+              className="min-h-10 px-4 rounded-xl bg-white border border-red-200 text-red-800 text-sm font-semibold hover:bg-red-100 inline-flex items-center gap-2"
+            >
+              <RotateCcw size={15} aria-hidden="true" /> Try again
+            </button>
           </div>
         )}
 
-
-        {(gapError || problemError) && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mb-6">
-            <p className="text-red-600 text-sm font-semibold">{gapError || problemError}</p>
-          </div>
-        )}
-
-
-        {gapData ? (
-          <GapResultsView basedOn={gapData.basedOn} topics={gapData.topics} onClear={() => setGapData(null)} />
-        ) : generatedData ? (
-          <GeneratedResultsView data={generatedData} onClear={() => setGeneratedData(null)} />
+        {results ? (
+          <TopicResults
+            key={results.basis + results.topics[0]?.title}
+            results={results}
+            savedTitles={savedTitles}
+            onSave={handleSave}
+            onWrite={handleWrite}
+            onClear={handleClear}
+          />
         ) : (
           <>
-            {/* ── Local Priority Watch — looping marquee row ─────── */}
-            <section className="w-full min-w-0">
-              <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#2b090d]/5 pb-4 mb-8 gap-4">
-                <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118] flex items-center gap-3">
-                  <TrendingUp size={16} aria-hidden="true" /> Local Priority Watch (Top 20)
+            {/* ── Starter problems ─────────────────────────────── */}
+            <section className="w-full min-w-0" aria-labelledby="starter-heading">
+              <div className="border-b border-[#2b090d]/10 pb-4 mb-6">
+                <h2 id="starter-heading" className="font-serif text-2xl md:text-3xl font-semibold text-[#2b090d]">
+                  Start from a local problem
                 </h2>
-                <span className="text-[11px] font-black text-stone-600 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
-                  Curated from DA, DOST & DENR Priority Lists
-                </span>
+                <p className="text-sm text-stone-600 mt-1 max-w-[70ch]">
+                  {phTopics.length} problems collected by the saLiksi team. Open one to read more, then let saLiksi suggest topics for it. Check the figures before citing them.
+                </p>
               </div>
 
+              <div role="group" aria-label="Filter by area" className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-2 mb-5 -mx-1 px-1">
+                {tags.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={tagFilter === tag}
+                    onClick={() => setTagFilter(tag)}
+                    className={`shrink-0 min-h-10 px-4 rounded-full text-sm font-semibold border transition-colors ${tagFilter === tag ? "bg-[#521118] border-[#521118] text-[#f5f2ed]" : "bg-white/70 border-[#2b090d]/10 text-stone-700 hover:border-[#521118]/30"}`}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
 
-              {/* Marquee container — breaking out of padding to feel "full screen" */}
-              <div className="marquee-viewport relative -mx-6 md:-mx-14 lg:-mx-20">
-                {/* Fade edges */}
-                <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-r from-[#FAF8F5] to-transparent" />
-                <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-l from-[#FAF8F5] to-transparent" />
-
-
-                <div
-                  className="flex gap-5 marquee-track"
-                  style={{ width: "max-content" }}
-                >
-                  {/* Rendered twice for a seamless loop. The second copy is hidden from keyboards and
-                      screen readers, so each topic is reachable exactly once. */}
-                  {[...phTopics, ...phTopics].map((topic, idx) => {
-                    const isClone = idx >= phTopics.length;
-                    return (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {visible.map((topic) => (
+                  <li key={topic.title}>
                     <button
                       type="button"
-                      key={idx}
                       onClick={() => setSelectedItem(topic)}
-                      aria-hidden={isClone || undefined}
-                      tabIndex={isClone ? -1 : undefined}
-                      className="text-left bg-white/85 backdrop-blur-md border border-[#2b090d]/10 p-6 rounded-[2.5rem] transition-all duration-500 hover:-translate-y-2 hover:border-[#521118]/30 hover:shadow-2xl hover:shadow-[#521118]/10 group flex flex-col justify-between cursor-pointer flex-shrink-0 ring-4 ring-transparent hover:ring-[#e8e4df]/30"
-                      style={{ width: "240px", minHeight: "200px" }}
+                      className="group w-full h-full text-left bg-white/85 border border-[#2b090d]/10 p-5 rounded-3xl hover:border-[#521118]/35 hover:shadow-lg hover:shadow-[#521118]/5 transition-[border-color,box-shadow] flex flex-col gap-3"
                     >
-                      <span className="block">
-                        <span className="flex justify-between items-start mb-4">
-                          <span className="w-8 h-8 rounded-full bg-stone-100 border border-[#2b090d]/5 flex items-center justify-center text-[11px] font-black text-stone-600 group-hover:bg-[#521118] group-hover:text-[#e8e4df] group-hover:border-[#521118] transition-all duration-500 shrink-0">
-                            {topic.rank.toString().padStart(2, '0')}
-                          </span>
-                          <span className="text-[11px] font-black uppercase text-[#521118]/70 tracking-widest text-right ml-2 leading-tight drop-shadow-sm">{topic.tag}</span>
-                        </span>
-                        <span className="block font-bold text-[15px] text-stone-900 mb-4 leading-[1.3] group-hover:text-[#521118] line-clamp-3 transition-colors duration-300">
-                          {topic.title}
-                        </span>
+                      <span className={LABEL}>{topic.tag}</span>
+                      <span className="font-serif font-semibold text-lg text-[#2b090d] leading-snug text-balance group-hover:text-[#521118] transition-colors">
+                        {topic.title}
                       </span>
-                      <span className="flex items-center justify-between pt-4 border-t border-[#2b090d]/5">
-                        <span className="text-[11px] font-black tracking-widest text-stone-600 uppercase">PRIORITY</span>
-                        <span className="flex items-center gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#521118] animate-pulse" />
-                          <span className="text-[11px] font-black text-[#521118] tracking-widest uppercase">CRITICAL</span>
-                        </span>
-                      </span>
+                      <span className="text-sm text-stone-600 leading-relaxed line-clamp-2">{topic.problem}</span>
                     </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  </li>
+                ))}
+              </ul>
+
+              {tagFilter === "All" && filtered.length > STARTER_COUNT && (
+                <button
+                  type="button"
+                  onClick={() => setShowAll((v) => !v)}
+                  aria-expanded={showAll}
+                  className="mt-5 min-h-11 px-5 rounded-xl border border-[#521118]/20 text-[#521118] font-semibold hover:bg-[#521118]/5 transition-colors inline-flex items-center gap-2"
+                >
+                  {showAll ? "Show fewer" : `Show all ${filtered.length}`}
+                  <ChevronDown size={17} aria-hidden="true" className={showAll ? "rotate-180" : ""} />
+                </button>
+              )}
             </section>
 
-
-            {/* ── Global & Local Frontiers ────────────────────────── */}
-            <section className="space-y-8 pb-20 w-full">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b090d]/5 pb-4 mb-8">
-                <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118]/70">Global & Local Frontiers (Award-Winning)</h2>
-                <span className="text-[11px] font-black text-stone-600 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
-                  Published Academic Literature Seed Data
-                </span>
+            {/* ── Existing projects ───────────────────────────── */}
+            <section className="w-full" aria-labelledby="projects-heading">
+              <div className="border-b border-[#2b090d]/10 pb-4 mb-6">
+                <h2 id="projects-heading" className="font-serif text-2xl md:text-3xl font-semibold text-[#2b090d]">
+                  Build on an existing project
+                </h2>
+                <p className="text-sm text-stone-600 mt-1 max-w-[70ch]">
+                  Philippine research projects you can extend. saLiksi suggests what each one leaves out, so the gap becomes your topic.
+                </p>
               </div>
-
-
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                {researchFrontiers.map((frontier, idx) => (
-                  <FrontierCard
-                    key={idx}
-                    onClick={() => setSelectedItem(frontier)}
-                    trend={frontier}
-                    height="auto"
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {researchFrontiers.map((frontier) => (
+                  <FrontierCard key={frontier.title} trend={frontier} onClick={() => setSelectedItem(frontier)} />
                 ))}
               </div>
             </section>
@@ -955,61 +875,103 @@ export default function TopicGenerator() {
         )}
       </div>
 
+      {/* Waiting for topics */}
+      {loading && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#2b090d]/55 backdrop-blur-sm">
+          <div
+            ref={loadingRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="loading-title"
+            tabIndex={-1}
+            className="bg-[#fdfcfa] rounded-3xl px-10 py-10 flex flex-col items-center gap-5 shadow-2xl border border-[#2b090d]/10 outline-none"
+          >
+            <Loader2 size={40} className="text-[#521118] animate-spin" aria-hidden="true" />
+            <div className="text-center" role="status">
+              <p id="loading-title" className="font-serif font-semibold text-xl text-[#2b090d]">
+                {loading === "gap" ? "Looking for gaps…" : "Suggesting topics…"}
+              </p>
+              <p className="text-sm text-stone-600 mt-1">This usually takes 10 to 20 seconds.</p>
+            </div>
+          </div>
+        </div>
+      )}
 
-      {/* ── Popup ──────────────────────────────────────────────── */}
       {selectedItem && (
         <ResearchPopup
           item={selectedItem}
           onClose={() => setSelectedItem(null)}
-          onUseAsTopic={() => {
-            if (!isFrontier(selectedItem)) {
-              setSelectedItem(null);
-              handleGenerateProblemTopics(selectedItem);
-            }
-          }}
-          onGenerateGaps={() => {
-            if (isFrontier(selectedItem)) {
-              setSelectedItem(null);
-              handleGenerateGaps(selectedItem);
-            }
+          onGenerate={() => {
+            const item = selectedItem;
+            setSelectedItem(null);
+            if (isFrontier(item)) generateGaps(item);
+            else generateForProblem(item);
           }}
         />
       )}
 
-
-      {/* ── Generate Research Modal ──────────────────────────────── */}
       {showGenerator && (
         <GenerateResearchModal
           onClose={() => setShowGenerator(false)}
-          onComplete={(data) => {
-            setGeneratedData(data);
+          onComplete={(data: GeneratedData) => {
+            setResults({
+              kind: "area",
+              heading: "Topics for your area",
+              basis: `For ${data.location.name.split(",")[0]} · ${data.fieldLabels.join(", ")}`,
+              topics: data.topics,
+            });
             setShowGenerator(false);
+            window.scrollTo({ top: 0 });
           }}
         />
       )}
 
-
-      {/* ── Marquee keyframe ────────────────────────────────────── */}
-      <style>{`
-       @keyframes marquee {
-         0%   { transform: translateX(0); }
-         100% { transform: translateX(-50%); }
-       }
-       .marquee-track {
-         animation: marquee 40s linear infinite;
-       }
-       /* Pause while hovered or while a card has keyboard focus, so it can be read and clicked. */
-       .marquee-track:hover,
-       .marquee-track:focus-within {
-         animation-play-state: paused;
-       }
-       /* With "reduce motion" on, stop the loop and let the row scroll sideways instead. */
-       @media (prefers-reduced-motion: reduce) {
-         .marquee-track { animation: none !important; transform: none !important; }
-         .marquee-viewport { overflow-x: auto; }
-       }
-     `}</style>
+      {/* Confirmation messages */}
+      <div aria-live="polite" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] w-[min(34rem,calc(100vw-2rem))] pointer-events-none">
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              key={toast.kind}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-[#2b090d] px-5 py-3.5 text-sm text-[#f5f2ed] shadow-[0_16px_40px_-16px_rgba(43,9,13,0.6)]"
+            >
+              <span className="flex items-center gap-2 font-semibold">
+                <Check size={16} aria-hidden="true" />
+                {toast.kind === "saved" ? `Saved to ${TOPIC_FOLDER_NAME}` : "Results cleared"}
+              </span>
+              <span className="ml-auto flex items-center gap-1">
+                {toast.kind === "saved" ? (
+                  <>
+                    <Link
+                      href={`/writer?folderId=${toast.folderId}&notebookId=${toast.notebookId}`}
+                      className="min-h-9 inline-flex items-center gap-1.5 rounded-lg px-3 font-semibold text-[#f5f2ed]/85 hover:bg-white/10 hover:text-white"
+                    >
+                      <PenLine size={15} aria-hidden="true" /> Open in Writer
+                    </Link>
+                    <Link href="/library" className="min-h-9 inline-flex items-center gap-1.5 rounded-lg px-3 font-semibold text-[#f2c879] hover:bg-white/10">
+                      <Library size={15} aria-hidden="true" /> View Library
+                    </Link>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => { setResults(toast.previous); setToast(null); }}
+                    className="min-h-9 inline-flex items-center gap-1.5 rounded-lg px-3 font-semibold text-[#f2c879] hover:bg-white/10"
+                  >
+                    <RotateCcw size={15} aria-hidden="true" /> Undo
+                  </button>
+                )}
+                <button type="button" onClick={() => setToast(null)} aria-label="Dismiss" className="min-h-9 min-w-9 grid place-items-center rounded-lg text-[#f5f2ed]/70 hover:bg-white/10 hover:text-white">
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </motion.div>
   );
 }
-

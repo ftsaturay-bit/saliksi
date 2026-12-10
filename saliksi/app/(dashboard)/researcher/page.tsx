@@ -361,6 +361,18 @@ export default function ResearchDashboard() {
     }
   }, [addLog, startLogGroup, streamAITrace, sortBy, openAccessOnly]);
 
+  // Other pages link here as /researcher?q=… to start a search right away.
+  const startedFromLink = useRef(false);
+  useEffect(() => {
+    if (startedFromLink.current) return;
+    startedFromLink.current = true;
+    const q = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (!q) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    setQuery(q);
+    runSearch(q, localOnly, 1, []);
+  }, [runSearch, localOnly]);
+
   const showSuggestions = inputFocused && !suggestionsDismissed && (loadingSuggestions || filteredSuggestions.length > 0);
 
   const handleSearch = (e: React.FormEvent) => {

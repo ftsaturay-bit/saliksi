@@ -177,8 +177,14 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
   // Multi-Page state — default research template for new notebooks
   const [pages, setPages] = useState<any[]>(() => {
     if (notebook.pages && notebook.pages.length > 0) return notebook.pages;
+    // A notebook saved from elsewhere (e.g. a topic from the Topic Generator) keeps its text
+    // as a "Notes" page in front of the template.
+    const notes = notebook.content?.trim()
+      ? [{ id: 'p0', title: 'Notes', content: notebook.content }]
+      : [];
     // Default research paper template
     return [
+      ...notes,
       {
         id: 'p1', title: 'Title Page',
         content: `<h1 style="text-align:center;margin-top:120px;">Research Title</h1><p style="text-align:center;"><br/></p><p style="text-align:center;">Author Name(s)</p><p style="text-align:center;">Institution / University</p><p style="text-align:center;">Course Code &amp; Section</p><p style="text-align:center;">Instructor / Adviser</p><p style="text-align:center;">Date Submitted</p>`
