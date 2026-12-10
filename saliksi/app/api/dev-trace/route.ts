@@ -1,11 +1,19 @@
 import { NextRequest } from "next/server";
 
 const MODELS = [
-    "llama-3.3-70b-versatile",
-    "mixtral-8x7b-32768",
-    "llama-3.1-8b-instant",
-    "gemma2-9b-it"
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
 ];
+
+// These models "think" before answering, and that thinking counts toward max_tokens.
+// Keep the thinking short and add headroom so short replies aren't cut off.
+function reasoningOptions(model: string) {
+    return model.startsWith("qwen/")
+        ? { reasoning_effort: "none" }
+        : { reasoning_effort: "low", include_reasoning: false };
+}
+const REASONING_HEADROOM = 256;
 
 export async function POST(req: NextRequest) {
     const apiKey = process.env.GROQ_API_KEY;
@@ -63,7 +71,8 @@ Generate the trace NOW. ${detailed ? 'Be VERY detailed and thorough. 8-14 steps.
                         { role: "user", content: userPrompt },
                     ],
                     temperature: 0.7,
-                    max_tokens: detailed ? 800 : 350,
+                    max_tokens: (detailed ? 800 : 350) + REASONING_HEADROOM,
+                    ...reasoningOptions(model),
                     stream: true,
                 }),
             });

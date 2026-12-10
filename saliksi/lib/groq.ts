@@ -1,9 +1,17 @@
 const MODELS = [
-    "llama-3.3-70b-versatile",
-    "mixtral-8x7b-32768",
-    "llama-3.1-8b-instant",
-    "gemma2-9b-it"
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
 ];
+
+// These models "think" before answering, and that thinking counts toward max_tokens.
+// Keep the thinking short and add headroom so short replies aren't cut off.
+function reasoningOptions(model: string) {
+    return model.startsWith("qwen/")
+        ? { reasoning_effort: "none" }
+        : { reasoning_effort: "low", include_reasoning: false };
+}
+const REASONING_HEADROOM = 256;
 
 export async function askGroq(prompt: string, maxTokens = 500): Promise<string> {
     const apiKey = process.env.GROQ_API_KEY;
@@ -23,7 +31,8 @@ export async function askGroq(prompt: string, maxTokens = 500): Promise<string> 
                     model,
                     messages: [{ role: "user", content: prompt }],
                     temperature: 0.3,
-                    max_tokens: maxTokens,
+                    max_tokens: maxTokens + REASONING_HEADROOM,
+                    ...reasoningOptions(model),
                 }),
             });
 
@@ -78,7 +87,8 @@ export async function askGroqJSON<T>(prompt: string, maxTokens = 4000): Promise<
                         { role: "user", content: prompt },
                     ],
                     temperature: 0.1,
-                    max_tokens: maxTokens,
+                    max_tokens: maxTokens + REASONING_HEADROOM,
+                    ...reasoningOptions(model),
                     response_format: { type: "json_object" },
                 }),
             });
