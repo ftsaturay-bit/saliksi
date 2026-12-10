@@ -15,8 +15,15 @@ export type CiteSource = {
   year?: string;
   month?: string;
   day?: string;
+  /** Journal name for articles; site or publisher name for web pages. */
   journal?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  doi?: string;
   url?: string;
+  /** "webpage" formats the title as a standalone work; anything else is cited as a journal article. */
+  kind?: "article" | "webpage";
 };
 
 type Part = { text: string; italic?: boolean };
@@ -34,7 +41,7 @@ function initials(a: { firstName: string; middleName?: string }) {
   return [a.firstName, a.middleName]
     .filter(Boolean)
     .flatMap((n) => n!.trim().split(/\s+/))
-    .map((n) => `${n.charAt(0).toUpperCase()}.`)
+    .map((n) => n.split("-").filter(Boolean).map((p) => `${p.charAt(0).toUpperCase()}.`).join("-"))
     .join(" ");
 }
 
@@ -51,13 +58,25 @@ function endWith(text: string, mark: string) {
   return /[.?!]$/.test(t) ? t : `${t}${mark}`;
 }
 
-/** The link to print: a DOI as https://doi.org/…, a web link as is, nothing for files saved in the browser. */
-function link(url?: string) {
-  if (!url || url === "#" || url.startsWith("idb://")) return "";
-  const doi = url.match(/10\.\d{4,9}\/\S+/);
-  if (doi && /doi/i.test(url)) return `https://doi.org/${doi[0]}`;
-  return url;
+function cleanDoi(doi?: string) {
+  const m = doi?.match(/10\.\d{4,9}\/\S+/);
+  return m ? m[0].replace(/[.,;)\]]+$/, "") : "";
 }
+
+/** The link to print: a DOI as https://doi.org/…, a web link as is, nothing for files saved in the browser. */
+function link(source: CiteSource) {
+  const doi = cleanDoi(source.doi);
+  if (doi) return { href: `https://doi.org/${doi}`, isDoi: true };
+  const url = source.url;
+  if (!url || url === "#" || url.startsWith("idb://")) return { href: "", isDoi: false };
+  const inUrl = url.match(/10\.\d{4,9}\/\S+/);
+  if (inUrl && /doi/i.test(url)) return { href: `https://doi.org/${inUrl[0]}`, isDoi: true };
+  return { href: url, isDoi: false };
+}
+
+const isWebpage = (s: CiteSource) => s.kind === "webpage";
+/** Page ranges take an en dash in APA and Chicago. */
+const enDash = (p: string) => (/^article\b/i.test(p.trim()) ? p.trim() : p.trim().replace(/\s*[-‐‑–—]\s*/g, "–"));
 
 function journalName(source: CiteSource) {
   const j = source.journal?.trim();
@@ -73,23 +92,41 @@ function apa(source: CiteSource): Part[] {
   else if (names.length > 2 && names.length <= 20) authorText = `${names.slice(0, -1).join(", ")}, & ${names[names.length - 1]}`;
   else if (names.length > 20) authorText = `${names.slice(0, 19).join(", ")}, . . . ${names[names.length - 1]}`;
 
+  const web = isWebpage(source);
+  // Journal articles take the year only; month and day belong to web pages and other dated works.
   const date = source.year
-    ? `(${source.year}${source.month ? `, ${source.month}${source.day ? ` ${source.day}` : ""}` : ""})`
+    ? `(${source.year}${web && source.month ? `, ${source.month}${source.day ? ` ${source.day}` : ""}` : ""})`
     : "(n.d.)";
   const parts: Part[] = [];
-  if (authorText) {
-    parts.push({ text: `${endWith(authorText, ".")} ${date}. ${endWith(source.title, ".")}` });
-  } else {
-    parts.push({ text: `${endWith(source.title, ".")} ${date}.` });
-  }
   const journal = journalName(source);
-  if (journal) {
-    parts.push({ text: " " });
-    parts.push({ text: journal, italic: true });
-    parts.push({ text: "." });
+
+  if (web) {
+    // Standalone web page: title in italics, then the site name unless it repeats the author.
+    if (authorText) {
+      parts.push({ text: `${endWith(authorText, ".")} ${date}. ` });
+      parts.push({ text: endWith(source.title, "."), italic: true });
+    } else {
+      parts.push({ text: endWith(source.title, "."), italic: true });
+      parts.push({ text: ` ${date}.` });
+    }
+    if (journal && journal !== authorText) parts.push({ text: ` ${endWith(journal, ".")}` });
+  } else {
+    if (authorText) parts.push({ text: `${endWith(authorText, ".")} ${date}. ${endWith(source.title, ".")}` });
+    else parts.push({ text: `${endWith(source.title, ".")} ${date}.` });
+    if (journal) {
+      parts.push({ text: " " });
+      parts.push({ text: journal, italic: true });
+      if (source.volume) {
+        parts.push({ text: ", " });
+        parts.push({ text: source.volume.trim(), italic: true });
+        if (source.issue) parts.push({ text: `(${source.issue.trim()})` });
+      }
+      if (source.pages) parts.push({ text: `, ${enDash(source.pages)}` });
+      parts.push({ text: "." });
+    }
   }
-  const l = link(source.url);
-  if (l) parts.push({ text: ` ${l}` });
+  const l = link(source);
+  if (l.href) parts.push({ text: ` ${l.href}` });
   return parts;
 }
 
@@ -102,11 +139,26 @@ function mla(source: CiteSource): Part[] {
 
   const parts: Part[] = [];
   if (authorText) parts.push({ text: `${endWith(authorText, ".")} ` });
-  parts.push({ text: `“${endWith(source.title, ".")}”` });
   const journal = journalName(source);
+  const web = isWebpage(source);
+  if (web && !journal) parts.push({ text: endWith(source.title, "."), italic: true });
+  else parts.push({ text: `“${endWith(source.title, ".")}”` });
+
   const date = [source.day && source.month ? source.day : "", source.month ? MONTHS_SHORT[source.month] ?? source.month : "", source.year].filter(Boolean).join(" ");
-  const l = link(source.url).replace(/^https?:\/\//, "");
-  const tail = [date, l].filter(Boolean);
+  const l = link(source);
+  // MLA 9 keeps https://doi.org/ for DOIs and drops the scheme from plain web addresses.
+  const where = l.isDoi ? l.href : l.href.replace(/^https?:\/\//, "");
+  const tail = [
+    !web && source.volume ? `vol. ${source.volume.trim()}` : "",
+    !web && source.issue ? `no. ${source.issue.trim()}` : "",
+    date,
+    !web && source.pages
+      ? /^article\b/i.test(source.pages.trim())
+        ? source.pages.trim()
+        : `${/[-–—]/.test(source.pages) ? "pp." : "p."} ${source.pages.trim().replace(/\s*[–—]\s*/g, "-")}`
+      : "",
+    where,
+  ].filter(Boolean);
   if (journal) {
     parts.push({ text: " " });
     parts.push({ text: journal, italic: true });
@@ -132,15 +184,19 @@ function chicago(source: CiteSource): Part[] {
   parts.push({ text: `“${endWith(source.title, ".")}”` });
   const journal = journalName(source);
   const year = source.year || "n.d.";
-  if (journal) {
+  if (journal && !isWebpage(source)) {
+    // Journal 12, no. 3 (2020): 45–67.
     parts.push({ text: " " });
     parts.push({ text: journal, italic: true });
-    parts.push({ text: ` (${year}).` });
+    const volIssue = [source.volume?.trim(), source.issue ? `no. ${source.issue.trim()}` : ""].filter(Boolean).join(", ");
+    parts.push({ text: `${volIssue ? ` ${volIssue}` : ""} (${year})${source.pages ? `: ${enDash(source.pages)}` : ""}.` });
   } else {
-    parts.push({ text: ` ${endWith(year, ".")}` });
+    if (journal) parts.push({ text: ` ${endWith(journal, ".")}` });
+    const date = [source.month, source.day ? `${source.day},` : "", source.year].filter(Boolean).join(" ") || "n.d.";
+    parts.push({ text: ` ${endWith(date, ".")}` });
   }
-  const l = link(source.url);
-  if (l) parts.push({ text: ` ${l}.` });
+  const l = link(source);
+  if (l.href) parts.push({ text: ` ${l.href}.` });
   return parts;
 }
 
@@ -164,6 +220,38 @@ export function missingDetails(source: CiteSource) {
   if (!source.year) missing.push("year");
   if (!journalName(source)) missing.push("journal");
   return missing;
+}
+
+/** Sort key for a reference list: first author's surname, or the title without a leading article. */
+function sortKey(source: CiteSource) {
+  const first = realAuthors(source)[0];
+  const base = first ? `${first.lastName} ${first.firstName}` : source.title.replace(/^(the|a|an)\s+/i, "");
+  return `${base} ${source.year ?? ""}`.toLowerCase();
+}
+
+/** Sorts entries alphabetically the way APA, MLA and Chicago reference lists are ordered. */
+export function sortReferences<T extends { source: CiteSource }>(entries: T[]): T[] {
+  return [...entries].sort((a, b) => sortKey(a.source).localeCompare(sortKey(b.source)));
+}
+
+/**
+ * Sentence case for APA article titles. Keeps words that already have a capital
+ * after the first letter (acronyms, names like McDonald) and capitalises the word
+ * after a colon. Proper nouns can't be detected, so students should check the result.
+ */
+export function toSentenceCase(title: string) {
+  let afterColon = true;
+  return title
+    .split(/(\s+)/)
+    .map((word) => {
+      if (/^\s+$/.test(word)) return word;
+      const startsSentence = afterColon;
+      afterColon = /[:?!]$/.test(word);
+      if (/[A-Z].*[A-Z]|\d/.test(word.slice(1)) || /^[A-Z]{2,}/.test(word)) return word;
+      const lower = word.toLowerCase();
+      return startsSentence ? lower.replace(/\p{L}/u, (c) => c.toUpperCase()) : lower;
+    })
+    .join("");
 }
 
 /** Copies a reference, keeping italics where the paste target supports HTML. */

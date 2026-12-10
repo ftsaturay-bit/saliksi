@@ -84,12 +84,12 @@ export default function ArticleCard({
 
   return (
     <article
-      className={`relative flex flex-col gap-3 rounded-2xl border bg-white/80 p-5 shadow-sm transition-colors ${
+      className={`relative flex flex-col gap-3 rounded-xl border bg-white/70 p-5 transition-colors ${
         selected ? "border-[#521118] ring-2 ring-[#521118]/20" : "border-[#2b090d]/10 hover:border-[#521118]/25"
       }`}
     >
       {selectMode && (
-        <label className="absolute inset-0 z-10 cursor-pointer rounded-2xl">
+        <label className="absolute inset-0 z-10 cursor-pointer rounded-xl">
           <input type="checkbox" checked={selected} onChange={onToggleSelect} className="peer sr-only" />
           <span className="sr-only">Select “{title}”</span>
           <span
@@ -191,7 +191,7 @@ export default function ArticleCard({
                 aria-checked={style === s}
                 onClick={() => setStyle(s)}
                 className={`min-h-8 rounded-lg px-3 text-xs font-semibold transition-colors ${
-                  style === s ? "bg-[#521118] text-white" : "text-[#2b090d]/70 hover:bg-[#521118]/[0.06]"
+                  style === s ? "bg-[#521118] text-[#f5f2ed]" : "text-[#2b090d]/70 hover:bg-[#521118]/[0.06]"
                 }`}
               >
                 {s}
@@ -220,7 +220,7 @@ export default function ArticleCard({
             <button
               type="button"
               onClick={copy}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#521118] px-3 text-xs font-semibold text-white hover:bg-[#2b090d]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#521118] px-3 text-xs font-semibold text-[#f5f2ed] hover:bg-[#2b090d]"
             >
               {copied === "ok" ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
               {copied === "ok" ? "Copied" : copied === "fail" ? "Couldn't copy" : "Copy"}

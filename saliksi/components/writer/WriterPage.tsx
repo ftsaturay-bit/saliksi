@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import type { Notebook } from '@/lib/libraryStore';
 import { useLibrary } from '@/lib/libraryContext';
 import { formatDate } from '@/lib/writerStorage';
+import PageHeader from '@/components/PageHeader';
 import {
   Plus,
   Search,
@@ -14,7 +15,6 @@ import {
   Trash2,
   Shield,
   ArrowRight,
-  BookOpen,
   Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -127,23 +127,14 @@ function WriterPageInner() {
       {/* ── Studio Sidebar ── */}
       {/* Hidden on phones, where the collection chips above the title take its place. */}
       <aside className="relative hidden md:flex flex-col bg-white border-r border-[#2b090d]/5 w-80 shrink-0 z-20">
-        <div className="p-8 flex items-center justify-between shrink-0">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-4">
-             <div className="bg-[#521118]/10 text-[#521118] border border-[#521118]/10 p-2.5 rounded-[1.25rem] shadow-sm shrink-0 flex items-center justify-center">
-               <BookOpen size={24} />
-             </div>
-             <span className="font-black text-xl uppercase tracking-wider text-[#521118] font-serif">Writer</span>
-          </motion.div>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-4 space-y-2 py-4">
+        <div className="flex-1 overflow-y-auto px-4 space-y-2 pt-24 pb-4">
           <div className="mb-4">
-           <p className="text-[11px] font-black text-[#521118]/70 uppercase tracking-widest ml-4 mb-2">Collections</p>
+           <h2 className="text-xs font-bold uppercase tracking-wider text-[#521118]/70 ml-3 mb-2">Collections</h2>
             {folders.map(f => (
               <button
                 key={f.id}
                 onClick={() => setActiveFolderId(f.id)}
-                className={`w-full flex items-center gap-3 p-3 rounded-2xl transition-all group ${activeFolderId === f.id ? 'bg-[#521118] text-white shadow-lg shadow-[#521118]/20' : 'hover:bg-[#521118]/5 text-[#521118]/70'}`}
+                className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all group ${activeFolderId === f.id ? 'bg-[#521118] text-[#f5f2ed]' : 'hover:bg-[#521118]/5 text-[#521118]/70'}`}
               >
                 <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeFolderId === f.id ? 'bg-white/10' : 'bg-[#521118]/5'}`}>
                   {activeFolderId === f.id ? <FolderOpen size={18} /> : <FolderIcon size={18} />}
@@ -182,7 +173,15 @@ function WriterPageInner() {
         {/* Background Decorative Pattern */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#521118 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         
-        <div className="max-w-6xl mx-auto px-5 md:px-12 pt-20 pb-12 md:py-16 relative z-10">
+        <div className="page-container-wide relative z-10 pb-12 md:pb-16">
+
+          <PageHeader
+            icon={<FileText />}
+            title="Writer"
+            description={activeFolder
+              ? `${activeFolder.name}: ${currentFolderNbCount} ${currentFolderNbCount === 1 ? 'notebook' : 'notebooks'}, one for each chapter or paper.`
+              : "Draft your chapters and papers, one notebook each."}
+          />
 
           {/* Phone-only collection picker (the side panel is hidden on small screens). */}
           <nav aria-label="Collections" className="md:hidden -mx-5 px-5 mb-8 flex gap-2 overflow-x-auto pb-2">
@@ -191,7 +190,7 @@ function WriterPageInner() {
                 key={f.id}
                 onClick={() => setActiveFolderId(f.id)}
                 aria-pressed={activeFolderId === f.id}
-                className={`shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full text-sm font-bold border transition ${activeFolderId === f.id ? 'bg-[#521118] text-white border-[#521118]' : 'bg-white text-[#521118] border-[#521118]/15'}`}
+                className={`shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${activeFolderId === f.id ? 'bg-[#521118] text-[#f5f2ed] border-[#521118]' : 'bg-white text-[#521118] border-[#521118]/15'}`}
               >
                 {activeFolderId === f.id ? <FolderOpen size={16} aria-hidden="true" /> : <FolderIcon size={16} aria-hidden="true" />}
                 {f.name}
@@ -199,25 +198,11 @@ function WriterPageInner() {
             ))}
             <button
               onClick={() => openDialog('collection')}
-              className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full text-sm font-bold border-2 border-dashed border-[#521118]/25 text-[#521118]"
+              className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-xl text-sm font-semibold border-2 border-dashed border-[#521118]/25 text-[#521118]"
             >
               <Plus size={16} aria-hidden="true" /> New collection
             </button>
           </nav>
-          
-          <header className="mb-10 md:mb-14">
-            <div>
-              <h1 className="page-title">
-                {activeFolder ? activeFolder.name : "Writer's Desk"}
-              </h1>
-              <p className="text-lg md:text-xl text-[#521118]/70 mt-3 md:mt-4 font-medium italic">
-                {activeFolder
-                  ? `${currentFolderNbCount} ${currentFolderNbCount === 1 ? 'notebook' : 'notebooks'}, one for each chapter or paper`
-                  : "What are we creating today?"}
-              </p>
-            </div>
-
-          </header>
 
           {!activeFolder ? (
             <div className="flex items-center justify-center min-h-[400px]">
@@ -238,13 +223,13 @@ function WriterPageInner() {
                      onChange={(e) => setSearch(e.target.value)}
                      placeholder="Search notebooks..."
                      aria-label="Search notebooks"
-                     className="pl-12 pr-6 py-4 bg-white border border-[#2b090d]/10 rounded-2xl w-full sm:w-64 md:w-80 outline-none focus:ring-4 focus:ring-[#521118]/5 transition-all font-semibold text-sm text-[#2b090d] placeholder:text-[#2b090d]/65 shadow-sm"
+                     className="pl-12 pr-6 py-3.5 bg-white border border-[#2b090d]/10 rounded-xl w-full sm:w-64 md:w-80 outline-none focus:ring-4 focus:ring-[#521118]/5 transition-all font-semibold text-sm text-[#2b090d] placeholder:text-[#2b090d]/65"
                    />
                 </div>
                 <button 
                   type="button"
                   onClick={() => openDialog('notebook')}
-                  className="bg-[#521118] text-white px-6 py-3.5 rounded-2xl font-semibold text-sm hover:bg-[#2b090d] transition shadow-lg shadow-[#521118]/15 flex items-center justify-center gap-2"
+                  className="bg-[#521118] text-[#f5f2ed] px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-[#2b090d] transition flex items-center justify-center gap-2"
                 >
                   <Plus size={18} aria-hidden="true" /> New notebook
                 </button>
@@ -271,7 +256,7 @@ function WriterPageInner() {
                         <>
                           <p className="font-serif text-xl font-bold text-[#2b090d]">No notebooks here yet</p>
                           <p className="mt-2 text-sm text-stone-600">Start one for a chapter or paper. It&apos;s saved as you write.</p>
-                          <button type="button" onClick={() => openDialog('notebook')} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2b090d]">
+                          <button type="button" onClick={() => openDialog('notebook')} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d]">
                             <Plus size={16} aria-hidden="true" /> New notebook
                           </button>
                         </>
@@ -328,7 +313,7 @@ function WriterPageInner() {
                   <button type="button" onClick={() => setDialog(null)} className="rounded-xl px-5 py-3 text-sm font-semibold text-stone-600 hover:bg-stone-100">
                     Cancel
                   </button>
-                  <button type="submit" disabled={!nameDraft.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2b090d] disabled:opacity-40">
+                  <button type="submit" disabled={!nameDraft.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] disabled:opacity-40">
                     <Check size={16} aria-hidden="true" /> {dialog === 'collection' ? 'Create collection' : 'Create and open'}
                   </button>
                 </div>

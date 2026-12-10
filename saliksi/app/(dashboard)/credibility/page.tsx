@@ -1,8 +1,9 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import {
   Upload, X, FileText, AlertTriangle, ChevronDown, ChevronRight, Loader2,
-  FolderOpen, Link as LinkIcon, RotateCcw, BookmarkPlus, Check, Sparkles, SearchCheck,
+  FolderOpen, Link as LinkIcon, RotateCcw, BookmarkPlus, Check, Sparkles, SearchCheck, BadgeCheck,
 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
@@ -190,8 +191,8 @@ function ResultCard({
   const label = strengthLabel(result.score);
   const filled = result.score > 0 ? Math.max(1, Math.round(result.score / 20)) : 0;
   return (
-    <section aria-labelledby="result-verdict" className="w-full max-w-3xl motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
-      <div className="rounded-3xl border border-[#2b090d]/10 bg-white/90 p-6 shadow-xl shadow-[#2b090d]/5 md:p-8">
+    <section aria-labelledby="result-verdict" className="w-full motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
+      <div className="surface-card p-6 md:p-8">
         {result.retracted && (
           <div role="alert" className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -266,7 +267,7 @@ function ResultCard({
             </h3>
             <ul className="space-y-3">
               {result.dimensions.map((d) => (
-                <li key={d.label} className="rounded-2xl border border-[#2b090d]/10 bg-white px-4 py-3">
+                <li key={d.label} className="rounded-xl border border-[#2b090d]/[0.07] bg-white/70 px-4 py-3">
                   <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="font-semibold text-[#2b090d]">
                       {d.label} <span className="font-normal text-stone-500">· {WEIGHT_LABEL[d.label]} of the score</span>
@@ -293,7 +294,7 @@ function ResultCard({
   );
 }
 
-const primaryBtn = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#521118] px-5 text-sm font-semibold text-[#f5f2ed] transition-colors hover:bg-[#2b090d] disabled:opacity-40";
+const primaryBtn = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#521118] px-5 text-sm font-semibold text-[#f5f2ed] transition-colors hover:bg-[#2b090d] disabled:opacity-40";
 const secondaryBtn = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#2b090d]/15 bg-white px-5 text-sm font-semibold text-[#521118] transition-colors hover:border-[#521118]/40 disabled:opacity-40";
 
 // ─── Page ──────────────────────────────────────────────────────────────────
@@ -492,15 +493,14 @@ export default function CredibilityPage() {
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden pb-24 font-sans">
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-16 sm:px-8">
-        <header className="mb-10 pr-12 text-center md:pr-0">
-          <h1 className="page-title">Credibility Checker</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#521118]/75 md:text-lg">
-            Check how strong a source is before you cite it. We look the paper up in Crossref and OpenAlex, then the AI estimates its credibility from those facts.
-          </p>
-        </header>
+      <div className="page-container flex flex-col">
+        <PageHeader
+          icon={<BadgeCheck />}
+          title="Credibility Checker"
+          description="Check how strong a source is before you cite it. We look the paper up in Crossref and OpenAlex, then the AI estimates its credibility from those facts."
+        />
 
-        <div role="tablist" aria-label="What to check" className="mb-6 flex gap-2">
+        <div role="tablist" aria-label="What to check" className="mb-6 grid w-full grid-cols-3 rounded-xl border border-stone-200 bg-stone-50 p-1 sm:inline-grid sm:w-auto sm:self-start">
           {MODES.map((t, i) => {
             const Icon = t.icon;
             const active = mode === t.id;
@@ -516,19 +516,17 @@ export default function CredibilityPage() {
                 tabIndex={active ? 0 : -1}
                 onClick={() => switchMode(t.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  active
-                    ? "border-[#521118] bg-[#521118] text-[#f5f2ed]"
-                    : "border-[#521118]/15 bg-white/70 text-[#521118]/80 hover:border-[#521118]/40 hover:text-[#521118]"
+                className={`flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition ${
+                  active ? "bg-white text-[#521118] shadow-sm" : "text-stone-600 hover:text-[#2b090d]"
                 }`}
               >
-                <Icon size={15} aria-hidden="true" /> {t.label}
+                <Icon size={15} className="hidden shrink-0 sm:block" aria-hidden="true" /> {t.label}
               </button>
             );
           })}
         </div>
 
-        <div id="check-panel" role="tabpanel" aria-labelledby={`tab-${mode}`} className="mb-8 w-full max-w-3xl rounded-3xl border border-[#2b090d]/10 bg-white/90 p-5 shadow-xl shadow-[#2b090d]/5 md:p-6">
+        <div id="check-panel" role="tabpanel" aria-labelledby={`tab-${mode}`} className="surface-card mb-8 w-full p-5 md:p-6">
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-stretch">
             <div className="flex min-h-14 flex-1 items-center overflow-hidden rounded-2xl border-2 border-[#2b090d]/10 bg-[#faf9f7] transition-colors focus-within:border-[#521118]">
               {mode === "link" && (
@@ -691,7 +689,7 @@ export default function CredibilityPage() {
         </p>
 
         {error && (
-          <div role="alert" className="mb-8 flex w-full max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+          <div role="alert" className="mb-8 flex w-full flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
             <AlertTriangle size={18} className="shrink-0" aria-hidden="true" />
             <span className="min-w-0 flex-1 font-medium">{error}</span>
             <button type="button" onClick={handleAnalyze} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-semibold text-red-800 hover:bg-red-100">

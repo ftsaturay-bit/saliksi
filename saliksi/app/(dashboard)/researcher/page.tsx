@@ -4,17 +4,16 @@ import {
   Search, Sparkles, ArrowRight, ArrowLeft, Globe,
   BookOpen, Quote, ExternalLink,
   ChevronDown, ChevronUp, Bookmark, BookmarkCheck, X, Check, Unlock, RefreshCw,
-  AlertTriangle, SearchX, Info, Library
+  AlertTriangle, SearchX, Library
 } from "lucide-react";
 import { useState, useEffect, useRef, useCallback, useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { strengthLabel } from "@/lib/strength";
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import FolderPickerPopup from "@/components/FolderPickerPopup";
-import { useEscapeKey } from "@/lib/useEscapeKey";
+import StrengthBadge from "@/components/StrengthBadge";
 import Dropdown from "@/components/ui/Dropdown";
 
 // Remembers the current search while this tab is open (cleared when the tab closes).
@@ -95,74 +94,6 @@ const SENSITIVE_KEYWORDS = [
   // Sexual Assault & Harassment
   "rape", "raped", "sexual assault", "molestation", "molested", "incest", "sexual abuse"
 ];
-
-/** Five-segment maroon meter plus the number. The button opens a plain-words explanation. */
-function StrengthBadge({ article }: { article: Article }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const popId = useId();
-  useEscapeKey(open, () => setOpen(false));
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, [open]);
-
-  const score = article.credibility;
-  const filled = score === null ? 0 : Math.max(1, Math.round(score / 20));
-
-  return (
-    <div ref={wrapRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={popId}
-        aria-label={score === null ? "Credibility: not rated. What does this mean?" : `Credibility ${score} out of 100, ${strengthLabel(score).toLowerCase()}. What does this mean?`}
-        className="inline-flex items-center gap-2 min-h-8 rounded-full pl-2.5 pr-2 text-xs font-semibold text-[#521118] bg-[#521118]/[0.06] hover:bg-[#521118]/10 transition-colors"
-      >
-        <span aria-hidden="true" className="flex gap-[3px]">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className={`h-2.5 w-1.5 rounded-[2px] ${i < filled ? "bg-[#521118]" : "bg-[#521118]/20"}`} />
-          ))}
-        </span>
-        <span className="tabular-nums">{score === null ? "Not rated" : score}</span>
-        <Info size={13} aria-hidden="true" className="text-[#521118]/70" />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={popId}
-            role="dialog"
-            aria-label="About credibility scores"
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 top-full mt-2 z-40 w-[min(20rem,calc(100vw-3rem))] rounded-2xl border border-[#2b090d]/10 bg-[#FAF8F5] p-4 text-left shadow-[0_12px_32px_-12px_rgba(43,9,13,0.35)]"
-          >
-            <p className="text-sm font-semibold text-[#2b090d]">
-              Credibility: {score === null ? "not rated" : `${score}/100 · ${strengthLabel(score)}`}
-            </p>
-            {article.credibilityReason ? (
-              <p className="mt-2 text-sm leading-relaxed text-[#2b090d]/80">{article.credibilityReason}</p>
-            ) : score === null ? (
-              <p className="mt-2 text-sm leading-relaxed text-[#2b090d]/80">We couldn&apos;t rate this paper right now. That says nothing about the paper itself.</p>
-            ) : null}
-            <p className="mt-3 text-xs leading-relaxed text-[#2b090d]/70">
-              An AI estimate from the paper&apos;s details: signs of peer review, indexing (such as Scopus or PHILJOL), and the publisher&apos;s reputation. It can&apos;t read the paper itself, so a low score often just means little information was available. Always judge the paper on its own.
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 function ResultSkeleton() {
   return (
@@ -651,7 +582,7 @@ export default function ResearchDashboard() {
         </AnimatePresence>
       </div>
 
-      <div className={`flex-1 flex flex-col items-center ${resultsMode ? "px-4 pt-4 md:px-8 md:pt-6 justify-start" : "justify-center px-4 pt-20 md:pt-0"} relative w-full`}>
+      <div className={`flex-1 flex flex-col items-center ${resultsMode ? "px-5 pt-4 sm:px-8 md:pt-6 justify-start" : "justify-center px-5 sm:px-8 pt-20 md:pt-0"} relative w-full`}>
         {/* Hero: unmounted (not faded) once results show, so it can't linger behind them */}
         {!resultsMode && (
           <motion.div
@@ -659,7 +590,7 @@ export default function ResearchDashboard() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between mb-8 md:mb-14 gap-6 md:gap-12"
+            className="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between mb-8 md:mb-14 gap-6 md:gap-12"
           >
             <div className="flex-1 text-left flex flex-col items-start">
               <h1 className="text-5xl md:text-8xl font-semibold text-[#2b090d] tracking-tight leading-[0.9] mb-6 md:mb-10 font-serif">
@@ -724,7 +655,7 @@ export default function ResearchDashboard() {
         )}
 
         {/* Search Bar */}
-        <div className={`w-full max-w-4xl relative z-[60] mx-auto ${resultsMode ? "mb-2" : ""}`}>
+        <div className={`w-full max-w-5xl relative z-[60] mx-auto ${resultsMode ? "mb-2" : ""}`}>
           {resultsMode && (
             <button
               type="button"
@@ -737,7 +668,7 @@ export default function ResearchDashboard() {
           )}
 
           <form onSubmit={handleSearch} role="search" className="relative">
-            <div className={`relative transition-[background-color,box-shadow,border-color] duration-300 rounded-[2rem] flex border ${resultsMode ? "p-1.5 md:p-2" : "p-2 md:p-3"} ${inputFocused
+            <div className={`relative transition-[background-color,box-shadow,border-color] duration-300 rounded-2xl flex border ${resultsMode ? "p-1.5 md:p-2" : "p-2 md:p-3"} ${inputFocused
               ? "bg-[#f7f5f2] border-[#521118]/60 shadow-[0_0_0_4px_rgba(82,17,24,0.14),0_20px_60px_-20px_rgba(82,17,24,0.35)]"
               : "bg-[#e8e4df]/85 backdrop-blur-md border-[#2b090d]/20 shadow-[0_20px_60px_-20px_rgba(43,9,13,0.30)]"
               }`}>
@@ -770,7 +701,7 @@ export default function ResearchDashboard() {
                 <button
                   type="submit"
                   aria-label="Research"
-                  className={`group bg-[#521118] text-[#f5f2ed] h-full rounded-[1.4rem] font-semibold hover:bg-[#2b090d] transition-colors active:scale-[0.97] flex items-center gap-2.5 ${resultsMode ? "min-h-10 px-4" : "min-h-11 px-4 sm:px-7 text-[15px]"}`}
+                  className={`group bg-[#521118] text-[#f5f2ed] h-full rounded-xl font-semibold hover:bg-[#2b090d] transition-colors active:scale-[0.97] flex items-center gap-2.5 ${resultsMode ? "min-h-10 px-4" : "min-h-11 px-4 sm:px-7 text-[15px]"}`}
                 >
                   <span className={resultsMode ? "sr-only" : "hidden sm:inline"}>Research</span>
                   <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
@@ -859,7 +790,7 @@ export default function ResearchDashboard() {
 
         {/* Results */}
         {resultsMode && (
-          <div className="max-w-4xl mx-auto w-full pb-20">
+          <div className="max-w-5xl mx-auto w-full pb-20">
             {isSensitive && (
               <div className="mb-6 mt-4 bg-rose-50 border border-rose-200 rounded-2xl p-5 flex items-start gap-4 text-left">
                 <AlertTriangle size={20} aria-hidden="true" className="shrink-0 mt-0.5 text-rose-700" />
@@ -926,7 +857,7 @@ export default function ResearchDashboard() {
                             {[article.authors || "Unknown authors", article.journal && article.journal !== "Unknown Journal" ? article.journal : null, article.year].filter(Boolean).join(" · ")}
                           </p>
                           <div className="flex items-center gap-x-3 gap-y-1.5 flex-wrap mt-3">
-                            <StrengthBadge article={article} />
+                            <StrengthBadge score={article.credibility} reason={article.credibilityReason} />
                             {article.localSource && (
                               <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#521118]">
                                 <Globe size={12} aria-hidden="true" /> Philippine source
@@ -1033,7 +964,7 @@ export default function ResearchDashboard() {
                                         role="radio"
                                         aria-checked={selected}
                                         onClick={() => setExpandedCards((prev) => ({ ...prev, [article.id]: { ...prev[article.id], citationFormat: fmt, generatedCitation: "", copied: false } }))}
-                                        className={`min-h-9 px-3 rounded-lg text-xs font-bold border transition-colors ${selected ? "bg-[#521118] text-[#f5f2ed] border-[#521118]" : "bg-white/60 text-[#2b090d]/80 border-[#2b090d]/15 hover:border-[#521118]/40"}`}
+                                        className={`min-h-9 px-3 rounded-lg text-xs font-semibold border transition-colors ${selected ? "bg-[#521118] text-[#f5f2ed] border-[#521118]" : "bg-white/60 text-[#2b090d]/80 border-[#2b090d]/15 hover:border-[#521118]/40"}`}
                                       >
                                         {fmt}
                                       </button>
@@ -1043,7 +974,7 @@ export default function ResearchDashboard() {
                                 <button
                                   onClick={() => generateCitation(article)}
                                   disabled={cardState?.loadingCitation}
-                                  className="ml-auto min-h-9 px-4 rounded-lg text-xs font-bold bg-[#521118] text-[#f5f2ed] hover:bg-[#2b090d] transition-colors disabled:opacity-60"
+                                  className="ml-auto min-h-9 px-4 rounded-lg text-xs font-semibold bg-[#521118] text-[#f5f2ed] hover:bg-[#2b090d] transition-colors disabled:opacity-60"
                                 >
                                   {cardState?.loadingCitation ? "Building citation…" : "Build citation"}
                                 </button>
@@ -1120,7 +1051,7 @@ export default function ResearchDashboard() {
                     const last = lastSearchRef.current;
                     if (last) runSearch(last.query, last.local, last.page, last.current);
                   }}
-                  className="inline-flex items-center justify-center gap-2 min-h-11 rounded-xl bg-[#521118] px-5 text-sm font-bold text-white hover:bg-[#2b090d] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-11 rounded-xl bg-[#521118] px-5 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors"
                 >
                   <RefreshCw size={15} aria-hidden="true" /> Try again
                 </button>

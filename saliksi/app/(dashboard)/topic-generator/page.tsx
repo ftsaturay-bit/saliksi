@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useState, useEffect, useRef, useId } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -444,7 +445,7 @@ function ResearchPopup({
           <button
             type="button"
             onClick={onGenerate}
-            className="flex-1 min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-5 rounded-2xl font-semibold transition-colors flex items-center justify-center gap-2"
+            className="flex-1 min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-5 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2"
           >
             <Lightbulb size={18} aria-hidden="true" />
             {frontier ? "Find gaps in this project" : "Suggest 5 topics for this problem"}
@@ -467,7 +468,7 @@ function FrontierCard({ trend, onClick }: { trend: Frontier; onClick: () => void
     <button
       type="button"
       onClick={onClick}
-      className="group text-left p-6 rounded-3xl border border-[#2b090d]/10 bg-white/85 hover:border-[#521118]/35 hover:shadow-lg hover:shadow-[#521118]/5 transition-[border-color,box-shadow] flex flex-col justify-between gap-6 min-h-[200px]"
+      className="group text-left p-6 surface-card hover:border-[#521118]/35 transition-[border-color] flex flex-col justify-between gap-6 min-h-[200px]"
     >
       <span className="block">
         <span className="block font-serif font-semibold text-xl text-[#2b090d] leading-snug text-balance group-hover:text-[#521118] transition-colors">
@@ -536,7 +537,7 @@ function TopicResults({
           return (
             <li
               key={i}
-              className={`rounded-3xl border bg-white/90 transition-[border-color,box-shadow] ${open ? "border-[#521118]/40 shadow-lg shadow-[#521118]/5" : "border-[#2b090d]/10 hover:border-[#521118]/25"}`}
+              className={`surface-card transition-[border-color] ${open ? "!border-[#521118]/40" : "hover:border-[#521118]/25"}`}
             >
               <button
                 type="button"
@@ -755,25 +756,25 @@ export default function TopicGenerator() {
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="flex-1 w-full text-stone-800 flex flex-col"
     >
-      <div className="w-full max-w-6xl mx-auto flex flex-col gap-12 p-6 md:p-12 pb-32">
+      <div className="page-container flex flex-col gap-12 pb-32">
         {/* ── Header ─────────────────────────────────────────── */}
-        <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pt-2">
-          <div className="min-w-0">
-            <h1 className="page-title mb-3">Topic Generator</h1>
-            <p className="text-base md:text-lg text-stone-600 max-w-[52ch]">
-              Find a thesis topic that fits your field and the problems in your community.
-            </p>
-          </div>
+        <PageHeader
+          className=""
+          icon={<Lightbulb />}
+          title="Topic Generator"
+          description="Find a thesis topic that fits your field and the problems in your community."
+          action={
           <button
             type="button"
             onClick={() => setShowGenerator(true)}
-            className="self-start lg:self-auto min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-6 rounded-2xl font-semibold shadow-lg shadow-[#521118]/15 transition-colors flex items-center gap-3"
+            className="self-start lg:self-auto min-h-12 bg-[#521118] hover:bg-[#2b090d] text-[#f5f2ed] px-6 rounded-xl font-semibold transition-colors flex items-center gap-3"
           >
             <Lightbulb size={20} className="text-[#f2c879]" aria-hidden="true" />
             Suggest topics for my area
             <ArrowRight size={18} aria-hidden="true" />
           </button>
-        </div>
+          }
+        />
 
         {error && (
           <div role="alert" className="flex flex-wrap items-center gap-3 bg-red-50 border border-red-200 rounded-2xl px-5 py-4">
@@ -817,7 +818,7 @@ export default function TopicGenerator() {
                     type="button"
                     aria-pressed={tagFilter === tag}
                     onClick={() => setTagFilter(tag)}
-                    className={`shrink-0 min-h-10 px-4 rounded-full text-sm font-semibold border transition-colors ${tagFilter === tag ? "bg-[#521118] border-[#521118] text-[#f5f2ed]" : "bg-white/70 border-[#2b090d]/10 text-stone-700 hover:border-[#521118]/30"}`}
+                    className={`shrink-0 min-h-10 px-4 rounded-xl text-sm font-semibold border transition-colors ${tagFilter === tag ? "bg-[#521118] border-[#521118] text-[#f5f2ed]" : "bg-white/70 border-[#2b090d]/10 text-stone-700 hover:border-[#521118]/30"}`}
                   >
                     {tag}
                   </button>
@@ -830,7 +831,7 @@ export default function TopicGenerator() {
                     <button
                       type="button"
                       onClick={() => setSelectedItem(topic)}
-                      className="group w-full h-full text-left bg-white/85 border border-[#2b090d]/10 p-5 rounded-3xl hover:border-[#521118]/35 hover:shadow-lg hover:shadow-[#521118]/5 transition-[border-color,box-shadow] flex flex-col gap-3"
+                      className="group w-full h-full text-left surface-card p-5 hover:border-[#521118]/35 transition-[border-color] flex flex-col gap-3"
                     >
                       <span className={LABEL}>{topic.tag}</span>
                       <span className="font-serif font-semibold text-lg text-[#2b090d] leading-snug text-balance group-hover:text-[#521118] transition-colors">

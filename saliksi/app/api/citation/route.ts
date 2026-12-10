@@ -1,319 +1,281 @@
 import { NextRequest, NextResponse } from "next/server";
 import { askGroqJSON } from "@/lib/groq";
 import { USER_AGENT } from "@/lib/userAgent";
+import { formatReference, type CiteSource } from "@/lib/citeFormat";
+
+/**
+ * Looks up a source's details and formats them as APA 7, MLA 9 and Chicago 17 citations.
+ *
+ * The details come from a database or the page itself whenever possible (CrossRef,
+ * Semantic Scholar, the page's citation meta tags). The AI is used only to read details out
+ * of loose text or an uploaded file, and that is reported back as origin "ai" so the page can
+ * ask the student to check them. Formatting itself never uses the AI: lib/citeFormat applies
+ * the style rules, so the same details always give the same citation.
+ */
+
+type Origin = "crossref" | "semanticscholar" | "page" | "ai" | "none";
+type Author = CiteSource["authors"][number];
+
+const PARTICLES = new Set(["de", "del", "dela", "della", "delos", "di", "da", "van", "von", "der", "den", "la", "le", "los", "san", "sta", "sta."]);
+
+/** Splits a display name into given and family names, keeping particles like "dela" with the surname. */
+function parseName(raw: string): Author | null {
+  const name = raw.replace(/\s+/g, " ").trim();
+  if (!name) return null;
+  if (name.includes(",")) {
+    const [last, ...rest] = name.split(",");
+    return { firstName: rest.join(",").trim(), lastName: last.trim() };
+  }
+  const tokens = name.split(" ");
+  if (tokens.length === 1) return { firstName: "", lastName: tokens[0] };
+  let i = tokens.length - 1;
+  while (i > 1 && PARTICLES.has(tokens[i - 1].toLowerCase())) i--;
+  return { firstName: tokens.slice(0, i).join(" "), lastName: tokens.slice(i).join(" ") };
+}
+
+function cleanDoi(s: string): string | null {
+  const m = s.match(/10\.\d{4,}\/\S+/);
+  return m ? m[0].replace(/[.,;)\]]+$/, "") : null;
+}
+
+function decodeEntities(s: string) {
+  return s
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // ── CrossRef: best for DOIs ─────────────────────────────────────────────────
-async function fetchCrossRef(doi: string) {
+async function fetchCrossRef(doi: string): Promise<CiteSource | null> {
   try {
     const clean = doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
-    const res = await fetch(
-      "https://api.crossref.org/works/" + encodeURIComponent(clean),
-      { headers: { "User-Agent": USER_AGENT } }
-    );
+    const res = await fetch("https://api.crossref.org/works/" + encodeURIComponent(clean), {
+      headers: { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(10000),
+    });
     if (!res.ok) return null;
     const { message: w } = await res.json();
-    const authors = w.author
-      ? w.author.slice(0, 30).map((a: any) => (a.family || "") + (a.given ? ", " + a.given : "")).join("; ") + (w.author.length > 30 ? "; et al." : "")
-      : null;
-    const year =
-      (w.published?.["date-parts"]?.[0]?.[0]) ||
-      (w["published-print"]?.["date-parts"]?.[0]?.[0]) ||
-      null;
+    if (!w?.title?.[0]) return null;
+    const parts: number[] | undefined =
+      w["published-print"]?.["date-parts"]?.[0] || w.published?.["date-parts"]?.[0] || w.issued?.["date-parts"]?.[0];
+    const isArticle = !!w["container-title"]?.[0];
     return {
-      title: w.title?.[0] || null,
-      authors,
-      year: year ? String(year) : null,
-      journal: w["container-title"]?.[0] || null,
-      volume: w.volume || null,
-      issue: w.issue || null,
-      pages: w.page || null,
-      publisher: w.publisher || null,
+      title: decodeEntities(String(w.title[0]).replace(/<[^>]+>/g, "")),
+      authors: (w.author || [])
+        .slice(0, 100)
+        .map((a: { given?: string; family?: string; name?: string }) =>
+          a.family ? { firstName: a.given || "", lastName: a.family } : parseName(a.name || ""))
+        .filter(Boolean),
+      year: parts?.[0] ? String(parts[0]) : undefined,
+      month: !isArticle && parts?.[1] ? MONTHS[parts[1] - 1] : undefined,
+      day: !isArticle && parts?.[2] ? String(parts[2]) : undefined,
+      journal: w["container-title"]?.[0] || w.publisher || undefined,
+      volume: w.volume || undefined,
+      issue: w.issue || undefined,
+      // Online-first journals number articles instead of giving pages ("Article e0123").
+      pages: w.page || (w["article-number"] ? `Article ${w["article-number"]}` : undefined),
       doi: clean,
-      url: w.URL || ("https://doi.org/" + clean),
+      url: "https://doi.org/" + clean,
+      kind: "article",
     };
   } catch { return null; }
 }
 
-// ── Semantic Scholar: works by DOI or URL ────────────────────────────────────
-async function fetchSemanticScholar(query: string) {
+// ── Semantic Scholar: works by DOI, or a title search ───────────────────────
+async function fetchSemanticScholar(query: string): Promise<CiteSource | null> {
+  const fields = "title,authors,year,journal,venue,externalIds";
+  const toSource = (d: {
+    title?: string; year?: number; venue?: string;
+    authors?: { name: string }[];
+    journal?: { name?: string; volume?: string; pages?: string };
+    externalIds?: { DOI?: string };
+  }): CiteSource | null => {
+    if (!d?.title) return null;
+    const doi = d.externalIds?.DOI;
+    return {
+      title: d.title,
+      authors: (d.authors || []).slice(0, 100).map((a) => parseName(a.name)).filter(Boolean) as Author[],
+      year: d.year ? String(d.year) : undefined,
+      journal: d.journal?.name || d.venue || undefined,
+      volume: d.journal?.volume?.trim() || undefined,
+      pages: d.journal?.pages?.trim() || undefined,
+      doi,
+      url: doi ? "https://doi.org/" + doi : undefined,
+      kind: "article",
+    };
+  };
   try {
-    // Try direct lookup by DOI first
-    const doiMatch = query.match(/10\.\d{4,}\/\S+/);
-    if (doiMatch) {
-      const doi = doiMatch[0].replace(/[.,;)\]]+$/, "");
-      const r = await fetch(
-        "https://api.semanticscholar.org/graph/v1/paper/DOI:" + encodeURIComponent(doi) +
-        "?fields=title,authors,year,journal,externalIds,publicationDate,venue",
-        { headers: { "User-Agent": USER_AGENT } }
-      );
-      if (r.ok) {
-        const d = await r.json();
-        if (d.title) return {
-          title: d.title,
-          authors: d.authors ? d.authors.slice(0, 30).map((a: any) => a.name).join("; ") + (d.authors.length > 30 ? "; et al." : "") : null,
-          year: d.year ? String(d.year) : null,
-          journal: d.journal?.name || d.venue || null,
-          doi,
-          url: "https://doi.org/" + doi,
-        };
-      }
+    const doi = cleanDoi(query);
+    if (doi) {
+      const r = await fetch(`https://api.semanticscholar.org/graph/v1/paper/DOI:${encodeURIComponent(doi)}?fields=${fields}`, {
+        headers: { "User-Agent": USER_AGENT },
+        signal: AbortSignal.timeout(10000),
+      });
+      return r.ok ? toSource(await r.json()) : null;
     }
-
-    // Try search by URL or title
-    const searchQuery = query.startsWith("http") ? query : query;
-    const r2 = await fetch(
-      "https://api.semanticscholar.org/graph/v1/paper/search?query=" + encodeURIComponent(searchQuery) +
-      "&limit=1&fields=title,authors,year,journal,venue,externalIds",
-      { headers: { "User-Agent": USER_AGENT } }
-    );
+    const r2 = await fetch(`https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=1&fields=${fields}`, {
+      headers: { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(10000),
+    });
     if (!r2.ok) return null;
     const d2 = await r2.json();
-    const paper = d2.data?.[0];
-    if (!paper) return null;
-    return {
-      title: paper.title,
-      authors: paper.authors ? paper.authors.slice(0, 30).map((a: any) => a.name).join("; ") + (paper.authors.length > 30 ? "; et al." : "") : null,
-      year: paper.year ? String(paper.year) : null,
-      journal: paper.journal?.name || paper.venue || null,
-      doi: paper.externalIds?.DOI || null,
-      url: paper.externalIds?.DOI ? "https://doi.org/" + paper.externalIds.DOI : searchQuery,
-    };
+    return d2.data?.[0] ? toSource(d2.data[0]) : null;
   } catch { return null; }
 }
 
-// ── HTML meta-tag scraper (best-effort, works for static pages) ──────────────
-async function fetchHtmlMeta(url: string) {
+// ── The page's own citation meta tags (best effort, static pages) ───────────
+async function fetchHtmlMeta(url: string): Promise<CiteSource | null> {
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)", Accept: "text/html" },
+      headers: { "User-Agent": USER_AGENT, Accept: "text/html" },
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     const html = await res.text();
 
-    function meta(name: string): string | null {
+    const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    function all(name: string): string[] {
+      const out: string[] = [];
       const pats = [
-        '<meta[^>]+(?:property|name)=["\']*' + name + '["\']*[^>]+content=["\']*([^"\']+)["\']*',
-        '<meta[^>]+content=["\']*([^"\']+)["\']*[^>]+(?:property|name)=["\']*' + name + '["\']*',
+        new RegExp(`<meta[^>]+(?:property|name)=["']${esc(name)}["'][^>]*content=["']([^"']*)["']`, "gi"),
+        new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${esc(name)}["']`, "gi"),
       ];
-      for (const p of pats) {
-        const m = html.match(new RegExp(p, "i"));
-        if (m?.[1]) return m[1].trim();
+      for (const re of pats) {
+        let m;
+        while ((m = re.exec(html)) !== null) if (m[1].trim()) out.push(decodeEntities(m[1].trim()));
       }
-      return null;
+      return out;
     }
+    const one = (...names: string[]) => { for (const n of names) { const v = all(n)[0]; if (v) return v; } return undefined; };
 
-    // Collect all citation_author tags (there can be multiple)
-    function allMeta(name: string): string[] {
-      const results: string[] = [];
-      const re = new RegExp('<meta[^>]+name=["\']*' + name + '["\']*[^>]+content=["\']*([^"\']+)["\']*', "gi");
-      let m;
-      while ((m = re.exec(html)) !== null) results.push(m[1].trim());
-      return results;
-    }
+    const scholarly = !!one("citation_title", "citation_journal_title", "citation_doi");
+    const title = one("citation_title", "DC.title", "og:title") || decodeEntities(html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.trim() || "");
+    const authorNames = all("citation_author").length ? all("citation_author") : all("DC.creator").length ? all("DC.creator") : all("author");
+    const rawDate = one("citation_publication_date", "citation_date", "DC.date", "article:published_time") || "";
+    const dm = rawDate.match(/(\d{4})(?:[-/](\d{1,2})(?:[-/](\d{1,2}))?)?/);
+    const doi = one("citation_doi");
 
-    const title =
-      meta("citation_title") ||
-      meta("og:title") ||
-      meta("DC.title") ||
-      html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.trim() ||
-      null;
-
-    const authorTags = allMeta("citation_author");
-    const dcCreators = allMeta("DC.creator");
-    const authorMeta = meta("author") || meta("og:article:author");
-    const authors =
-      authorTags.join("; ") ||
-      dcCreators.join("; ") ||
-      (authorMeta ? authorMeta : null);
-
-    const rawYear =
-      meta("citation_publication_date") ||
-      meta("citation_date") ||
-      meta("DC.date") ||
-      meta("article:published_time") ||
-      meta("og:article:published_time") ||
-      "";
-    const year = rawYear.slice(0, 4) || null;
-
-    const journal =
-      meta("citation_journal_title") ||
-      meta("og:site_name") ||
-      meta("DC.publisher") ||
-      null;
-
-    const doi = meta("citation_doi") || null;
-
-    if (!title && !authors) return null;  // nothing useful
-    return { title, authors, year, journal, doi, url };
+    if (!title) return null;
+    return {
+      title,
+      authors: authorNames.map(parseName).filter(Boolean) as Author[],
+      year: dm?.[1],
+      month: !scholarly && dm?.[2] ? MONTHS[Number(dm[2]) - 1] : undefined,
+      day: !scholarly && dm?.[3] ? String(Number(dm[3])) : undefined,
+      journal: one("citation_journal_title", "og:site_name", "DC.publisher"),
+      volume: one("citation_volume"),
+      issue: one("citation_issue"),
+      pages: [one("citation_firstpage"), one("citation_lastpage")].filter(Boolean).join("–") || undefined,
+      doi: doi ? cleanDoi(doi) ?? undefined : undefined,
+      url,
+      kind: scholarly ? "article" : "webpage",
+    };
   } catch { return null; }
 }
 
-// ── PDF base64 text extraction ───────────────────────────────────────────────
-function extractPdfText(b64: string): string {
-  try {
-    const buf = Buffer.from(b64, "base64");
-    // Method 1: try extracting raw text objects from PDF stream
-    const str = buf.toString("binary");
-    const textChunks: string[] = [];
-
-    // Look for text in parentheses (PDF text operators: (text) Tj  or [(text)] TJ)
-    const parens = str.match(/\(([^\)]{3,})\)/g) || [];
-    for (const p of parens) {
-      const clean = p.slice(1, -1).replace(/[^\x20-\x7E]/g, " ").trim();
-      if (clean.length > 3 && !/^[\d. ]+$/.test(clean)) textChunks.push(clean);
-    }
-
-    // Method 2: scan for longer readable ASCII strings (fallback)
-    const readable = str.match(/[ \w.,:\-\/]{5,}/g) || [];
-    for (const r of readable) {
-      const t = r.trim();
-      if (t.length > 5 && !/^[\d. ]+$/.test(t)) textChunks.push(t);
-    }
-
-    const combined = [...new Set(textChunks)].join(" ").slice(0, 6000);
-    return combined || "";
-  } catch { return ""; }
+// ── AI: read details out of loose text or an uploaded file ──────────────────
+async function extractWithAI(text: string, fileName?: string): Promise<CiteSource | null> {
+  const prompt =
+    "Read the citation details of ONE academic source from the text below. " +
+    "Copy values exactly as they appear. Use null for anything not stated in the text. Never guess.\n\n" +
+    (fileName ? `FILE NAME: ${fileName}\n` : "") +
+    "TEXT:\n" + text.slice(0, 6000) + "\n\n" +
+    'Return ONLY JSON: {"title": string|null, "authors": [{"firstName": string, "lastName": string}], ' +
+    '"year": string|null, "journal": string|null, "volume": string|null, "issue": string|null, "pages": string|null, "doi": string|null}';
+  const r = await askGroqJSON<{
+    title: string | null; authors?: Author[] | null; year?: string | null; journal?: string | null;
+    volume?: string | null; issue?: string | null; pages?: string | null; doi?: string | null;
+  }>(prompt, 1500);
+  if (!r?.title) return null;
+  return {
+    title: r.title,
+    authors: (r.authors || []).filter((a) => a?.lastName),
+    year: r.year || undefined,
+    journal: r.journal || undefined,
+    volume: r.volume || undefined,
+    issue: r.issue || undefined,
+    pages: r.pages || undefined,
+    doi: r.doi ? cleanDoi(r.doi) ?? undefined : undefined,
+    kind: "article",
+  };
 }
 
-// ── Extract DOI from string ──────────────────────────────────────────────────
-function extractDoi(s: string): string | null {
-  const m = s.match(/10\.\d{4,}\/\S+/);
-  return m ? m[0].replace(/[.,;)\]]+$/, "") : null;
-}
-
-// ── Format metadata object into a string for the AI ─────────────────────────
-function formatMeta(m: any, sourceUrl?: string): string {
-  const lines = [
-    m.title   ? "Title: " + m.title : null,
-    m.authors ? "Authors: " + m.authors : null,
-    m.year    ? "Year: " + m.year : null,
-    m.journal ? "Journal: " + m.journal : null,
-    m.volume  ? "Volume: " + m.volume + (m.issue ? ", Issue: " + m.issue : "") + (m.pages ? ", Pages: " + m.pages : "") : null,
-    m.publisher ? "Publisher: " + m.publisher : null,
-    m.doi     ? "DOI: " + m.doi : null,
-    "URL: " + (m.url || sourceUrl || "N/A"),
-  ];
-  return lines.filter(Boolean).join("\n");
+function formatAll(source: CiteSource) {
+  return {
+    apa: formatReference(source, "APA").text,
+    mla: formatReference(source, "MLA").text,
+    chicago: formatReference(source, "Chicago").text,
+  };
 }
 
 // ── Main POST handler ────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
+  let body: { url?: string; doi?: string; text?: string; fileName?: string };
   try {
-    const body = await req.json() as {
-      url?: string; doi?: string; text?: string;
-      fileBase64?: string; fileName?: string;
-    };
-    const { url, doi, text, fileBase64, fileName } = body;
-    const rawInput = (url || doi || text || "").trim();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "The request couldn't be read." }, { status: 400 });
+  }
+  const url = body.url?.trim();
+  const text = body.text?.trim();
+  const fileName = body.fileName?.trim();
+  const doi = cleanDoi(body.doi || "") || (!fileName ? cleanDoi(url || "") || cleanDoi(text || "") : null);
 
-    if (!rawInput && !fileBase64) {
-      return NextResponse.json({ error: "No source provided." }, { status: 400 });
-    }
+  if (!url && !doi && !text) {
+    return NextResponse.json({ error: "Enter a link or DOI, choose a file, or pick an article from your Library." }, { status: 400 });
+  }
 
-    let contextForAI = "";
-    let sourceType = "unknown";
+  let source: CiteSource | null = null;
+  let origin: Origin = "none";
+  let note = "";
 
-    // ── Priority 1: File upload ──────────────────────────────────────────────
-    if (fileBase64 && fileName) {
-      sourceType = "file";
-      let extractedText = "";
-
-      if (fileName.toLowerCase().endsWith(".pdf")) {
-        extractedText = extractPdfText(fileBase64);
-        console.log("[Citation] PDF extracted text length:", extractedText.length);
-      } else {
-        // Plain text / docx fragment
-        extractedText = Buffer.from(fileBase64, "base64").toString("utf-8").slice(0, 6000);
-      }
-
-      if (extractedText.length > 30) {
-        contextForAI =
-          "FILE: " + fileName + "\n" +
-          "EXTRACTED TEXT (use to infer title, authors, year, journal from this):\n" +
-          extractedText;
-      } else {
-        contextForAI =
-          "FILE: " + fileName + "\n" +
-          "(Could not extract readable text from this file. " +
-          "Infer as much as possible from the filename. If it looks like an academic paper code, note that.)";
+  try {
+    // 1. A DOI anywhere in the input (or on the first pages of a file) → CrossRef, then Semantic Scholar.
+    const lookupDoi = doi || (fileName && text ? cleanDoi(text) : null);
+    if (lookupDoi) {
+      source = await fetchCrossRef(lookupDoi);
+      if (source) origin = "crossref";
+      else {
+        source = await fetchSemanticScholar(lookupDoi);
+        if (source) origin = "semanticscholar";
       }
     }
 
-    // ── Priority 2: DOI ─────────────────────────────────────────────────────
-    else if (doi || (!text && extractDoi(rawInput))) {
-      const detectedDoi = doi || extractDoi(rawInput)!;
-      sourceType = "doi";
-      console.log("[Citation] Fetching DOI:", detectedDoi);
-
-      let meta = await fetchCrossRef(detectedDoi);
-      if (!meta || !meta.title) {
-        console.log("[Citation] CrossRef miss, trying Semantic Scholar");
-        const ss = await fetchSemanticScholar(detectedDoi);
-        if (ss) meta = { ...meta, ...ss } as any;
-      }
-
-      if (meta && meta.title) {
-        contextForAI = "METADATA FROM DATABASE:\n" + formatMeta(meta);
-      } else {
-        contextForAI = "DOI: " + detectedDoi + " (lookup failed — infer from DOI pattern)";
-      }
-      console.log("[Citation] Context:", contextForAI.slice(0, 200));
+    // 2. A web link → the page's own citation tags.
+    if (!source && url && /^https?:\/\//i.test(url)) {
+      source = await fetchHtmlMeta(url);
+      if (source) origin = "page";
     }
 
-    // ── Priority 3: URL ─────────────────────────────────────────────────────
-    else if (url || (!text && rawInput.startsWith("http"))) {
-      const detectedUrl = url || rawInput;
-      sourceType = "url";
-      console.log("[Citation] Fetching URL:", detectedUrl);
-
-      // Try HTML meta tags first
-      let found = await fetchHtmlMeta(detectedUrl);
-
-      // If not found, try Semantic Scholar search with the URL
-      if (!found || !found.title) {
-        console.log("[Citation] HTML meta miss, trying Semantic Scholar search");
-        const ss = await fetchSemanticScholar(detectedUrl);
-        if (ss?.title) found = ss as any;
-      }
-
-      if (found && found.title) {
-        contextForAI = "METADATA FROM SOURCE:\n" + formatMeta(found, detectedUrl);
-      } else {
-        contextForAI = "URL: " + detectedUrl + "\n(Could not retrieve metadata — cite as a general webpage using the URL)";
-      }
-      console.log("[Citation] Context:", contextForAI.slice(0, 200));
+    // 3. Loose text or a file's text → the AI reads the details out (the student is told to check them).
+    if (!source && text && text.length > 30) {
+      source = await extractWithAI(text, fileName);
+      if (source) origin = "ai";
     }
 
-    // ── Priority 4: Plain text ───────────────────────────────────────────────
-    else {
-      sourceType = "text";
-      contextForAI = "Source: " + rawInput;
+    if (!source) {
+      note = lookupDoi
+        ? "No database had details for this DOI. Check that it's typed correctly, or fill in the details yourself."
+        : url
+          ? "This page doesn't publish citation details. Fill them in from the page itself."
+          : "Couldn't find citation details in this text. Fill them in yourself.";
+      source = {
+        title: fileName ? fileName.replace(/\.(pdf|txt)$/i, "") : "",
+        authors: [],
+        doi: lookupDoi ?? undefined,
+        url: lookupDoi ? `https://doi.org/${lookupDoi}` : url,
+        kind: url && !lookupDoi ? "webpage" : "article",
+      };
     }
 
-    const prompt =
-      "You are a precise academic citation engine.\n\n" +
-      "Generate APA 7th, MLA 9th, and Chicago 17th citations for:\n\n" +
-      "TYPE: " + sourceType + "\n" +
-      "DATA:\n" + contextForAI + "\n\n" +
-      "RULES:\n" +
-      "- Return ONLY a JSON object. No markdown, no preamble.\n" +
-      "- Use the data exactly as given.\n" +
-      '- Missing dates → "n.d.", missing authors → "Unknown Author".\n' +
-      "- File sources: infer author/title/year from the extracted text.\n" +
-      "- URL sources without metadata: cite as a webpage with access date 2025.\n" +
-      '- Output: {"apa": "...", "mla": "...", "chicago": "..."}\n\n' +
-      "JSON ONLY:";
-
-    const result = await askGroqJSON<{ apa: string; mla: string; chicago: string }>(prompt, 4000);
-    console.log("--- CITATION RESPONSE ---\n", JSON.stringify(result), "\n-------------------------");
-    return NextResponse.json({
-      apa: result.apa || "Citation unavailable.",
-      mla: result.mla || "Citation unavailable.",
-      chicago: result.chicago || "Citation unavailable.",
-    });
-  } catch (error: any) {
+    return NextResponse.json({ source, origin, note, ...formatAll(source) });
+  } catch (error: unknown) {
     console.error("Citation API Error:", error);
-    return NextResponse.json({ error: "Citation engine error: " + error.message }, { status: 500 });
+    const raw = error instanceof Error ? error.message : String(error);
+    const message = /rate|429|limit/i.test(raw)
+      ? "The AI service is busy right now. Wait a minute and try again, or fill in the details yourself."
+      : "Couldn't look up this source right now. Try again, or fill in the details yourself.";
+    return NextResponse.json({ error: message, detail: raw }, { status: 500 });
   }
 }

@@ -68,13 +68,13 @@ export default function FolderPickerPopup({
                 <button
                   key={f.id}
                   onClick={() => onPick(f.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all text-left group ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-left group ${
                     isSaved
-                      ? "bg-[#521118] text-[#e8e4df] shadow-md shadow-[#521118]/20"
+                      ? "bg-[#521118] text-[#f5f2ed]"
                       : "hover:bg-[#2b090d]/5 text-[#2b090d]/70"
                   }`}
                 >
-                  <div className={`p-2 rounded-lg transition-colors ${isSaved ? "bg-[#e8e4df]/20 text-[#e8e4df]" : "bg-[#2b090d]/5 text-[#521118]/70 group-hover:bg-[#521118]/10"}`}>
+                  <div className={`p-2 rounded-lg transition-colors ${isSaved ? "bg-[#e8e4df]/20 text-[#f5f2ed]" : "bg-[#2b090d]/5 text-[#521118]/70 group-hover:bg-[#521118]/10"}`}>
                     <FolderOpen size={16} />
                   </div>
                   <span className="flex-1 truncate">{f.name}</span>
@@ -111,7 +111,7 @@ export default function FolderPickerPopup({
                 <button
                   onClick={handleCreateFolder}
                   disabled={!newFolderName.trim()}
-                  className="flex-[2] px-5 py-2.5 rounded-2xl font-bold text-[#f4f2f0] bg-[#521118] hover:bg-[#2b090d] transition text-sm disabled:opacity-50 shadow-lg shadow-[#2b090d]/20"
+                  className="flex-[2] px-5 py-2.5 rounded-xl font-semibold text-[#f5f2ed] bg-[#521118] hover:bg-[#2b090d] transition text-sm disabled:opacity-50"
                 >
                   Create & Save
                 </button>

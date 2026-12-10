@@ -152,7 +152,7 @@ function TogglePill({ active, onClick, children }: { active: boolean; onClick: (
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-sm font-medium text-left transition-colors
+      className={`min-h-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-medium text-left transition-colors
         ${active ? "bg-[#521118] border-[#521118] text-[#f5f2ed]" : "bg-white border-[#2b090d]/12 text-stone-800 hover:border-[#521118]/35"}`}
     >
       {active && <Check size={15} aria-hidden="true" className="shrink-0" />}
@@ -656,7 +656,7 @@ export default function GenerateResearchModal({
                   onClick={handleNext}
                   disabled={!canNext() || generating}
                   aria-busy={generating}
-                  className="min-h-12 flex items-center gap-2 bg-[#521118] hover:bg-[#2b090d] disabled:bg-[#521118]/15 disabled:text-[#521118]/60 text-[#f5f2ed] px-6 rounded-2xl font-semibold transition-colors"
+                  className="min-h-12 flex items-center gap-2 bg-[#521118] hover:bg-[#2b090d] disabled:bg-[#521118]/15 disabled:text-[#521118]/60 text-[#f5f2ed] px-6 rounded-xl font-semibold transition-colors"
                 >
                   {generating ? (
                     <><Loader2 size={17} className="animate-spin" aria-hidden="true" /> Suggesting topics…</>

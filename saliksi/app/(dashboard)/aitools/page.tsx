@@ -1,19 +1,20 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from "react";
 import Link from "next/link";
-import { RiGeminiLine } from "react-icons/ri";
 import {
     Zap, AlertTriangle, GitGraph, Upload, X,
     ChevronDown, ChevronRight, Loader2, RefreshCw,
     BookOpen, CheckSquare, Square, ShieldCheck,
-    Copy, Check, Info, ArrowRight,
+    Copy, Check, Info, ArrowRight, Globe, Unlock, Sparkles,
 } from "lucide-react";
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import { getStoredFolders, type Folder, type SavedArticle } from "@/lib/libraryStore";
 import { motion, AnimatePresence } from "framer-motion";
 import Dropdown from "@/components/ui/Dropdown";
+import StrengthBadge from "@/components/StrengthBadge";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -119,13 +120,6 @@ function toSource(article: SavedArticle, folderName: string): Source {
         url: article.url,
         fromFolder: folderName,
     };
-}
-
-function credColor(score?: number) {
-    if (score == null) return "text-[#521118] bg-[#521118]/5 border-[#521118]/15";
-    if (score >= 80) return "text-emerald-800 bg-emerald-50 border-emerald-200";
-    if (score >= 60) return "text-amber-800 bg-amber-50 border-amber-200";
-    return "text-rose-800 bg-rose-50 border-rose-200";
 }
 
 /** Turns a raw API/network error into something a student can act on. */
@@ -247,7 +241,7 @@ function SourceCard({ source, index, onRemove }: { source: Source; index: number
         <div
             id={`source-${index + 1}`}
             tabIndex={-1}
-            className="scroll-mt-24 bg-white border border-[#2b090d]/10 rounded-2xl p-4 flex items-start gap-3 outline-none transition-shadow focus:ring-2 focus:ring-[#521118] focus:ring-offset-2 focus:ring-offset-[#FAF8F5]"
+            className="scroll-mt-24 bg-white/70 border border-[#2b090d]/[0.07] rounded-xl p-4 flex items-start gap-3 outline-none transition-shadow focus:ring-2 focus:ring-[#521118] focus:ring-offset-2 focus:ring-offset-[#FAF8F5]"
         >
             <span className="mt-0.5 shrink-0 text-sm font-semibold tabular-nums text-[#521118]">[{index + 1}]</span>
             <div className="flex-1 min-w-0">
@@ -255,21 +249,19 @@ function SourceCard({ source, index, onRemove }: { source: Source; index: number
                 <p className="text-xs text-stone-600 mt-1">
                     {source.authors} · {source.journal} · {source.year}
                 </p>
-                <div className="flex items-center gap-1.5 flex-wrap mt-2 empty:hidden">
-                    {source.credibility != null && (
-                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border tabular-nums ${credColor(source.credibility)}`}>
-                            Credibility {source.credibility}/100
-                        </span>
-                    )}
+                <div className="flex items-center gap-x-3 gap-y-1.5 flex-wrap mt-3">
+                    <StrengthBadge score={source.credibility && source.credibility > 0 ? source.credibility : null} />
                     {source.localSource && (
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full border bg-[#521118]/5 text-[#521118] border-[#521118]/15">
-                            {source.source || "Local"}
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#521118]">
+                            <Globe size={12} aria-hidden="true" /> Philippine source
                         </span>
                     )}
                     {source.openAccess && (
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">Open access</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2b090d]/75">
+                            <Unlock size={12} aria-hidden="true" /> Free to read
+                        </span>
                     )}
-                    {source.fromFolder && <span className="text-xs text-stone-600">in {source.fromFolder}</span>}
+                    {source.fromFolder && <span className="text-xs text-[#2b090d]/65">in {source.fromFolder}</span>}
                     {source.note && <span className="text-xs text-amber-800">{source.note}</span>}
                 </div>
             </div>
@@ -288,7 +280,7 @@ function SourceCard({ source, index, onRemove }: { source: Source; index: number
 
 // ── Result shell shared by all tools ──────────────────────────────────────
 
-const PANEL = "bg-white border border-[#2b090d]/10 rounded-2xl shadow-sm";
+const PANEL = "surface-card";
 
 function RunPrompt({ title, description, count, loading, onRun, children, disabled }: {
     title: string; description: string; count: number; loading: boolean; onRun: () => void;
@@ -306,7 +298,7 @@ function RunPrompt({ title, description, count, loading, onRun, children, disabl
                     type="button"
                     onClick={onRun}
                     disabled={loading || disabled}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-[#FAF8F5] hover:bg-[#2b090d] transition-colors disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-600"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-600"
                 >
                     {loading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
                     {loading ? "Working…" : `Run on ${count} sources`}
@@ -1180,19 +1172,13 @@ export default function AIToolsPage() {
 
     return (
         <main className="min-h-screen w-full pb-20 font-sans">
-            <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-20 sm:pt-16">
+            <div className="page-container">
                 {/* Header */}
-                <header className="mb-10 flex items-center gap-4">
-                    <div className="hidden sm:flex bg-[#521118]/10 text-[#521118] p-3.5 rounded-2xl shrink-0" aria-hidden>
-                        <RiGeminiLine size={28} />
-                    </div>
-                    <div className="min-w-0">
-                        <h1 className="page-title">AI Tools</h1>
-                        <p className="text-[#521118]/80 text-base sm:text-lg mt-1 [text-wrap:pretty]">
-                            Pick your sources, choose a tool, then check what it found against the papers.
-                        </p>
-                    </div>
-                </header>
+                <PageHeader
+                    icon={<Sparkles />}
+                    title="AI Tools"
+                    description="Pick your sources, choose a tool, then check what it found against the papers."
+                />
 
                 {/* Step 1: Sources */}
                 <section className="mb-10" aria-label="Step 1: Sources">
@@ -1201,7 +1187,7 @@ export default function AIToolsPage() {
                         title="Sources"
                         aside={count > 0 && <span className="text-sm text-stone-600 tabular-nums">{count} selected</span>}
                     />
-                    <div className="bg-white/70 border border-[#2b090d]/10 rounded-2xl">
+                    <div className="surface-card">
                         <AnimatePresence mode="wait" initial={false}>
                             {showSelector ? (
                                 <motion.div
@@ -1220,7 +1206,7 @@ export default function AIToolsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowSelector(false)}
-                                            className="rounded-xl bg-[#521118] px-5 py-2.5 text-sm font-semibold text-[#FAF8F5] hover:bg-[#2b090d] transition-colors"
+                                            className="rounded-xl bg-[#521118] px-5 py-2.5 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors"
                                         >
                                             Done
                                         </button>
@@ -1250,7 +1236,7 @@ export default function AIToolsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setShowSelector(true)}
-                                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#521118] px-6 py-3 text-sm font-semibold text-[#FAF8F5] hover:bg-[#2b090d] transition-colors"
+                                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#521118] px-6 py-3 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors"
                                     >
                                         <BookOpen size={16} /> Choose sources
                                     </button>
@@ -1307,8 +1293,8 @@ export default function AIToolsPage() {
                                     disabled={!canUseTool}
                                     onClick={() => setActiveTool(id)}
                                     className={`text-left rounded-xl border p-3 sm:p-4 transition disabled:cursor-not-allowed disabled:opacity-55 ${active
-                                        ? "border-[#521118] bg-[#521118] text-[#FAF8F5]"
-                                        : "border-[#2b090d]/12 bg-white text-[#2b090d] enabled:hover:border-[#521118]/40 enabled:hover:bg-[#521118]/5"
+                                        ? "border-[#521118] bg-[#521118] text-[#f5f2ed]"
+                                        : "border-[#2b090d]/[0.07] bg-[#efebe6]/70 text-[#2b090d] enabled:hover:border-[#521118]/40"
                                         }`}
                                 >
                                     <span className="flex items-center gap-2 font-semibold text-sm sm:text-base">

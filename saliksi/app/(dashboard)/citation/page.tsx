@@ -1,512 +1,706 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import {
-  FileText, Link as LinkIcon, Copy, Check, Upload,
-  BookOpen, AlertCircle, X, Loader2, FolderOpen,
-  ChevronDown, ChevronUp, Search, Library
-} from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useLibrary } from '@/lib/libraryContext';
-import { useDevMode } from '@/lib/devModeContext';
-import type { SavedArticle } from '@/lib/libraryStore';
-import { TfiQuoteLeft } from 'react-icons/tfi';
+  FileText, Link as LinkIcon, Copy, Check, Upload, AlertTriangle, X, Loader2,
+  FolderOpen, ChevronDown, ChevronRight, Plus, Trash2, Info, Pencil, BookOpen, Quote,
+} from "lucide-react";
+import Link from "next/link";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useLibrary } from "@/lib/libraryContext";
+import { useDevMode } from "@/lib/devModeContext";
+import type { SavedArticle } from "@/lib/libraryStore";
+import {
+  formatReference, missingDetails, copyReference, sortReferences, toSentenceCase,
+  type CiteSource, type CiteStyle,
+} from "@/lib/citeFormat";
 
-type InputMode = 'link' | 'file' | 'library';
+type InputMode = "link" | "file" | "library";
+type Origin = "crossref" | "semanticscholar" | "page" | "ai" | "none" | "library";
+type RefEntry = { id: string; source: CiteSource };
+
+const STYLES: { id: CiteStyle; label: string; listName: string }[] = [
+  { id: "APA", label: "APA 7", listName: "References" },
+  { id: "MLA", label: "MLA 9", listName: "Works Cited" },
+  { id: "Chicago", label: "Chicago 17", listName: "Bibliography" },
+];
+const STYLE_KEY = "saliksi_cite_style";
+const LIST_KEY = "saliksi_reference_list_v1";
+const PDF_MAX_PAGES = 3;
+
+const ORIGIN_NOTE: Record<Origin, { text: string; warn: boolean }> = {
+  crossref: { text: "Found in CrossRef, the official DOI registry.", warn: false },
+  semanticscholar: { text: "Found in Semantic Scholar. Check the details against the paper.", warn: false },
+  page: { text: "Read from the citation details the page publishes. Check them against the page.", warn: false },
+  library: { text: "From your Library.", warn: false },
+  ai: { text: "The AI read these details from your text. Check every field against the source before you use it.", warn: true },
+  none: { text: "", warn: true },
+};
 
 async function extractPdfText(file: File): Promise<string> {
   try {
     const pdfjsLib = await import("pdfjs-dist");
-    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-      "pdfjs-dist/build/pdf.worker.min.mjs",
-      import.meta.url
-    ).toString();
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    const maxPages = Math.min(pdf.numPages, 6);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
     const parts: string[] = [];
-    for (let i = 1; i <= maxPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
+    for (let i = 1; i <= Math.min(pdf.numPages, PDF_MAX_PAGES); i++) {
+      const content = await (await pdf.getPage(i)).getTextContent();
       parts.push(content.items.map((item: unknown) => ((item as { str?: string }).str ?? "")).join(" "));
     }
-    return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 5000);
+    return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 6000);
   } catch {
     return "";
   }
 }
 
-export default function CitationPage() {
-  const { folders } = useLibrary();
-  const { addLog, startLogGroup, streamAITrace } = useDevMode();
-  const [mode, setMode] = useState<InputMode>('link');
-  const [input, setInput] = useState('');
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [selectedArticle, setSelectedArticle] = useState<SavedArticle | null>(null);
-  const [selectedFolderName, setSelectedFolderName] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [citation, setCitation] = useState<{ apa?: string; mla?: string; chicago?: string } | null>(null);
-  const [statusMsg, setStatusMsg] = useState('');
-  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
-  const [showLibraryPicker, setShowLibraryPicker] = useState(false);
-
-  const [isAnimating, setIsAnimating] = useState(true);
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-
-
-  const toggleFolder = (id: string) =>
-    setExpandedFolders((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-
-  const handleGenerate = async () => {
-    if (mode === 'link' && !input.trim()) {
-      setError("Please enter a URL or DOI.");
-      return;
-    }
-    if (mode === 'file' && !selectedFile) {
-      setError("Please upload a file.");
-      return;
-    }
-    if (mode === 'library' && !selectedArticle) {
-      setError("Please select an article from your library.");
-      return;
-    }
-
-    setIsGenerating(true);
-    setError(null);
-    setCitation(null);
-
-    const sourceName = "Citation Evaluator";
-    const runTitle = mode === 'library' && selectedArticle ? `Citing: ${selectedArticle.title}` : mode === 'file' && selectedFile ? `Citing: ${selectedFile.name}` : `Citing Source`;
-    const groupId = startLogGroup("/citation", runTitle, sourceName);
-
-
-    try {
-      let payload: {
-        text?: string;
-        url?: string;
-        doi?: string;
-        fileBase64?: string;
-        fileName?: string;
-      } = {};
-
-      if (mode === 'library' && selectedArticle) {
-        setStatusMsg('Building citation from library metadata…');
-        payload.text = [
-          `Title: ${selectedArticle.title}`,
-          `Authors: ${Array.isArray(selectedArticle.authors) ? selectedArticle.authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") : (selectedArticle.authors || "Unknown")}`,
-          `Year: ${selectedArticle.year}`,
-          `Journal: ${selectedArticle.journal}`,
-          selectedArticle.url ? `URL: ${selectedArticle.url}` : '',
-        ].filter(Boolean).join('\n');
-      } else if (mode === 'file' && selectedFile) {
-        setStatusMsg('Reading and extracting file text…');
-        const isPDF = selectedFile.type === "application/pdf" || selectedFile.name.toLowerCase().endsWith(".pdf");
-
-        let extracted = "";
-        if (isPDF) {
-          extracted = await extractPdfText(selectedFile);
-        } else {
-          extracted = (await selectedFile.text().catch(() => "")).slice(0, 5000);
-        }
-
-        if (extracted.trim().length > 30) {
-          payload.text = `FILE: ${selectedFile.name}\nEXTRACTED TEXT:\n${extracted}`;
-        } else {
-          payload.text = `FILE: ${selectedFile.name}\n(Could not read text accurately from this file. Infer as much as possible from the filename.)`;
-        }
-        setStatusMsg('Generating citation from text…');
-      } else {
-        const clean = input.trim();
-        const doiMatch = clean.match(/10\.\d{4,}\/\S+/);
-        if (doiMatch) {
-          setStatusMsg('Fetching metadata from CrossRef…');
-          payload.doi = doiMatch[0].replace(/[.,;)]+$/, '');
-        } else if (clean.startsWith('http')) {
-          setStatusMsg('Fetching page metadata…');
-          payload.url = clean;
-        } else {
-          payload.text = clean;
-          setStatusMsg('Generating citation from text…');
-        }
-      }
-
-      setStatusMsg('Generating citations with Groq…');
-
-      // Stream real AI reasoning into dev panel
-      const inputDesc = payload.doi ? `DOI: ${payload.doi}` : payload.url ? `URL: ${payload.url}` : `Text (${(payload.text || '').length} chars)`;
-      streamAITrace(
-        groupId,
-        "Generate APA, MLA, and Chicago citations",
-        `The system resolves source metadata using CrossRef (DOI lookup), Semantic Scholar (paper search), and HTML meta-tag scraping (for URLs). Input: ${inputDesc}. Once metadata is gathered (title, authors, year, journal, DOI), it sends a structured prompt to Groq LLM asking for APA 7th, MLA 9th, and Chicago 17th citations. Response format: strict JSON {apa, mla, chicago}. Temperature 0.1, max 4000 tokens.`
-      );
-
-      const res = await fetch('/api/citation', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || 'Server error occurred.');
-
-
-      setCitation(data);
-      setInput('');
-      setSelectedFile(null);
-    } catch (err: unknown) {
-      const errMsg = err instanceof Error ? err.message : 'Failed to generate citation.';
-      addLog(`⟩ Citation generation failed: ${errMsg}`, groupId);
-      setError(errMsg);
-    } finally {
-      setIsGenerating(false);
-      setStatusMsg('');
-    }
+function fromLibrary(a: SavedArticle): CiteSource {
+  return {
+    title: a.title,
+    authors: Array.isArray(a.authors) ? a.authors.filter((x) => x.lastName && x.lastName !== "Unknown") : [],
+    year: a.year,
+    month: a.month,
+    day: a.day,
+    journal: a.journal,
+    url: a.url,
+    kind: "article",
   };
+}
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setError(null);
-      setCitation(null);
-      // Trigger generation immediately
-      handleGenerate();
-    }
-  };
+function authorLine(authors: CiteSource["authors"]) {
+  return authors.map((a) => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") || "Unknown author";
+}
 
-  const handleSelectArticle = (article: SavedArticle, folderName: string) => {
-    setSelectedArticle(article);
-    setSelectedFolderName(folderName);
-    setShowLibraryPicker(false);
-    setError(null);
-    setCitation(null);
-  };
+/** Title Case titles (most words capitalised) need converting for APA. */
+function looksTitleCase(title: string) {
+  const words = title.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && w.length > 3);
+  return words.length >= 3 && words.filter((w) => /^[A-Z]/.test(w)).length / words.length > 0.6;
+}
 
-  const totalArticles = folders.reduce((a, f) => a + f.articles.length, 0);
-
+/** A reference rendered with its italics and a hanging indent, as every style requires. */
+function Reference({ source, style, className = "" }: { source: CiteSource; style: CiteStyle; className?: string }) {
+  const { parts } = formatReference(source, style);
   return (
-    <motion.main
-      className={`min-h-screen w-full pb-24 relative font-sans bg-[#e8e4df]/30 overflow-x-hidden ${isAnimating ? "overflow-hidden" : "overflow-y-auto"}`}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        onAnimationComplete={() => setIsAnimating(false)}
-        className="w-full flex flex-col items-center"
-      >
-        <div className="max-w-4xl w-full mx-auto px-8 pt-16 relative flex flex-col items-center">
-
-          {/* Header */}
-          <div className="flex flex-col items-center text-center mb-12">
-            <div className="bg-[#521118]/10 text-[#521118] border border-[#521118]/10 p-4 rounded-3xl shadow-sm mb-6">
-              <TfiQuoteLeft size={32} />
-            </div>
-            <div>
-              <h1 className="page-title">
-                Citation Generator
-              </h1>
-              <p className="text-[#521118]/70 text-lg mt-2 font-medium max-w-2xl">
-                Generate APA, MLA, and Chicago citations from links, DOIs, files, or your library.
-              </p>
-            </div>
-          </div>
-
-          {/* Mode tabs */}
-          <div className="flex gap-3 mb-8">
-            {([
-              { id: 'link', label: 'URL or DOI', icon: <LinkIcon size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-              { id: 'file', label: 'Upload File', icon: <Upload size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-              { id: 'library', label: 'From Library', icon: <FolderOpen size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-            ] as { id: InputMode; label: string; icon: React.ReactNode }[]).map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setMode(tab.id);
-                  setError(null);
-                  setCitation(null);
-                  setSelectedArticle(null);
-                  setSelectedFile(null);
-                  setInput('');
-                  setShowLibraryPicker(false);
-                }}
-                className={`group flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold border transition-all duration-300 ${mode === tab.id
-                  ? 'bg-[#521118] text-[#e8e4df] border-[#521118] shadow-md shadow-[#521118]/20'
-                  : 'bg-white/60 backdrop-blur-md text-[#521118]/70 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
-                  }`}
-              >
-                {tab.icon} {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Generator Box */}
-          <div className="bg-white/90 backdrop-blur-md border border-[#2b090d]/10 rounded-3xl p-6 md:p-8 shadow-xl shadow-[#2b090d]/5 mb-10 w-full max-w-3xl overflow-hidden flex flex-col justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={mode}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="w-full"
-              >
-                <div className="flex flex-col sm:flex-row gap-3 items-stretch w-full">
-                  {/* Main Input/Zone Container */}
-                  <div className="relative flex-1 w-full flex items-center bg-[#F9FBFD]/50 border-2 border-[#2b090d]/10 rounded-2xl focus-within:border-[#521118] focus-within:ring-4 focus-within:ring-[#521118]/5 transition-all overflow-hidden shadow-inner h-16">
-                    {/* Link / DOI mode */}
-                    {mode === 'link' && (
-                      <div className="flex-1 flex items-center px-4 h-full">
-                        <LinkIcon className="text-[#521118]/70 shrink-0 mr-3" size={20} />
-                        <input
-                          className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-500 text-base h-full"
-                          aria-label="Article link or DOI"
-                          placeholder="https://doi.org/10.xxxx/... or any link"
-                          value={input}
-                          onChange={(e) => setInput(e.target.value)}
-                          onKeyDown={(e) => e.key === 'Enter' && handleGenerate()}
-                        />
-                      </div>
-                    )}
-
-                    {/* File upload mode */}
-                    {mode === 'file' && (
-                      <div className="flex-1 h-full">
-                        {selectedFile ? (
-                          <div className="flex items-center justify-between px-5 h-full bg-[#521118]/5">
-                            <div className="flex items-center gap-3 overflow-hidden">
-                              <FileText className="text-[#521118]" size={20} />
-                              <span className="font-bold text-[#521118] truncate text-sm">{selectedFile.name}</span>
-                            </div>
-                            <button
-                              onClick={() => setSelectedFile(null)}
-                              className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500 transition-colors"
-                            >
-                              <X size={18} />
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => fileInputRef.current?.click()}
-                            className="w-full h-full flex items-center justify-center gap-3 hover:bg-[#521118]/5 transition-colors duration-300 px-6"
-                          >
-                            <Upload size={18} className="text-[#521118]/70" />
-                            <span className="text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.15em]">Upload Research File</span>
-                          </button>
-                        )}
-                        <input
-                          type="file"
-                          ref={fileInputRef}
-                          onChange={handleFileSelect}
-                          className="hidden"
-                          accept=".txt,.doc,.docx,.pdf"
-                        />
-                      </div>
-                    )}
-
-                    {/* Library mode */}
-                    {mode === 'library' && (
-                      <div className="flex-1 h-full">
-                        {selectedArticle ? (
-                          <div className="flex items-center justify-between gap-4 bg-[#521118]/5 px-6 h-full shadow-inner">
-                            <div className="min-w-0">
-                              <p className="font-bold text-[#2b090d] text-sm leading-snug font-serif line-clamp-1">{selectedArticle.title}</p>
-                              <p className="text-[11px] text-[#521118]/70 mt-0.5 font-black uppercase tracking-widest">
-                                {selectedFolderName} · {selectedArticle.year}
-                              </p>
-                            </div>
-                            <button
-                              onClick={() => { setSelectedArticle(null); setShowLibraryPicker(true); }}
-                              className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500 hover:text-[#521118] transition-all shrink-0"
-                            >
-                              <X size={16} />
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => setShowLibraryPicker(!showLibraryPicker)}
-                            className="w-full h-full flex items-center justify-between px-6 hover:bg-[#521118]/5 transition-all duration-300 text-left group shadow-inner"
-                          >
-                            <div className="flex items-center gap-3">
-                              <FolderOpen size={18} className="text-[#521118]/70 group-hover:text-[#521118] shrink-0 transition-colors" />
-                              <span className="text-[#521118]/70 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118] transition-colors">
-                                {totalArticles === 0 ? 'No articles yet' : 'Select From Library'}
-                              </span>
-                            </div>
-                            <span className="text-[11px] font-black text-[#521118]/70 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Universal Action Button */}
-                  <button
-                    onClick={handleGenerate}
-                    disabled={isGenerating || (mode === 'link' && !input.trim()) || (mode === 'file' && !selectedFile) || (mode === 'library' && !selectedArticle)}
-                    className="group relative bg-[#521118] text-[#e8e4df] px-8 rounded-2xl font-bold hover:bg-[#2b090d] transition-all duration-300 disabled:opacity-40 whitespace-nowrap shadow-xl shadow-[#521118]/20 flex items-center justify-center gap-3 h-16 min-w-[180px] overflow-hidden active:scale-95"
-                  >
-                    <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                    {isGenerating ? <Loader2 size={20} className="animate-spin" /> : null}
-                    <span className="uppercase tracking-widest text-xs font-black">{isGenerating ? 'Generating...' : 'Cite Source'}</span>
-                  </button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Library picker */}
-            {mode === 'library' && (
-              <AnimatePresence>
-                {showLibraryPicker && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                    animate={{ height: 'auto', opacity: 1, marginTop: 16 }}
-                    exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="border border-[#2b090d]/10 rounded-2xl bg-white/40 backdrop-blur-sm shadow-inner max-h-60 overflow-y-auto">
-                      {folders.length === 0 ? (
-                        <div className="px-6 py-10 text-center text-[#521118]/70">
-                          <TfiQuoteLeft size={32} className="mx-auto mb-3 opacity-20" />
-                          <p className="text-sm font-medium italic">No articles saved yet. Save articles to your Library first.</p>
-                        </div>
-                      ) : (
-                        folders.map((folder) => (
-                          <div key={folder.id} className="border-b last:border-0 border-[#2b090d]/5">
-                            <button
-                              onClick={() => toggleFolder(folder.id)}
-                              className="w-full flex items-center gap-3 px-6 py-4 bg-[#521118]/5 hover:bg-[#521118]/10 transition-colors text-left"
-                            >
-                              <span className="text-[#521118]/70">
-                                {expandedFolders.has(folder.id) ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
-                              </span>
-                              <span className="text-sm font-black uppercase tracking-widest text-[#521118]/70">{folder.name}</span>
-                              <span className="text-[11px] font-black text-[#521118]/70 ml-auto">{folder.articles.length}</span>
-                            </button>
-
-                            {expandedFolders.has(folder.id) && (
-                              <div className="divide-y divide-[#2b090d]/5">
-                                {folder.articles.length === 0 ? (
-                                  <p className="px-10 py-4 text-xs text-[#521118]/70 italic">No articles in this folder.</p>
-                                ) : (
-                                  folder.articles.map((article) => (
-                                    <button
-                                      key={article.id}
-                                      onClick={() => handleSelectArticle(article, folder.name)}
-                                      className="w-full flex items-start gap-4 px-10 py-4 hover:bg-[#521118]/5 transition-all text-left group"
-                                    >
-                                      <FileText size={16} className="text-[#521118]/70 group-hover:text-[#521118] mt-0.5 shrink-0 transition-colors" />
-                                      <div className="min-w-0">
-                                        <p className="text-sm font-bold text-[#2b090d] leading-snug group-hover:text-[#521118] transition-colors font-serif">{article.title}</p>
-                                        <p className="text-[11px] text-[#521118]/70 mt-1 font-medium italic">
-                                          {Array.isArray(article.authors) ? article.authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") : (article.authors || "Unknown")} · {article.year}
-                                        </p>
-                                      </div>
-                                    </button>
-                                  ))
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            )}
-          </div>
-
-          {/* Status message */}
-          {isGenerating && statusMsg && (
-            <p className="mt-4 text-sm text-[#521118]/70 font-medium italic animate-pulse">{statusMsg}</p>
-          )}
-
-          {/* Error */}
-          {error && (
-            <div className="mt-6 flex items-center gap-3 text-red-700 bg-red-50 px-5 py-4 rounded-2xl text-sm font-bold border border-red-100 shadow-sm animate-in shake-1">
-              <AlertCircle size={18} /> {error}
-            </div>
-          )}
-
-          {/* Example hints — only for link mode */}
-          {mode === 'link' && !citation && !isGenerating && (
-            <div className="mb-12 flex flex-wrap justify-center gap-2 max-w-2xl">
-              {[
-                "https://doi.org/10.1016/j.ibmb.2013.01.009",
-                "https://journals.openedition.org/asiateque/1234",
-                "10.1126/science.1230444",
-              ].map((example) => (
-                <button
-                  key={example}
-                  onClick={() => setInput(example)}
-                  className="text-[11px] font-black uppercase tracking-widest px-4 py-2 bg-white/60 text-[#521118]/70 rounded-xl hover:bg-[#521118] hover:text-[#e8e4df] transition-all duration-300 border border-[#521118]/10"
-                >
-                  {example.length > 45 ? example.slice(0, 45) + '…' : example}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Results */}
-          <AnimatePresence>
-            {citation && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: 10 }}
-                className="space-y-6 w-full max-w-3xl"
-              >
-                {selectedArticle && (
-                  <div className="text-xs text-[#521118]/70 font-black uppercase tracking-widest mb-4 text-center">
-                    Citations for: <span className="text-[#521118]">{selectedArticle.title}</span>
-                  </div>
-                )}
-                <CitationBox format="APA 7th Edition" content={citation.apa || ''} />
-                <CitationBox format="MLA 9th Edition" content={citation.mla || ''} />
-                <CitationBox format="Chicago 17th Edition" content={citation.chicago || ''} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-    </motion.main>
+    <p className={`pl-8 -indent-8 font-serif text-[#2b090d] leading-relaxed break-words [overflow-wrap:anywhere] ${className}`}>
+      {parts.map((p, i) => (p.italic ? <i key={i}>{p.text}</i> : <span key={i}>{p.text}</span>))}
+    </p>
   );
 }
 
-function CitationBox({ format, content }: { format: string; content: string }) {
-  const [copied, setCopied] = useState(false);
+function CopyButton({ getRef, label = "Copy", className = "" }: { getRef: () => { text: string; html: string }; label?: string; className?: string }) {
+  const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        const ok = await copyReference(getRef());
+        setState(ok ? "ok" : "fail");
+        setTimeout(() => setState("idle"), 2000);
+      }}
+      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-[#521118] hover:bg-[#521118]/5 transition ${className}`}
+    >
+      {state === "ok" ? <Check size={15} /> : <Copy size={15} />}
+      {state === "ok" ? "Copied" : state === "fail" ? "Couldn't copy" : label}
+      <span className="sr-only" aria-live="polite">{state === "ok" ? "Copied with formatting" : ""}</span>
+    </button>
+  );
+}
 
-  const handleCopy = () => {
-    if (!content) return;
-    navigator.clipboard.writeText(content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+const FIELD = "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-[15px] text-[#2b090d] placeholder:text-stone-500 outline-none focus:border-[#521118]/60 focus:ring-2 focus:ring-[#521118]/15 transition";
+const LABEL = "block text-sm font-semibold text-[#2b090d] mb-1";
+const PANEL = "surface-card";
 
-  if (!content || content === 'Citation unavailable.') return null;
+function DetailsEditor({ source, onChange, style }: { source: CiteSource; onChange: (s: CiteSource) => void; style: CiteStyle }) {
+  const set = (patch: Partial<CiteSource>) => onChange({ ...source, ...patch });
+  const setAuthor = (i: number, patch: Partial<CiteSource["authors"][number]>) =>
+    set({ authors: source.authors.map((a, j) => (j === i ? { ...a, ...patch } : a)) });
+  const isWeb = source.kind === "webpage";
 
   return (
-    <div className="bg-white/80 backdrop-blur-md border border-[#2b090d]/10 rounded-3xl group transition-all duration-300 hover:border-[#521118]/30 p-6 shadow-sm hover:shadow-md">
-      <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#2b090d]/5">
-        <h3 className="font-black text-[11px] text-[#521118]/70 uppercase tracking-[0.2em]">{format}</h3>
-        <button
-          onClick={handleCopy}
-          className="text-[#521118]/70 hover:text-[#521118] transition-all flex items-center gap-2 text-xs font-bold bg-[#521118]/5 border border-transparent group-hover:border-[#521118]/10 hover:bg-[#521118]/10 px-4 py-2 rounded-xl"
-        >
-          {copied ? <Check size={16} className="text-[#521118]" /> : <Copy size={16} />}
-          {copied ? 'Copied!' : 'Copy'}
+    <div className="space-y-5">
+      <fieldset>
+        <legend className={LABEL}>Authors</legend>
+        <p className="text-xs text-stone-600 mb-2">Leave empty if the source names no author; the title then takes the author&apos;s place.</p>
+        <ul className="space-y-2">
+          {source.authors.map((a, i) => (
+            <li key={i} className="flex items-center gap-2">
+              <input aria-label={`Author ${i + 1} given names`} placeholder="Given names" value={a.firstName} onChange={(e) => setAuthor(i, { firstName: e.target.value })} className={FIELD} />
+              <input aria-label={`Author ${i + 1} surname`} placeholder="Surname" value={a.lastName} onChange={(e) => setAuthor(i, { lastName: e.target.value })} className={FIELD} />
+              <button type="button" onClick={() => set({ authors: source.authors.filter((_, j) => j !== i) })} className="shrink-0 p-2 rounded-lg text-stone-500 hover:text-rose-700 hover:bg-rose-50" aria-label={`Remove author ${i + 1}`}>
+                <X size={16} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button type="button" onClick={() => set({ authors: [...source.authors, { firstName: "", lastName: "" }] })} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#521118] hover:underline underline-offset-4">
+          <Plus size={15} /> Add author
         </button>
+      </fieldset>
+
+      <div>
+        <label htmlFor="cite-title" className={LABEL}>Title</label>
+        <textarea id="cite-title" rows={2} value={source.title} onChange={(e) => set({ title: e.target.value })} className={`${FIELD} resize-y`} />
+        {style === "APA" && !isWeb && looksTitleCase(source.title) && (
+          <p className="mt-1.5 text-xs text-stone-700 flex flex-wrap items-center gap-x-2 gap-y-1">
+            APA writes article titles in sentence case.
+            <button type="button" onClick={() => set({ title: toSentenceCase(source.title) })} className="font-semibold text-[#521118] underline underline-offset-4">
+              Convert
+            </button>
+            <span className="text-stone-600">then re-capitalise names of people, places and organisations.</span>
+          </p>
+        )}
       </div>
-      <p className="text-[#2b090d] leading-relaxed font-serif text-lg selection:bg-[#521118]/10">{content}</p>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="cite-kind" className={LABEL}>Type</label>
+          <select id="cite-kind" value={isWeb ? "webpage" : "article"} onChange={(e) => set({ kind: e.target.value as CiteSource["kind"] })} className={FIELD}>
+            <option value="article">Journal article</option>
+            <option value="webpage">Web page</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="cite-year" className={LABEL}>Year</label>
+          <input id="cite-year" inputMode="numeric" placeholder="Leave empty for n.d." value={source.year ?? ""} onChange={(e) => set({ year: e.target.value })} className={FIELD} />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="cite-journal" className={LABEL}>{isWeb ? "Website or publisher" : "Journal"}</label>
+          <input id="cite-journal" value={source.journal ?? ""} onChange={(e) => set({ journal: e.target.value })} className={FIELD} />
+        </div>
+        {!isWeb && (
+          <div className="grid grid-cols-3 gap-3 sm:col-span-2">
+            <div>
+              <label htmlFor="cite-vol" className={LABEL}>Volume</label>
+              <input id="cite-vol" value={source.volume ?? ""} onChange={(e) => set({ volume: e.target.value })} className={FIELD} />
+            </div>
+            <div>
+              <label htmlFor="cite-issue" className={LABEL}>Issue</label>
+              <input id="cite-issue" value={source.issue ?? ""} onChange={(e) => set({ issue: e.target.value })} className={FIELD} />
+            </div>
+            <div>
+              <label htmlFor="cite-pages" className={LABEL}>Pages</label>
+              <input id="cite-pages" placeholder="45–67" value={source.pages ?? ""} onChange={(e) => set({ pages: e.target.value })} className={FIELD} />
+            </div>
+          </div>
+        )}
+        <div>
+          <label htmlFor="cite-doi" className={LABEL}>DOI</label>
+          <input id="cite-doi" placeholder="10.xxxx/…" value={source.doi ?? ""} onChange={(e) => set({ doi: e.target.value })} className={FIELD} />
+        </div>
+        <div>
+          <label htmlFor="cite-url" className={LABEL}>Link</label>
+          <input id="cite-url" placeholder="Used when there's no DOI" value={source.url ?? ""} onChange={(e) => set({ url: e.target.value })} className={FIELD} />
+        </div>
+      </div>
     </div>
+  );
+}
+
+function StepHeading({ n, title, aside }: { n: number; title: string; aside?: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 mb-4">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#521118] text-sm font-semibold text-[#FAF8F5]" aria-hidden>{n}</span>
+      <h2 className="font-serif font-semibold text-xl text-[#2b090d]"><span className="sr-only">Step {n}: </span>{title}</h2>
+      {aside && <div className="ml-auto">{aside}</div>}
+    </div>
+  );
+}
+
+export default function CitationPage() {
+  const { folders } = useLibrary();
+  const { addLog, startLogGroup, streamAITrace } = useDevMode();
+  const [mounted, setMounted] = useState(false);
+
+  // Inputs stay put when switching modes, so nothing typed is lost.
+  const [mode, setMode] = useState<InputMode>("link");
+  const [linkInput, setLinkInput] = useState("");
+  const [fileName, setFileName] = useState("");
+  const [libraryArticleId, setLibraryArticleId] = useState("");
+  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
+
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState<{ message: string; detail?: string } | null>(null);
+
+  const [draft, setDraft] = useState<CiteSource | null>(null);
+  const [origin, setOrigin] = useState<Origin>("none");
+  const [originNote, setOriginNote] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [showOther, setShowOther] = useState(false);
+
+  const [style, setStyle] = useState<CiteStyle>("APA");
+  const [list, setList] = useState<RefEntry[]>([]);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [listNotice, setListNotice] = useState("");
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    try {
+      const savedStyle = localStorage.getItem(STYLE_KEY);
+      if (savedStyle === "APA" || savedStyle === "MLA" || savedStyle === "Chicago") setStyle(savedStyle);
+      const savedList = JSON.parse(localStorage.getItem(LIST_KEY) || "[]");
+      if (Array.isArray(savedList)) setList(savedList);
+    } catch { /* ignore corrupt storage */ }
+    setMounted(true);
+  }, []);
+
+  useEffect(() => { if (mounted) localStorage.setItem(STYLE_KEY, style); }, [mounted, style]);
+  useEffect(() => {
+    if (!mounted) return;
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch { /* storage full */ }
+  }, [mounted, list]);
+
+  const totalArticles = folders.reduce((a, f) => a + f.articles.length, 0);
+  const sortedList = useMemo(() => sortReferences(list), [list]);
+  const styleInfo = STYLES.find((s) => s.id === style)!;
+
+  const showDraft = (source: CiteSource, from: Origin, note = "") => {
+    setDraft(source);
+    setOrigin(from);
+    setOriginNote(note);
+    setEditingId(null);
+    setShowOther(false);
+    setListNotice("");
+    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
+  const lookUp = async (payload: { url?: string; doi?: string; text?: string; fileName?: string }, label: string) => {
+    setLoading(true);
+    setError(null);
+    const groupId = startLogGroup("/citation", `Citing: ${label}`, "Citation Lookup");
+    streamAITrace(
+      groupId,
+      "Look up citation details",
+      `Resolves the source's details from CrossRef (DOI), Semantic Scholar, or the page's citation meta tags. Only when none of those has them does a Groq LLM read the details out of the supplied text, and the page flags those details for the student to check. Formatting is rule-based (lib/citeFormat), not AI. Input: ${payload.doi ? `DOI ${payload.doi}` : payload.url ? `URL ${payload.url}` : `text, ${(payload.text || "").length} chars`}.`
+    );
+    try {
+      const res = await fetch("/api/citation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      let data: { source?: CiteSource; origin?: Origin; note?: string; error?: string; detail?: string } = {};
+      try { data = await res.json(); } catch { /* non-JSON */ }
+      if (!res.ok || !data.source) throw Object.assign(new Error(data.error || "Couldn't look up this source right now. Try again, or fill in the details yourself."), { detail: data.detail || `HTTP ${res.status}` });
+      addLog(`Details found via ${data.origin}.`, groupId);
+      showDraft(data.source, data.origin || "none", data.note || "");
+    } catch (err: unknown) {
+      const message = err instanceof Error && !/fetch/i.test(err.message) ? err.message : "Couldn't reach the server. Check your connection, then try again.";
+      addLog(`⟩ Citation lookup failed: ${message}`, groupId);
+      setError({ message, detail: (err as { detail?: string })?.detail });
+    } finally {
+      setLoading(false);
+      setStatus("");
+    }
+  };
+
+  const handleLinkSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const clean = linkInput.trim();
+    if (!clean) return;
+    const doi = clean.match(/10\.\d{4,}\/\S+/)?.[0].replace(/[.,;)]+$/, "");
+    if (doi) {
+      setStatus("Looking up the DOI in CrossRef…");
+      lookUp({ doi }, doi);
+    } else if (/^https?:\/\//i.test(clean)) {
+      setStatus("Reading the page's citation details…");
+      lookUp({ url: clean }, clean);
+    } else {
+      setStatus("Reading the details from your text…");
+      lookUp({ text: clean }, clean.slice(0, 40));
+    }
+  };
+
+  // The file is passed straight in, so generation never reads a stale "no file yet" state.
+  const handleFile = async (file: File) => {
+    setFileName(file.name);
+    setError(null);
+    setLoading(true);
+    setStatus("Reading the file…");
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    const text = isPdf ? await extractPdfText(file) : (await file.text().catch(() => "")).slice(0, 6000);
+    if (text.trim().length < 30) {
+      setLoading(false);
+      setStatus("");
+      showDraft(
+        { title: file.name.replace(/\.(pdf|txt)$/i, ""), authors: [], kind: "article" },
+        "none",
+        "Couldn't read text from this file (scanned PDFs are images, not text). Fill in the details from the paper's first page, or paste its DOI under Link or DOI."
+      );
+      return;
+    }
+    setStatus("Looking for a DOI, then reading the details…");
+    await lookUp({ text, fileName: file.name }, file.name);
+  };
+
+  const pickArticle = (article: SavedArticle) => {
+    setLibraryArticleId(article.id);
+    setError(null);
+    showDraft(fromLibrary(article), "library");
+  };
+
+  const addToList = () => {
+    if (!draft) return;
+    if (editingId) {
+      setList((l) => l.map((e) => (e.id === editingId ? { ...e, source: draft } : e)));
+      setListNotice("Updated in your list.");
+      setEditingId(null);
+      return;
+    }
+    const dup = list.find((e) => e.source.title.trim().toLowerCase() === draft.title.trim().toLowerCase() && (e.source.year || "") === (draft.year || ""));
+    if (dup) {
+      setListNotice("This source is already in your list.");
+      return;
+    }
+    setList((l) => [...l, { id: `ref_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, source: draft }]);
+    setListNotice("Added to your list.");
+  };
+
+  const editEntry = (entry: RefEntry) => {
+    setDraft(entry.source);
+    setOrigin("library");
+    setOriginNote("");
+    setEditingId(entry.id);
+    setListNotice("");
+    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
+  const listRef = () => {
+    const refs = sortedList.map((e) => formatReference(e.source, style));
+    return {
+      text: refs.map((r) => r.text).join("\n\n"),
+      html: refs.map((r) => `<p style="margin:0 0 0 0.5in;text-indent:-0.5in;line-height:2">${r.html}</p>`).join(""),
+    };
+  };
+
+  if (!mounted) return null;
+
+  const missing = draft ? missingDetails(draft) : [];
+  const draftReady = !!draft && draft.title.trim().length > 0;
+  const originInfo = origin === "none" ? { text: originNote, warn: true } : ORIGIN_NOTE[origin];
+
+  return (
+    <main className="min-h-screen w-full pb-24 font-sans">
+      <div className="page-container">
+        <PageHeader
+          icon={<Quote />}
+          title="Citation Generator"
+          description="Find a source, check its details, and build your reference list in APA, MLA or Chicago."
+        />
+
+        {/* Step 1 */}
+        <section className="mb-10" aria-label="Step 1: Find the source">
+          <StepHeading n={1} title="Find the source" />
+          <div className={`${PANEL} p-4 sm:p-6 space-y-4`}>
+            <div role="radiogroup" aria-label="How to find the source" className="grid grid-cols-3 rounded-xl border border-stone-200 bg-stone-50 p-1">
+              {([
+                { id: "link", label: "Link or DOI", short: "Link / DOI", Icon: LinkIcon },
+                { id: "file", label: "File", short: "File", Icon: Upload },
+                { id: "library", label: "Library", short: "Library", Icon: FolderOpen },
+              ] as const).map(({ id, label, short, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === id}
+                  onClick={() => { setMode(id); setError(null); }}
+                  className={`flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-semibold transition ${mode === id ? "bg-white text-[#521118] shadow-sm" : "text-stone-600 hover:text-[#2b090d]"}`}
+                >
+                  <Icon size={15} className="shrink-0 hidden sm:block" aria-hidden />
+                  <span className="sm:hidden whitespace-nowrap">{short}</span>
+                  <span className="hidden sm:inline">{label}</span>
+                </button>
+              ))}
+            </div>
+
+            {mode === "link" && (
+              <form onSubmit={handleLinkSubmit} className="space-y-3">
+                <label htmlFor="cite-link" className="sr-only">Link, DOI, or the reference as text</label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="cite-link"
+                    value={linkInput}
+                    onChange={(e) => setLinkInput(e.target.value)}
+                    placeholder="Paste a DOI, article link, or reference text"
+                    className={`${FIELD} sm:flex-1 py-3`}
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading || !linkInput.trim()}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#521118] px-6 py-3 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-600"
+                  >
+                    {loading ? <Loader2 size={16} className="animate-spin" /> : null}
+                    {loading ? "Looking up…" : "Look up"}
+                  </button>
+                </div>
+                <p className="text-xs text-stone-600 [text-wrap:pretty]">
+                  A DOI is the most reliable: it&apos;s the code starting with 10. on the article&apos;s first page. Try{" "}
+                  {["10.1126/science.1230444", "10.1016/j.ibmb.2013.01.009"].map((ex, i) => (
+                    <span key={ex}>
+                      {i > 0 && " or "}
+                      <button type="button" onClick={() => setLinkInput(ex)} className="font-mono text-[#521118] underline underline-offset-4 break-all">{ex}</button>
+                    </span>
+                  ))}
+                  .
+                </p>
+              </form>
+            )}
+
+            {mode === "file" && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={loading}
+                  className="w-full border-2 border-dashed border-stone-300 rounded-xl py-6 px-4 flex flex-col items-center gap-1.5 hover:border-[#521118]/50 hover:bg-[#521118]/5 transition disabled:opacity-60"
+                >
+                  {loading ? <Loader2 size={20} className="text-[#521118] animate-spin" /> : <Upload size={20} className="text-[#521118]" />}
+                  <span className="text-sm font-semibold text-[#2b090d]">{fileName ? `Choose another file (last: ${fileName})` : "Choose a PDF or TXT file"}</span>
+                  <span className="text-xs text-stone-600">Reads the first {PDF_MAX_PAGES} pages, where the title, authors and DOI usually are.</span>
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".pdf,.txt"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleFile(f);
+                    e.target.value = "";
+                  }}
+                />
+              </div>
+            )}
+
+            {mode === "library" && (
+              <div className="border border-stone-200 rounded-xl max-h-80 overflow-y-auto">
+                {totalArticles === 0 ? (
+                  <div className="px-5 py-8 text-center">
+                    <BookOpen size={22} className="mx-auto mb-2 text-[#521118]/70" aria-hidden />
+                    <p className="text-sm font-semibold text-[#2b090d]">Your Library is empty</p>
+                    <p className="text-sm text-stone-600 mt-1">
+                      Save papers from the <Link href="/researcher" className="font-semibold text-[#521118] underline underline-offset-4">Search Engine</Link> and they&apos;ll appear here.
+                    </p>
+                  </div>
+                ) : (
+                  <ul>
+                    {folders.map((folder) => {
+                      const open = expandedFolders.has(folder.id);
+                      return (
+                        <li key={folder.id} className="border-b border-stone-100 last:border-b-0">
+                          <button
+                            type="button"
+                            aria-expanded={open}
+                            onClick={() => setExpandedFolders((p) => { const n = new Set(p); if (n.has(folder.id)) n.delete(folder.id); else n.add(folder.id); return n; })}
+                            className="w-full flex items-center gap-2 px-4 py-3 hover:bg-stone-50 text-left"
+                          >
+                            <span className="text-stone-500" aria-hidden>{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
+                            <span className="text-sm font-semibold text-[#2b090d]">{folder.name}</span>
+                            <span className="ml-auto text-xs text-stone-600 tabular-nums">{folder.articles.length}</span>
+                          </button>
+                          {open && (
+                            folder.articles.length === 0 ? (
+                              <p className="px-10 pb-3 text-sm text-stone-600">No articles in this folder.</p>
+                            ) : (
+                              <ul className="pb-1">
+                                {folder.articles.map((article) => (
+                                  <li key={article.id}>
+                                    <button
+                                      type="button"
+                                      aria-current={libraryArticleId === article.id ? "true" : undefined}
+                                      onClick={() => pickArticle(article)}
+                                      className={`w-full flex items-start gap-3 pl-10 pr-4 py-2.5 text-left transition ${libraryArticleId === article.id ? "bg-[#521118]/10" : "hover:bg-[#521118]/5"}`}
+                                    >
+                                      <FileText size={15} className="mt-0.5 shrink-0 text-[#521118]/80" aria-hidden />
+                                      <span className="min-w-0">
+                                        <span className="block text-sm font-semibold text-[#2b090d] leading-snug font-serif">{article.title}</span>
+                                        <span className="block text-xs text-stone-600 mt-0.5">{authorLine(fromLibrary(article).authors)} · {article.year || "n.d."}</span>
+                                      </span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            <p className="sr-only" aria-live="polite">{loading ? status : ""}</p>
+            {loading && status && (
+              <p className="flex items-center gap-2 text-sm text-stone-700"><Loader2 size={14} className="animate-spin text-[#521118]" /> {status}</p>
+            )}
+            {error && (
+              <div role="alert" className="bg-rose-50 border border-rose-200 rounded-xl p-4 flex items-start gap-3">
+                <AlertTriangle size={18} className="mt-0.5 shrink-0 text-rose-700" />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-rose-900">{error.message}</p>
+                  {error.detail && <p className="text-xs text-rose-800/80 mt-1 break-words">Details: {error.detail}</p>}
+                  <button
+                    type="button"
+                    onClick={() => { setError(null); showDraft({ title: "", authors: [{ firstName: "", lastName: "" }], kind: "article" }, "none", "Fill in the details from the source."); }}
+                    className="mt-2 text-sm font-semibold text-rose-900 underline underline-offset-4"
+                  >
+                    Fill in the details myself
+                  </button>
+                </div>
+              </div>
+            )}
+            {!draft && !loading && !error && (
+              <button
+                type="button"
+                onClick={() => showDraft({ title: "", authors: [{ firstName: "", lastName: "" }], kind: "article" }, "none", "Fill in the details from the source.")}
+                className="text-sm font-semibold text-[#521118] underline underline-offset-4"
+              >
+                Or enter the details by hand
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* Step 2 + 3 */}
+        {draft && (
+          <section ref={resultRef} className="mb-10 scroll-mt-20" aria-label="Step 2: Check the details">
+            <StepHeading
+              n={2}
+              title={editingId ? "Edit the entry" : "Check the details"}
+              aside={
+                <button type="button" onClick={() => { setDraft(null); setEditingId(null); }} className="text-sm font-semibold text-stone-600 hover:text-[#521118]">
+                  {editingId ? "Cancel" : "Clear"}
+                </button>
+              }
+            />
+            <div className={`${PANEL} p-4 sm:p-6 space-y-5`}>
+              {originInfo.text && (
+                <p className={`flex items-start gap-2 text-sm rounded-lg px-3 py-2 ${originInfo.warn ? "bg-amber-50 border border-amber-200 text-amber-900" : "bg-stone-50 border border-stone-200 text-stone-700"}`}>
+                  {originInfo.warn ? <AlertTriangle size={15} className="mt-0.5 shrink-0" /> : <Info size={15} className="mt-0.5 shrink-0" />}
+                  {originInfo.text}
+                </p>
+              )}
+              <DetailsEditor source={draft} onChange={setDraft} style={style} />
+            </div>
+
+            <div className="mt-10" aria-label="Step 3: Citation">
+              <StepHeading n={3} title="Citation" />
+              <div className={`${PANEL} overflow-hidden`}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-5">
+                  <div role="radiogroup" aria-label="Citation style" className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+                    {STYLES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={style === s.id}
+                        onClick={() => setStyle(s.id)}
+                        className={`px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition ${style === s.id ? "bg-white text-[#521118] shadow-sm" : "text-stone-600 hover:text-[#2b090d]"}`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                  {draftReady && <CopyButton getRef={() => formatReference(draft, style)} />}
+                </div>
+                <div className="px-4 sm:px-6 py-5">
+                  {draftReady ? (
+                    <Reference source={draft} style={style} className="text-[17px]" />
+                  ) : (
+                    <p className="text-sm text-stone-600">Add a title to see the citation.</p>
+                  )}
+                  {draftReady && missing.length > 0 && (
+                    <p className="mt-3 text-sm text-amber-900">
+                      Missing: {missing.join(", ")}. Add {missing.length > 1 ? "them" : "it"} if the source shows {missing.length > 1 ? "them" : "it"}.
+                    </p>
+                  )}
+                </div>
+                {draftReady && (
+                  <div className="border-t border-stone-100 px-4 sm:px-6 py-4 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={addToList}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-2.5 text-sm font-semibold text-[#f5f2ed] hover:bg-[#2b090d] transition-colors"
+                    >
+                      {editingId ? <Check size={16} /> : <Plus size={16} />} {editingId ? "Save changes" : "Add to reference list"}
+                    </button>
+                    <button type="button" onClick={() => setShowOther((v) => !v)} aria-expanded={showOther} className="text-sm font-semibold text-[#521118] underline underline-offset-4">
+                      {showOther ? "Hide other styles" : "Show other styles"}
+                    </button>
+                    <span className="text-sm text-stone-700" aria-live="polite">{listNotice}</span>
+                  </div>
+                )}
+                {draftReady && showOther && (
+                  <ul className="border-t border-stone-100 divide-y divide-stone-100">
+                    {STYLES.filter((s) => s.id !== style).map((s) => (
+                      <li key={s.id} className="px-4 sm:px-6 py-4">
+                        <div className="flex items-center justify-between gap-3 mb-1">
+                          <h3 className="text-sm font-semibold text-[#521118]">{s.label}</h3>
+                          <CopyButton getRef={() => formatReference(draft, s.id)} />
+                        </div>
+                        <Reference source={draft} style={s.id} className="text-[15px]" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Reference list */}
+        <section aria-labelledby="ref-list-heading">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <h2 id="ref-list-heading" className="font-serif font-semibold text-xl text-[#2b090d]">
+              Your reference list
+            </h2>
+            <span className="text-sm text-stone-600 tabular-nums">{list.length} {list.length === 1 ? "source" : "sources"}</span>
+            {list.length > 0 && (
+              <div className="ml-auto flex items-center gap-1">
+                <CopyButton getRef={listRef} label="Copy all" />
+                {confirmClear ? (
+                  <>
+                    <button type="button" onClick={() => { setList([]); setConfirmClear(false); }} className="rounded-lg px-3 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-50">Yes, clear list</button>
+                    <button type="button" onClick={() => setConfirmClear(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-stone-600 hover:bg-stone-100">Keep</button>
+                  </>
+                ) : (
+                  <button type="button" onClick={() => setConfirmClear(true)} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-stone-600 hover:text-rose-800 hover:bg-rose-50">
+                    <Trash2 size={15} /> Clear
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+          <div className={`${PANEL} p-4 sm:p-6`}>
+            {list.length === 0 ? (
+              <p className="text-sm text-stone-600 [text-wrap:pretty]">
+                Sources you add appear here, sorted alphabetically in {styleInfo.label} with hanging indents. Copy the whole list into your paper at once; the italics come with it.
+              </p>
+            ) : (
+              <>
+                <h3 className="text-center font-serif font-semibold text-[#2b090d] mb-4">{styleInfo.listName}</h3>
+                <ul className="space-y-4">
+                  {sortedList.map((entry) => (
+                    <li key={entry.id} className="group flex items-start gap-2">
+                      <Reference source={entry.source} style={style} className="flex-1 text-[15px]" />
+                      <div className="flex shrink-0 opacity-100 sm:opacity-60 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition">
+                        <button type="button" onClick={() => editEntry(entry)} className="p-2 rounded-lg text-stone-600 hover:text-[#521118] hover:bg-[#521118]/5" aria-label={`Edit “${entry.source.title}”`}>
+                          <Pencil size={15} />
+                        </button>
+                        <button type="button" onClick={() => setList((l) => l.filter((e) => e.id !== entry.id))} className="p-2 rounded-lg text-stone-600 hover:text-rose-700 hover:bg-rose-50" aria-label={`Remove “${entry.source.title}” from the list`}>
+                          <X size={15} />
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }

@@ -65,6 +65,40 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* One content width and gutter for every page, so pages line up as you move between them. */
+@utility page-container {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  padding-top: 5rem; /* clears the mobile menu button */
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+    padding-top: 4rem;
+  }
+}
+
+/* The wider version for pages that hold collections of work (Library, Writer): same gutters, more room. */
+@utility page-container-wide {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  padding-top: 5rem; /* clears the mobile menu button */
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+    padding-top: 4rem;
+  }
+}
+
+/* The card surface every page uses for a card that sits on the page: warm tint, no shadow.
+   Items inside one of these use plain white (bg-white/70) so cards never nest tint-on-tint. */
+@utility surface-card {
+  background-color: rgb(239 235 230 / 0.7);
+  border: 1px solid rgb(43 9 13 / 0.07);
+  border-radius: 1rem;
+}
+
 /* One heading style for every page title, so pages read as one product. */
 @utility page-title {
   font-family: var(--font-serif);

@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import {
   Folder,
   FolderOpen,
@@ -172,7 +173,7 @@ function Dialog({
 }
 
 const primaryButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[#521118] px-5 text-sm font-semibold text-[#f4f2f0] shadow-md shadow-[#2b090d]/20 transition hover:bg-[#2b090d] disabled:opacity-50 disabled:hover:bg-[#521118]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#521118] px-5 text-sm font-semibold text-[#f5f2ed] transition hover:bg-[#2b090d] disabled:opacity-50 disabled:hover:bg-[#521118]";
 const quietButton =
   "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#2b090d]/5 px-5 text-sm font-semibold text-[#521118]/80 transition hover:bg-[#2b090d]/10";
 const toolButton =
@@ -1089,7 +1090,7 @@ export default function LibraryPage() {
       transition={{ duration: 0.15, ease: "easeOut" }}
       className="relative flex min-h-screen w-full shrink-0 flex-col items-center bg-[#e8e4df]/30 pb-24 font-sans"
     >
-      <div className="relative w-full max-w-7xl px-4 pt-16 md:px-8">
+      <div className="page-container-wide relative">
         {nameDialog && (
           <NameDialog
             kind={nameDialog}
@@ -1131,19 +1132,16 @@ export default function LibraryPage() {
         <input ref={vaultFileInputRef} type="file" multiple className="hidden" onChange={(e) => { handleVaultUpload(e.target.files); e.target.value = ""; }} />
 
         {/* Header */}
-        <header className="mb-8 flex items-center gap-5">
-          <div className="hidden shrink-0 rounded-3xl border border-[#521118]/10 bg-[#521118]/10 p-4 text-[#521118] shadow-sm sm:block" aria-hidden="true">
-            <BookOpen size={32} />
-          </div>
-          <div>
-            <h1 className="page-title">Library</h1>
-            <p className="mt-1 text-lg font-medium text-[#521118]/70">Your saved papers, drafts and files, one folder per project.</p>
-          </div>
-        </header>
+        <PageHeader
+          className="mb-8"
+          icon={<BookOpen />}
+          title="Library"
+          description="Your saved papers, drafts and files, one folder per project."
+        />
 
         {folders.length === 0 ? (
           /* First visit: one clear way in */
-          <section className="rounded-3xl border border-[#2b090d]/10 bg-white/40 px-6 py-14 text-center shadow-sm md:px-10">
+          <section className="surface-card px-6 py-14 text-center md:px-10">
             <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#521118]/10 text-[#521118]" aria-hidden="true">
               <FolderPlus size={26} />
             </div>
@@ -1210,7 +1208,7 @@ export default function LibraryPage() {
 
             {/* ── Folder contents ── */}
             {!activeFolder ? (
-              <section className="flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-3xl border border-[#2b090d]/10 bg-white/30 px-6 py-20 text-center">
+              <section className="surface-card flex min-w-0 flex-1 flex-col items-center justify-center gap-4 px-6 py-20 text-center">
                 <p className="font-medium text-[#2b090d]/65">Pick a folder to see what&apos;s inside.</p>
                 <div className="w-full max-w-xs xl:hidden">
                   <Dropdown
@@ -1226,7 +1224,7 @@ export default function LibraryPage() {
               <section
                 key={activeFolder.id}
                 aria-labelledby={`${tabIds}-folder-name`}
-                className="flex min-h-[400px] min-w-0 flex-1 flex-col rounded-3xl border border-[#2b090d]/10 bg-white/40 p-5 shadow-sm md:p-8"
+                className="surface-card flex min-h-[400px] min-w-0 flex-1 flex-col p-5 md:p-8"
               >
                 {/* Folder name, switcher and actions */}
                 <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-3">
@@ -1244,7 +1242,7 @@ export default function LibraryPage() {
                         onChange={(e) => setRenameValue(e.target.value)}
                         onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setRenaming(false); } }}
                       />
-                      <button type="submit" aria-label="Save name" className="grid min-h-10 min-w-10 place-items-center rounded-xl bg-[#521118] text-white hover:bg-[#2b090d]">
+                      <button type="submit" aria-label="Save name" className="grid min-h-10 min-w-10 place-items-center rounded-xl bg-[#521118] text-[#f5f2ed] hover:bg-[#2b090d]">
                         <Check size={16} aria-hidden="true" />
                       </button>
                       <button type="button" onClick={() => setRenaming(false)} aria-label="Cancel renaming" className="grid min-h-10 min-w-10 place-items-center rounded-xl text-[#2b090d]/60 hover:bg-[#521118]/5">
@@ -1351,7 +1349,7 @@ export default function LibraryPage() {
                       >
                         <span className="hidden sm:inline">{t.icon}</span>
                         {t.label}
-                        <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${isSel ? "bg-[#521118] text-white" : "bg-[#2b090d]/[0.06] text-[#2b090d]/60"}`}>
+                        <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${isSel ? "bg-[#521118] text-[#f5f2ed]" : "bg-[#2b090d]/[0.06] text-[#2b090d]/60"}`}>
                           {t.count}
                         </span>
                       </button>
@@ -1401,7 +1399,7 @@ export default function LibraryPage() {
                           >
                             <Trash2 size={13} aria-hidden="true" /> Remove
                           </button>
-                          <button type="button" onClick={exitSelect} className="inline-flex min-h-9 items-center rounded-xl bg-[#521118] px-3.5 text-xs font-semibold text-white hover:bg-[#2b090d]">
+                          <button type="button" onClick={exitSelect} className="inline-flex min-h-9 items-center rounded-xl bg-[#521118] px-3.5 text-xs font-semibold text-[#f5f2ed] hover:bg-[#2b090d]">
                             Done
                           </button>
                         </div>
