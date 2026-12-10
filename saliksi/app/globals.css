@@ -59,13 +59,54 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans);
+  /* Neue Montreal is the brand face; Geist only fills in if it fails to load. */
+  --font-sans: "Neue Montreal", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-geist-mono);
+}
+
+/* One heading style for every page title, so pages read as one product. */
+@utility page-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #2b090d;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: 3rem;
+  }
 }
 
 @layer base {
   body {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    @apply bg-stone-50 text-stone-900 antialiased font-sans;
+  }
+
+  ::selection {
+    background-color: #52111826;
+    color: #2b090d;
+  }
+
+}
+
+/* A visible focus ring for keyboard users everywhere, in the brand maroon.
+   Kept outside any layer on purpose, so the many "outline-none" utilities can't hide it. */
+:focus-visible {
+  outline: 2px solid #521118;
+  outline-offset: 2px;
+}
+
+/* Respect the "reduce motion" system setting: stop spinning, scrolling and entrance animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

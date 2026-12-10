@@ -13,7 +13,7 @@ export default function AgentThinking({ logs }: { logs: string[] }) {
         </div>
         <div>
           <h2 className="font-bold text-2xl text-stone-900 tracking-tight font-serif">Synthesizing Literature</h2>
-          <p className="text-[10px] text-rose-700/70 uppercase font-black tracking-widest mt-1">Iterative Search Process</p>
+          <p className="text-[11px] text-rose-700/70 uppercase font-black tracking-widest mt-1">Iterative Search Process</p>
         </div>
       </div>
 

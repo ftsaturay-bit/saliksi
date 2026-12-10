@@ -27,6 +27,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLibrary } from "@/lib/libraryContext";
 import ArticleCard from "@/components/ArticleCard";
 import type { SavedArticle, Notebook, VaultFile, Author } from "@/lib/libraryStore";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 type SortOption = "savedAt" | "title" | "credibility";
 
@@ -111,6 +112,7 @@ async function extractPdfMetadata(file: File): Promise<Omit<SavedArticle, "saved
 
 // ─── Modal: New Folder ───────────────────────────────────────────────────────
 function NewFolderModal({ onConfirm, onClose }: { onConfirm: (name: string) => void; onClose: () => void }) {
+  useEscapeKey(true, onClose);
   const [name, setName] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -120,10 +122,10 @@ function NewFolderModal({ onConfirm, onClose }: { onConfirm: (name: string) => v
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center">
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-[#e8e4df] rounded-3xl shadow-2xl shadow-[#2b090d]/20 p-8 w-full max-w-md mx-4 border border-[#2b090d]/10">
-        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/40 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
+        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/70 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
           <X size={18} />
         </button>
         <div className="flex items-center gap-3 mb-6">
@@ -132,26 +134,26 @@ function NewFolderModal({ onConfirm, onClose }: { onConfirm: (name: string) => v
           </div>
           <div>
             <h2 className="font-bold text-xl text-[#2b090d] font-serif tracking-tight">New Research Folder</h2>
-            <p className="text-[#521118]/60 text-sm">Give your folder a descriptive name.</p>
+            <p className="text-[#521118]/70 text-sm">Give your folder a descriptive name.</p>
           </div>
         </div>
         <input
           ref={inputRef}
           autoFocus
-          className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3.5 text-[#2b090d] font-semibold outline-none transition text-lg placeholder:text-[#2b090d]/20 mb-6"
+          className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3.5 text-[#2b090d] font-semibold outline-none transition text-lg placeholder:text-[#2b090d]/65 mb-6"
           placeholder="e.g. Thesis Chapter 2"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") submit(); if (e.key === "Escape") onClose(); }}
         />
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 px-5 py-3 rounded-2xl font-bold text-[#521118]/60 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm">
+          <button onClick={onClose} className="flex-1 px-5 py-3 rounded-2xl font-bold text-[#521118]/70 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm">
             Cancel
           </button>
           <button
             onClick={submit}
             disabled={!name.trim()}
-            className="group relative flex-1 px-5 py-4 rounded-2xl font-black text-[#e8e4df] bg-[#521118] hover:bg-[#2b090d] disabled:opacity-50 transition-all duration-300 shadow-xl shadow-[#521118]/20 text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 overflow-hidden active:scale-95"
+            className="group relative flex-1 px-5 py-4 rounded-2xl font-black text-[#e8e4df] bg-[#521118] hover:bg-[#2b090d] disabled:opacity-50 transition-all duration-300 shadow-xl shadow-[#521118]/20 text-[11px] uppercase tracking-widest flex items-center justify-center gap-2 overflow-hidden active:scale-95"
           >
             <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
             <Check size={16} /> Create Folder
@@ -164,6 +166,7 @@ function NewFolderModal({ onConfirm, onClose }: { onConfirm: (name: string) => v
 
 // ─── Modal: New Notebook ──────────────────────────────────────────────────────
 function NewNotebookModal({ onConfirm, onClose }: { onConfirm: (name: string) => void; onClose: () => void }) {
+  useEscapeKey(true, onClose);
   const [name, setName] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -173,10 +176,10 @@ function NewNotebookModal({ onConfirm, onClose }: { onConfirm: (name: string) =>
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center">
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-[#e8e4df] rounded-3xl shadow-2xl shadow-[#2b090d]/20 p-8 w-full max-w-md mx-4 border border-[#2b090d]/10">
-        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/40 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
+        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/70 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
           <X size={18} />
         </button>
         <div className="flex items-center gap-3 mb-6">
@@ -185,26 +188,26 @@ function NewNotebookModal({ onConfirm, onClose }: { onConfirm: (name: string) =>
           </div>
           <div>
             <h2 className="font-bold text-xl text-[#2b090d] font-serif tracking-tight">Name your Notebook</h2>
-            <p className="text-[#521118]/60 text-sm">e.g. Thesis Draft v1</p>
+            <p className="text-[#521118]/70 text-sm">e.g. Thesis Draft v1</p>
           </div>
         </div>
         <input
           ref={inputRef}
           autoFocus
-          className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3.5 text-[#2b090d] font-semibold outline-none transition text-lg placeholder:text-[#2b090d]/20 mb-6"
+          className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3.5 text-[#2b090d] font-semibold outline-none transition text-lg placeholder:text-[#2b090d]/65 mb-6"
           placeholder="Notebook Title"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") submit(); if (e.key === "Escape") onClose(); }}
         />
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 px-5 py-3 rounded-2xl font-bold text-[#521118]/60 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm">
+          <button onClick={onClose} className="flex-1 px-5 py-3 rounded-2xl font-bold text-[#521118]/70 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm">
             Cancel
           </button>
           <button 
             onClick={submit} 
             disabled={!name.trim()} 
-            className="group relative flex-1 px-5 py-4 rounded-2xl font-black text-[#e8e4df] bg-[#521118] hover:bg-[#2b090d] disabled:opacity-50 transition-all duration-300 shadow-xl shadow-[#521118]/20 text-[10px] uppercase tracking-widest flex items-center justify-center gap-2 overflow-hidden active:scale-95"
+            className="group relative flex-1 px-5 py-4 rounded-2xl font-black text-[#e8e4df] bg-[#521118] hover:bg-[#2b090d] disabled:opacity-50 transition-all duration-300 shadow-xl shadow-[#521118]/20 text-[11px] uppercase tracking-widest flex items-center justify-center gap-2 overflow-hidden active:scale-95"
           >
             <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
             <Check size={16} /> Create Notebook
@@ -249,7 +252,7 @@ function SearchableSelect({
 
   return (
     <div className="space-y-1.5 relative" ref={containerRef}>
-      <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-1">{label}</label>
+      <label className="text-[11px] font-black uppercase tracking-widest text-stone-500 ml-1">{label}</label>
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -263,7 +266,7 @@ function SearchableSelect({
         <div className="absolute z-[60] mt-2 w-full bg-white border border-stone-200 rounded-2xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-2 border-b border-stone-100 bg-stone-50">
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
               <input
                 autoFocus
                 type="text"
@@ -276,7 +279,7 @@ function SearchableSelect({
           </div>
           <div className="max-h-48 overflow-y-auto p-1">
             {filtered.length === 0 && (
-              <div className="p-4 text-center text-xs text-stone-400 italic">No matches</div>
+              <div className="p-4 text-center text-xs text-stone-500 italic">No matches</div>
             )}
             {filtered.map((opt) => (
               <button
@@ -309,6 +312,7 @@ function EditArticleModal({
   onConfirm: (updates: Partial<SavedArticle>) => void;
   onClose: () => void;
 }) {
+  useEscapeKey(true, onClose);
   const [formData, setFormData] = useState({
     title: article.title,
     authors: Array.isArray(article.authors) ? article.authors : [{ firstName: "", lastName: article.authors || "Unknown" }],
@@ -369,7 +373,7 @@ function EditArticleModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl border border-stone-200 flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-6 border-b border-stone-100 flex items-center justify-between bg-stone-50/50">
@@ -382,14 +386,14 @@ function EditArticleModal({
               <p className="text-xs text-stone-500">Update metadata for citations</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-stone-200/50 rounded-full transition-colors text-stone-400">
+          <button onClick={onClose} className="p-2 hover:bg-stone-200/50 rounded-full transition-colors text-stone-500">
             <X size={20} />
           </button>
         </div>
 
         <form onSubmit={submit} className="flex-1 overflow-y-auto p-6 space-y-6">
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-1">Title</label>
+            <label className="text-[11px] font-black uppercase tracking-widest text-stone-500 ml-1">Title</label>
             <textarea
               required
               rows={2}
@@ -401,11 +405,11 @@ function EditArticleModal({
 
           <div className="space-y-3">
             <div className="flex items-center justify-between ml-1">
-              <label className="text-[10px] font-black uppercase tracking-widest text-stone-400">Authors</label>
+              <label className="text-[11px] font-black uppercase tracking-widest text-stone-500">Authors</label>
               <button
                 type="button"
                 onClick={addAuthor}
-                className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-600 hover:text-amber-700 transition-colors"
+                className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-amber-600 hover:text-amber-700 transition-colors"
               >
                 <PlusCircle size={14} /> Add Author
               </button>
@@ -414,7 +418,7 @@ function EditArticleModal({
               {formData.authors.map((author, idx) => (
                 <div key={idx} className="flex gap-3 items-end bg-stone-50/50 p-3 rounded-2xl border border-stone-100 relative group">
                   <div className="flex-1 space-y-1">
-                    <label className="text-[9px] font-bold text-stone-400 uppercase ml-1">First Name</label>
+                    <label className="text-[11px] font-bold text-stone-500 uppercase ml-1">First Name</label>
                     <input
                       type="text"
                       placeholder="First Name"
@@ -424,7 +428,7 @@ function EditArticleModal({
                     />
                   </div>
                   <div className="w-16 space-y-1">
-                    <label className="text-[9px] font-bold text-stone-400 uppercase ml-1">M.I.</label>
+                    <label className="text-[11px] font-bold text-stone-500 uppercase ml-1">M.I.</label>
                     <input
                       type="text"
                       placeholder="M.I."
@@ -435,7 +439,7 @@ function EditArticleModal({
                     />
                   </div>
                   <div className="flex-[1.5] space-y-1">
-                    <label className="text-[9px] font-bold text-stone-400 uppercase ml-1">Last Name</label>
+                    <label className="text-[11px] font-bold text-stone-500 uppercase ml-1">Last Name</label>
                     <input
                       type="text"
                       placeholder="Last Name"
@@ -448,7 +452,7 @@ function EditArticleModal({
                     <button
                       type="button"
                       onClick={() => removeAuthor(idx)}
-                      className="p-2 text-stone-300 hover:text-rose-600 transition-colors mb-0.5"
+                      className="p-2 text-stone-500 hover:text-rose-600 transition-colors mb-0.5"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -483,7 +487,7 @@ function EditArticleModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-1">Publication/Journal</label>
+            <label className="text-[11px] font-black uppercase tracking-widest text-stone-500 ml-1">Publication/Journal</label>
             <input
               type="text"
               className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:ring-2 focus:ring-amber-500 outline-none transition-all"
@@ -493,7 +497,7 @@ function EditArticleModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-1">URL / DOI Link</label>
+            <label className="text-[11px] font-black uppercase tracking-widest text-stone-500 ml-1">URL / DOI Link</label>
             <input
               type="text"
               className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:ring-2 focus:ring-amber-500 outline-none transition-all"
@@ -503,7 +507,7 @@ function EditArticleModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-1">Abstract / Verdict</label>
+            <label className="text-[11px] font-black uppercase tracking-widest text-stone-500 ml-1">Abstract / Verdict</label>
             <textarea
               rows={4}
               className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:ring-2 focus:ring-amber-500 outline-none transition-all resize-none leading-relaxed"
@@ -524,7 +528,7 @@ function EditArticleModal({
           <button
             type="submit"
             onClick={submit}
-            className="group relative flex-[2] py-4 bg-[#521118] text-[#e8e4df] rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#2b090d] transition-all duration-300 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95 flex items-center justify-center gap-2"
+            className="group relative flex-[2] py-4 bg-[#521118] text-[#e8e4df] rounded-2xl text-[11px] font-black uppercase tracking-widest hover:bg-[#2b090d] transition-all duration-300 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95 flex items-center justify-center gap-2"
           >
             <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
             <Check size={16} /> Save Changes
@@ -551,6 +555,7 @@ function LibraryPickerModal({
   onPick: (item: { folderId: string; id: string; label: string }) => void;
   onClose: () => void;
 }) {
+  useEscapeKey(true, onClose);
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
 
   const toggle = (id: string) => {
@@ -569,10 +574,10 @@ function LibraryPickerModal({
   })).filter((g) => g.items.length > 0);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center">
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-[#e8e4df] rounded-3xl shadow-2xl shadow-[#2b090d]/20 p-7 w-full max-w-lg mx-4 border border-[#2b090d]/10 max-h-[80vh] flex flex-col">
-        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/40 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
+        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/70 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
           <X size={18} />
         </button>
         <div className="flex items-center gap-3 mb-5 shrink-0">
@@ -581,13 +586,13 @@ function LibraryPickerModal({
           </div>
           <div>
             <h2 className="font-bold text-lg text-[#2b090d] font-serif tracking-tight">{title}</h2>
-            <p className="text-[#521118]/60 text-xs">{description}</p>
+            <p className="text-[#521118]/70 text-xs">{description}</p>
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto divide-y divide-[#2b090d]/5">
           {grouped.length === 0 && (
-            <p className="text-[#2b090d]/40 text-sm italic text-center py-10 font-medium">
+            <p className="text-[#2b090d]/65 text-sm italic text-center py-10 font-medium">
               No {type === "notebook" ? "notebooks" : "articles"} found in any folder.
             </p>
           )}
@@ -597,10 +602,10 @@ function LibraryPickerModal({
                 onClick={() => toggle(folder.id)}
                 className="w-full flex items-center gap-2 px-4 py-3 hover:bg-[#521118]/5 transition text-sm font-bold text-[#2b090d]"
               >
-                <ChevronRight size={14} className={`transition-transform text-[#521118]/40 ${expandedFolders.has(folder.id) ? "rotate-90" : ""}`} />
-                <Folder size={14} className="text-[#521118]/60" />
+                <ChevronRight size={14} className={`transition-transform text-[#521118]/70 ${expandedFolders.has(folder.id) ? "rotate-90" : ""}`} />
+                <Folder size={14} className="text-[#521118]/70" />
                 {folder.name}
-                <span className="ml-auto text-[#521118]/30 font-black text-[10px] bg-white px-1.5 py-0.5 rounded-md border border-[#2b090d]/5 shadow-sm">
+                <span className="ml-auto text-[#521118]/70 font-black text-[11px] bg-white px-1.5 py-0.5 rounded-md border border-[#2b090d]/5 shadow-sm">
                   {items.length}
                 </span>
               </button>
@@ -612,7 +617,7 @@ function LibraryPickerModal({
                       onClick={() => onPick({ folderId: folder.id, id: item.id, label: item.label })}
                       className="w-full text-left px-4 py-2.5 text-sm font-bold text-[#2b090d]/60 hover:bg-white hover:text-[#521118] rounded-xl transition truncate flex items-center gap-2"
                     >
-                      {type === "notebook" ? <FileText size={13} className="text-[#521118]/30 shrink-0" /> : <BookOpen size={13} className="text-[#521118]/30 shrink-0" />}
+                      {type === "notebook" ? <FileText size={13} className="text-[#521118]/70 shrink-0" /> : <BookOpen size={13} className="text-[#521118]/70 shrink-0" />}
                       <span className="truncate">{item.label}</span>
                     </button>
                   ))}
@@ -838,10 +843,10 @@ This also deletes its ${contents}. This can't be undone.`
               <BookOpen size={32} />
             </div>
             <div>
-              <h1 className="text-4xl font-bold text-[#2b090d] tracking-tight font-serif">
+              <h1 className="page-title">
                 Library
               </h1>
-              <p className="text-[#521118]/60 text-lg mt-1 font-medium">
+              <p className="text-[#521118]/70 text-lg mt-1 font-medium">
                 Organize your research into folders, notebooks, and vaults.
               </p>
             </div>
@@ -853,7 +858,7 @@ This also deletes its ${contents}. This can't be undone.`
               <span className="text-2xl font-black text-[#2b090d] font-serif tracking-tight">
                 {folders.length}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#521118]/50 mt-0.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#521118]/70 mt-0.5">
                 Folders
               </span>
             </div>
@@ -862,7 +867,7 @@ This also deletes its ${contents}. This can't be undone.`
               <span className="text-2xl font-black text-[#2b090d] font-serif tracking-tight">
                 {folders.reduce((acc, f) => acc + f.articles.length, 0)}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#521118]/50 mt-0.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#521118]/70 mt-0.5">
                 Articles
               </span>
             </div>
@@ -871,7 +876,7 @@ This also deletes its ${contents}. This can't be undone.`
               <span className="text-2xl font-black text-[#2b090d] font-serif tracking-tight">
                 {folders.reduce((acc, f) => acc + f.notebooks.length, 0)}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#521118]/50 mt-0.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#521118]/70 mt-0.5">
                 Notebooks
               </span>
             </div>
@@ -894,8 +899,8 @@ This also deletes its ${contents}. This can't be undone.`
           >
             {folders.length === 0 && (
               <div className="text-center py-16 px-6 bg-[#521118]/5 rounded-3xl border border-[#2b090d]/5">
-                <Folder size={32} className="mx-auto text-[#521118]/20 mb-4" />
-                <p className="text-xs text-[#521118]/40 italic font-medium mb-4">Create a folder to start organizing your research.</p>
+                <Folder size={32} className="mx-auto text-[#521118]/70 mb-4" />
+                <p className="text-xs text-[#521118]/70 italic font-medium mb-4">Create a folder to start organizing your research.</p>
                 <button
                   onClick={() => setShowNewFolderModal(true)}
                   className="w-full bg-white text-[#521118] border border-[#2b090d]/10 px-4 py-2 rounded-xl font-bold hover:bg-[#521118]/5 transition flex items-center justify-center gap-2 shadow-sm text-xs"
@@ -929,7 +934,7 @@ This also deletes its ${contents}. This can't be undone.`
                         }}
                       />
                       <button onClick={() => { renameAFolder(folder.id, renameValue.trim()); setRenamingFolderId(null); }} className="text-emerald-600 hover:text-emerald-800 transition"><Check size={14} strokeWidth={3} /></button>
-                      <button onClick={() => setRenamingFolderId(null)} className="text-stone-400 hover:text-stone-700 transition"><X size={14} /></button>
+                      <button onClick={() => setRenamingFolderId(null)} className="text-stone-500 hover:text-stone-700 transition"><X size={14} /></button>
                     </div>
                   ) : (
                     <div
@@ -945,20 +950,20 @@ This also deletes its ${contents}. This can't be undone.`
                       }}
                       className={`w-full cursor-pointer flex justify-between items-center pl-3 pr-2 py-3.5 rounded-2xl text-sm font-bold transition-all outline-none border ${isActive
                         ? "bg-[#521118]/10 border-[#521118]/20 text-[#2b090d] shadow-sm shadow-[#2b090d]/5"
-                        : "text-[#521118]/50 hover:bg-white/70 border-transparent hover:border-[#2b090d]/10 hover:text-[#2b090d]"
+                        : "text-[#521118]/70 hover:bg-white/70 border-transparent hover:border-[#2b090d]/10 hover:text-[#2b090d]"
                         }`}
                     >
                       <span className="flex items-center gap-3 truncate min-w-0">
-                        {isActive ? <FolderOpen size={18} className="text-[#521118] shrink-0" /> : <Folder size={18} className="text-[#521118]/30 shrink-0" />}
+                        {isActive ? <FolderOpen size={18} className="text-[#521118] shrink-0" /> : <Folder size={18} className="text-[#521118]/70 shrink-0" />}
                         <span className="truncate">{folder.name}</span>
                       </span>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] font-black bg-white px-2 py-0.5 rounded-lg text-[#521118]/40 shadow-sm border border-[#2b090d]/5">
+                        <span className="text-[11px] font-black bg-white px-2 py-0.5 rounded-lg text-[#521118]/70 shadow-sm border border-[#2b090d]/5">
                           {folder.articles.length + folder.notebooks.length}
                         </span>
                         <button
                           onClick={(e) => { e.stopPropagation(); setFolderMenuId(folderMenuId === folder.id ? null : folder.id); }}
-                          className="p-1 px-1.5 rounded-lg hover:bg-[#521118]/10 transition text-[#521118]/40 opacity-0 group-hover/folder:opacity-100"
+                          className="p-1 px-1.5 rounded-lg hover:bg-[#521118]/10 transition text-[#521118]/70 opacity-0 group-hover/folder:opacity-100"
                         >
                           <MoreHorizontal size={16} />
                         </button>
@@ -995,8 +1000,8 @@ This also deletes its ${contents}. This can't be undone.`
               >
               <div className="text-center py-20 px-10 max-w-sm">
                 <div className="bg-[#521118]/5 border border-[#521118]/10 rounded-[2rem] p-10 mx-auto shadow-sm">
-                  <Folder size={40} className="mx-auto text-[#521118]/20 mb-6" />
-                  <p className="text-[#2b090d]/40 text-sm font-bold leading-relaxed mb-6">Select a folder from the left or create a new one to start your collection.</p>
+                  <Folder size={40} className="mx-auto text-[#521118]/70 mb-6" />
+                  <p className="text-[#2b090d]/65 text-sm font-bold leading-relaxed mb-6">Select a folder from the left or create a new one to start your collection.</p>
                   <button
                     onClick={() => setShowNewFolderModal(true)}
                     className="w-full bg-[#521118] text-[#f4f2f0] px-5 py-3 rounded-2xl font-bold hover:bg-[#2b090d] transition flex items-center justify-center gap-2 shadow-md shadow-[#2b090d]/20 group text-sm"
@@ -1023,7 +1028,7 @@ This also deletes its ${contents}. This can't be undone.`
                   </div>
                   <div>
                     <h2 className="font-black text-3xl text-[#2b090d] font-serif tracking-tight">{activeFolder.name}</h2>
-                    <p className="text-[#521118]/40 text-xs font-bold uppercase tracking-widest mt-0.5">FOLDER CONTENTS</p>
+                    <p className="text-[#521118]/70 text-xs font-bold uppercase tracking-widest mt-0.5">FOLDER CONTENTS</p>
                   </div>
                 </div>
                 <button
@@ -1037,19 +1042,19 @@ This also deletes its ${contents}. This can't be undone.`
               {/* ── SECTION 1: Articles ── */}
               <section>
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/40 flex items-center gap-2.5">
+                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/70 flex items-center gap-2.5">
                     <div className="w-6 h-6 bg-[#521118]/10 rounded-lg flex items-center justify-center text-[#521118]">
                       <BookOpen size={14} />
                     </div>
                     Articles
-                    <span className="bg-white text-[#521118]/60 px-2 py-0.5 rounded-md text-[10px] font-black border border-[#2b090d]/5 shadow-sm">
+                    <span className="bg-white text-[#521118]/70 px-2 py-0.5 rounded-md text-[11px] font-black border border-[#2b090d]/5 shadow-sm">
                       {filteredArticles.length}
                     </span>
                   </h3>
                   <div className="flex items-center gap-2.5">
                     {/* Sort */}
                     <div className="flex items-center gap-2 bg-white border border-[#2b090d]/10 rounded-xl px-3.5 py-1.5 shadow-sm">
-                      <SortAsc size={13} className="text-[#521118]/40" />
+                      <SortAsc size={13} className="text-[#521118]/70" />
                       <select value={sort} onChange={(e) => setSort(e.target.value as SortOption)} className="text-xs font-bold text-[#2b090d]/70 bg-transparent outline-none cursor-pointer">
                         <option value="savedAt">Recently Saved</option>
                         <option value="title">Title A–Z</option>
@@ -1058,9 +1063,9 @@ This also deletes its ${contents}. This can't be undone.`
                     </div>
                     {/* Search */}
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#521118]/40" size={13} />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#521118]/70" size={13} />
                       <input
-                        className="pl-9 pr-4 py-1.5 border border-[#2b090d]/10 rounded-xl text-xs outline-none focus:ring-4 focus:ring-[#521118]/5 w-44 bg-white transition-all font-bold text-[#2b090d] placeholder:text-[#521118]/20 shadow-sm"
+                        className="pl-9 pr-4 py-1.5 border border-[#2b090d]/10 rounded-xl text-xs outline-none focus:ring-4 focus:ring-[#521118]/5 w-44 bg-white transition-all font-bold text-[#2b090d] placeholder:text-[#521118]/70 shadow-sm"
                         placeholder="Search articles..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -1080,7 +1085,7 @@ This also deletes its ${contents}. This can't be undone.`
                   <div className="py-10 text-center">
                     <div className="bg-amber-50/60 border border-amber-100 rounded-2xl p-6 inline-block">
                       <BookOpen size={28} className="mx-auto text-amber-300 mb-2" />
-                      <p className="text-stone-400 text-sm font-medium">
+                      <p className="text-stone-500 text-sm font-medium">
                         {search ? `No articles match "${search}".` : "No articles yet. Search for papers or upload a PDF."}
                       </p>
                     </div>
@@ -1126,12 +1131,12 @@ This can't be undone.`)) removeArticle(activeFolder.id, article.id);
               {/* ── SECTION 2: Notebooks ── */}
               <section className="border-t border-[#2b090d]/10 pt-8">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/40 flex items-center gap-2.5">
+                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/70 flex items-center gap-2.5">
                     <div className="w-6 h-6 bg-[#521118]/10 rounded-lg flex items-center justify-center text-[#521118]">
                       <FileText size={14} />
                     </div>
                     Notebooks
-                    <span className="bg-white text-[#521118]/60 px-2 py-0.5 rounded-md text-[10px] font-black border border-[#2b090d]/5 shadow-sm">
+                    <span className="bg-white text-[#521118]/70 px-2 py-0.5 rounded-md text-[11px] font-black border border-[#2b090d]/5 shadow-sm">
                       {activeFolder.notebooks.length}
                     </span>
                   </h3>
@@ -1147,7 +1152,7 @@ This can't be undone.`)) removeArticle(activeFolder.id, article.id);
                   <div className="py-10 text-center">
                     <div className="bg-amber-50/60 border border-amber-100 rounded-2xl p-6 inline-block">
                       <FileText size={28} className="mx-auto text-amber-300 mb-2" />
-                      <p className="text-stone-400 text-sm font-medium">
+                      <p className="text-stone-500 text-sm font-medium">
                         No notebooks yet. Create one and it will open in AI Writer.
                       </p>
                     </div>
@@ -1183,18 +1188,18 @@ This can't be undone.`)) removeNotebook(activeFolder.id, nb.id);
               {/* ── SECTION 3: Vault ── */}
               <section className="border-t border-[#2b090d]/10 pt-8">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/40 flex items-center gap-2.5">
+                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#521118]/70 flex items-center gap-2.5">
                     <div className="w-6 h-6 bg-[#521118]/10 rounded-lg flex items-center justify-center text-[#521118]">
                       <Lock size={13} />
                     </div>
                     Vault
-                    <span className="bg-white text-[#521118]/60 px-2 py-0.5 rounded-md text-[10px] font-black border border-[#2b090d]/5 shadow-sm">
+                    <span className="bg-white text-[#521118]/70 px-2 py-0.5 rounded-md text-[11px] font-black border border-[#2b090d]/5 shadow-sm">
                       {(activeFolder.vault ?? []).length}
                     </span>
                     <div className="relative">
                       <button
                         onClick={() => setShowVaultHelp(!showVaultHelp)}
-                        className={`transition-colors p-1 rounded-full -ml-1 ${showVaultHelp ? 'text-[#521118] bg-[#521118]/5 scale-110' : 'text-[#521118]/20 hover:text-[#521118]/60'}`}
+                        className={`transition-colors p-1 rounded-full -ml-1 ${showVaultHelp ? 'text-[#521118] bg-[#521118]/5 scale-110' : 'text-[#521118]/70 hover:text-[#521118]/70'}`}
                         title="What is the Vault?"
                       >
                         <HelpCircle size={14} strokeWidth={2.5} />
@@ -1206,7 +1211,7 @@ This can't be undone.`)) removeNotebook(activeFolder.id, nb.id);
                           <div className="absolute left-0 bottom-full mb-2 w-72 p-5 bg-white/95 backdrop-blur-md border border-[#521118]/20 rounded-2xl shadow-[0_-20px_50px_rgba(82,17,24,0.15)] z-[60] animate-in fade-in zoom-in-95 slide-in-from-bottom-2 duration-200">
                             <div className="relative">
                               <div className="absolute -bottom-7 left-2 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[8px] border-t-white/95" />
-                              <p className="text-[10px] text-[#2b090d]/60 leading-relaxed italic max-w-sm mx-auto">
+                              <p className="text-[11px] text-[#2b090d]/60 leading-relaxed italic max-w-sm mx-auto">
                                 The Vault is the context lock for this folder — AI features (Writer Co-pilot, AI Tools, etc.) will only use content added here.
                               </p>
                             </div>
@@ -1241,11 +1246,11 @@ This can't be undone.`)) removeNotebook(activeFolder.id, nb.id);
                   <div className="py-10 text-center">
                     <div className="bg-amber-50/60 border border-amber-100 rounded-2xl p-6 inline-block">
                       <Lock size={28} className="mx-auto text-amber-300 mb-2" />
-                      <p className="text-stone-400 text-sm font-medium mb-1">
+                      <p className="text-stone-500 text-sm font-medium mb-1">
                         The Vault is the context lock for this folder —<br />
                         AI features (Writer Co-pilot, AI Tools, etc.) will only use content added here.
                       </p>
-                      <p className="text-stone-400 text-xs font-medium opacity-80">
+                      <p className="text-stone-500 text-xs font-medium opacity-80">
                         No files in this vault yet. Upload files or add articles and notebooks from your Library.
                       </p>
                     </div>
@@ -1321,16 +1326,16 @@ function NotebookCard({ notebook, onOpen, onDelete }: { notebook: Notebook; onOp
       </div>
       <div className="flex-1 min-w-0">
         <p className="font-bold text-sm text-[#2b090d] truncate group-hover/card:text-[#521118] transition">{notebook.name}</p>
-        <p className="text-[10px] text-[#521118]/40 font-bold uppercase tracking-wider mt-1">Last edited {label}</p>
+        <p className="text-[11px] text-[#521118]/70 font-bold uppercase tracking-wider mt-1">Last edited {label}</p>
       </div>
       <div className="flex items-center gap-0.5 shrink-0 opacity-0 group-hover/card:opacity-100 transition">
         <button
           onClick={(e) => { e.stopPropagation(); onDelete(); }}
-          className="p-1.5 hover:bg-[#521118]/10 rounded-lg text-[#521118]/20 hover:text-[#521118]/80 transition"
+          className="p-1.5 hover:bg-[#521118]/10 rounded-lg text-[#521118]/70 hover:text-[#521118]/80 transition"
         >
           <Trash2 size={13} />
         </button>
-        <ChevronRight size={16} className="text-[#521118]/20 group-hover/card:text-[#521118]/40 transition" />
+        <ChevronRight size={16} className="text-[#521118]/70 group-hover/card:text-[#521118]/70 transition" />
       </div>
     </motion.div>
   );
@@ -1364,16 +1369,16 @@ function VaultFileRow({ file, onRemove, resolveUrl }: { file: VaultFile; onRemov
       whileHover={{ scale: 1.01, x: 4 }}
       whileTap={{ scale: 0.99 }}
     >
-      <div className={`p-2.5 rounded-xl shrink-0 ${isLinked ? "bg-[#521118]/10 text-[#521118]" : "bg-[#2b090d]/5 text-[#521118]/40"}`}>
+      <div className={`p-2.5 rounded-xl shrink-0 ${isLinked ? "bg-[#521118]/10 text-[#521118]" : "bg-[#2b090d]/5 text-[#521118]/70"}`}>
         {file.type === "notebook" ? <FileText size={16} /> : file.type === "article" ? <BookOpen size={16} /> : <FileIcon size={16} />}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-bold text-[#2b090d] truncate">{file.name}</p>
-        <p className="text-[10px] text-[#521118]/40 font-bold uppercase tracking-wider">
+        <p className="text-[11px] text-[#521118]/70 font-bold uppercase tracking-wider">
           {isLinked ? (file.type === "article" ? "Article link" : "Notebook link") : sizeLabel ?? file.type}
         </p>
       </div>
-      <button onClick={onRemove} className="opacity-0 group-hover:opacity-100 transition p-1.5 hover:bg-[#521118]/10 rounded-lg text-[#521118]/20 hover:text-[#521118]/80">
+      <button onClick={onRemove} className="opacity-0 group-hover:opacity-100 transition p-1.5 hover:bg-[#521118]/10 rounded-lg text-[#521118]/70 hover:text-[#521118]/80">
         <Trash2 size={13} />
       </button>
     </motion.div>

@@ -2,6 +2,7 @@ import Sidebar from '@/components/Sidebar';
 import { LibraryProvider } from '@/lib/libraryContext';
 import { DevModeProvider } from '@/lib/devModeContext';
 import DevModeOverlay from '@/components/DevModeOverlay';
+import MotionProvider from '@/components/MotionProvider';
 
 export default function DashboardLayout({
   children,
@@ -9,13 +10,14 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
+    <MotionProvider>
     <DevModeProvider>
       <LibraryProvider>
-        <div className="flex min-h-screen selection:bg-amber-100 selection:text-rose-900 overflow-x-hidden">
+        <div className="flex min-h-screen overflow-x-hidden">
           <Sidebar />
           <div className="flex-1 bg-[#FAF8F5] flex flex-col overflow-y-auto overflow-x-hidden h-screen relative min-w-0 custom-scrollbar">
             {/* Grain/Noise Overlay */}
-            <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.035] noise-texture mix-blend-multiply" />
+            <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[100] opacity-[0.035] noise-texture mix-blend-multiply" />
             
             {/* Decorative Background Blur - Warm Theme */}
             <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#f5f2ed]">
@@ -32,5 +34,6 @@ export default function DashboardLayout({
         </div>
       </LibraryProvider>
     </DevModeProvider>
+    </MotionProvider>
   );
 }

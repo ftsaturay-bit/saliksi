@@ -133,7 +133,7 @@ export default function DocumentNavigator({
           <h3 className="text-[11px] font-black uppercase tracking-widest text-[#521118]">Document Setup</h3>
           <button
             onClick={onAddPage}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#521118] text-white rounded-lg text-[10px] font-bold shadow-lg shadow-[#521118]/20 hover:scale-105 active:scale-95 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#521118] text-white rounded-lg text-[11px] font-bold shadow-lg shadow-[#521118]/20 hover:scale-105 active:scale-95 transition-all"
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             ADD PAGE
@@ -141,7 +141,7 @@ export default function DocumentNavigator({
         </div>
 
         <div className="flex items-center justify-between bg-white border border-[#2b090d]/5 p-2 rounded-xl">
-          <span className="text-[10px] font-bold text-[#2b090d]/40 ml-1">PAPER SIZE</span>
+          <span className="text-[11px] font-bold text-[#2b090d]/65 ml-1">PAPER SIZE</span>
           <select
             value={paperSize}
             onChange={(e) => setPaperSize(e.target.value)}
@@ -159,7 +159,7 @@ export default function DocumentNavigator({
 
         {/* Page Navigator */}
         <div className="px-5 py-3 border-b border-[#2b090d]/5 bg-gray-50/50">
-          <h3 className="text-[11px] font-black uppercase tracking-widest text-[#2b090d]/30">Page Navigator</h3>
+          <h3 className="text-[11px] font-black uppercase tracking-widest text-[#2b090d]/65">Page Navigator</h3>
         </div>
         <div className="p-3 flex flex-col gap-1 border-b border-[#2b090d]/5">
           {pages.map((page, idx) => (
@@ -179,7 +179,7 @@ export default function DocumentNavigator({
                   className="flex items-center gap-2 flex-1 min-w-0" 
                   onDoubleClick={(e) => { e.stopPropagation(); setEditingPageId(page.id); }}
                 >
-                  <span className="opacity-50 text-[10px] font-mono w-4 shrink-0">{idx + 1}</span>
+                  <span className="opacity-50 text-[11px] font-mono w-4 shrink-0">{idx + 1}</span>
                   {editingPageId === page.id ? (
                     <input 
                       autoFocus 
@@ -204,14 +204,14 @@ export default function DocumentNavigator({
                     <span className="truncate flex-1 max-w-[110px]" title="Double-click to rename">{page.title}</span>
                   )}
                 </div>
-                {activePageIndex === idx && <span className="text-[10px] animate-pulse">●</span>}
+                {activePageIndex === idx && <span className="text-[11px] animate-pulse">●</span>}
               </button>
               {/* Trash icon — visible on hover, disabled if only 1 page */}
               {pages.length > 1 && (
                 <button
                   onClick={(e) => { e.stopPropagation(); onDeletePage(idx); }}
                   title="Delete page"
-                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-[#2b090d]/30 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
+                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-[#2b090d]/65 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
                 </button>
@@ -220,7 +220,7 @@ export default function DocumentNavigator({
           ))}
           {pages.length === 0 && (
             <div className="px-4 py-6 text-center">
-              <p className="text-[11px] text-[#2b090d]/40 italic">Add pages to start your paper.</p>
+              <p className="text-[11px] text-[#2b090d]/65 italic">Add pages to start your paper.</p>
             </div>
           )}
         </div>
@@ -228,7 +228,7 @@ export default function DocumentNavigator({
         {/* Document Headings (current page) */}
         {headings.length > 0 && (
           <div className="p-3 border-b border-[#2b090d]/5">
-            <h4 className="px-3 py-2 text-[10px] font-bold text-[#2b090d]/40 uppercase tracking-widest flex items-center gap-2">
+            <h4 className="px-3 py-2 text-[11px] font-bold text-[#2b090d]/65 uppercase tracking-widest flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2b090d]/20" />
               On This Page
             </h4>
@@ -240,7 +240,7 @@ export default function DocumentNavigator({
                   className={`text-left rounded-lg transition-all truncate py-1.5
                     ${item.type === 'h1' ? 'font-bold text-[#2b090d] text-[12px] px-3 hover:bg-[#2b090d]/5' : ''}
                     ${item.type === 'h2' ? 'font-semibold text-[#2b090d]/70 text-[11.5px] pl-6 pr-3 hover:bg-[#2b090d]/5' : ''}
-                    ${item.type === 'h3' ? 'font-medium text-[#2b090d]/50 text-[11px] pl-9 pr-3 hover:bg-[#2b090d]/5' : ''}
+                    ${item.type === 'h3' ? 'font-medium text-[#2b090d]/65 text-[11px] pl-9 pr-3 hover:bg-[#2b090d]/5' : ''}
                   `}
                   title={item.title}
                 >
@@ -253,7 +253,7 @@ export default function DocumentNavigator({
 
         {/* Research Paper Outline */}
         <div className="px-5 py-3 border-b border-[#2b090d]/5 bg-gray-50/50">
-          <h3 className="text-[11px] font-black uppercase tracking-widest text-[#2b090d]/30">Research Outline</h3>
+          <h3 className="text-[11px] font-black uppercase tracking-widest text-[#2b090d]/65">Research Outline</h3>
         </div>
         <div className="p-3 flex flex-col gap-0.5">
           {RESEARCH_OUTLINE.map((chapter, chIdx) => (
@@ -267,7 +267,7 @@ export default function DocumentNavigator({
                 <svg
                   width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
                   strokeLinecap="round" strokeLinejoin="round"
-                  className={`flex-shrink-0 text-[#521118]/40 transition-transform duration-200 ${openChapters.has(chIdx) ? 'rotate-180' : ''}`}
+                  className={`flex-shrink-0 text-[#521118]/70 transition-transform duration-200 ${openChapters.has(chIdx) ? 'rotate-180' : ''}`}
                 >
                   <polyline points="6 9 12 15 18 9"/>
                 </svg>
@@ -278,7 +278,7 @@ export default function DocumentNavigator({
                   {chapter.items.map((item, iIdx) => (
                     <div
                       key={iIdx}
-                      className="pl-7 pr-3 py-1 text-[11px] text-[#2b090d]/50 flex items-center gap-2 rounded-lg hover:bg-[#2b090d]/5 hover:text-[#2b090d]/70 cursor-default transition-colors"
+                      className="pl-7 pr-3 py-1 text-[11px] text-[#2b090d]/65 flex items-center gap-2 rounded-lg hover:bg-[#2b090d]/5 hover:text-[#2b090d]/70 cursor-default transition-colors"
                     >
                       <span className="w-1 h-1 rounded-full bg-[#521118]/20 flex-shrink-0" />
                       {item}

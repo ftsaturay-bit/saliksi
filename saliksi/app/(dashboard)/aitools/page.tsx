@@ -88,7 +88,7 @@ async function extractPdfText(file: File): Promise<string> {
 // ── Credibility color helper ───────────────────────────────────────────────
 
 function credColor(score?: number) {
-    if (!score) return "text-[#521118]/40 bg-[#521118]/5 border-[#521118]/10";
+    if (!score) return "text-[#521118]/70 bg-[#521118]/5 border-[#521118]/10";
     if (score >= 80) return "text-emerald-700 bg-emerald-50 border-emerald-200";
     if (score >= 60) return "text-amber-700 bg-amber-50 border-amber-200";
     return "text-rose-700 bg-rose-50 border-rose-200";
@@ -134,13 +134,13 @@ function SourceCard({
                                 </span>
                             )}
                             {source.fromFolder && (
-                                <span className="text-xs text-stone-400 font-medium">{source.fromFolder}</span>
+                                <span className="text-xs text-stone-500 font-medium">{source.fromFolder}</span>
                             )}
                         </div>
                         <div className="text-left font-bold text-[#2b090d] text-base leading-tight font-serif">
                             {source.title}
                         </div>
-                        <p className="text-[10px] text-[#521118]/40 font-bold uppercase tracking-wider mt-1.5 leading-none">
+                        <p className="text-[11px] text-[#521118]/70 font-bold uppercase tracking-wider mt-1.5 leading-none">
                             {source.authors} · {source.journal} · {source.year}
                         </p>
                     </div>
@@ -150,7 +150,7 @@ function SourceCard({
                                 onClick={onToggle}
                                 className={`p-2 rounded-xl border transition-all ${selected
                                     ? "bg-amber-50 border-amber-300 text-amber-700"
-                                    : "bg-stone-50 border-stone-200 text-stone-400 hover:text-stone-700"
+                                    : "bg-stone-50 border-stone-200 text-stone-600 hover:text-stone-700"
                                     }`}
                                 title={selected ? "Remove from selection" : "Add to selection"}
                             >
@@ -236,7 +236,7 @@ function SynthesisBanner({ sources }: {
                         <Zap size={18} className="text-emerald-600" />
                     </div>
                     <div>
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600/50 block">SYNTHESIS</span>
+                        <span className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-600/50 block">SYNTHESIS</span>
                         <h4 className="font-bold text-lg font-serif">Comprehensive Overview</h4>
                     </div>
                 </div>
@@ -308,7 +308,7 @@ function GapsBanner({ sources }: { sources: Source[] }) {
                     <AlertTriangle size={18} className="text-amber-600" />
                 </div>
                 <div>
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-600/50 block">GAP DETECTION</span>
+                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600/50 block">GAP DETECTION</span>
                     <h4 className="font-bold text-lg font-serif">Literature Gaps</h4>
                 </div>
             </div>
@@ -316,7 +316,7 @@ function GapsBanner({ sources }: { sources: Source[] }) {
                 <div className="bg-amber-50 text-stone-900 rounded-2xl p-6 border border-amber-100">
                     <div className="flex items-center gap-3 mb-3">
                         <Sparkles size={18} className="text-amber-600" />
-                        <span className="text-[10px] font-black uppercase tracking-widest text-amber-600/40">PRIMARY DIRECTION</span>
+                        <span className="text-[11px] font-black uppercase tracking-widest text-amber-600/40">PRIMARY DIRECTION</span>
                     </div>
                     <p className="text-base text-stone-800 font-serif italic border-l-2 border-amber-500/30 pl-5">{topSuggestion}</p>
                 </div>
@@ -334,7 +334,7 @@ function GapsBanner({ sources }: { sources: Source[] }) {
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-3 mb-2 flex-wrap">
                                 <h5 className="font-bold text-stone-900 text-sm leading-tight">{gap.title}</h5>
-                                <span className={`text-[10px] font-black px-2.5 py-1 rounded-lg border ${gap.severity === "CRITICAL" ? "bg-rose-100 text-rose-600 border-rose-200" : "bg-white text-amber-600 border-amber-200"}`}>
+                                <span className={`text-[11px] font-black px-2.5 py-1 rounded-lg border ${gap.severity === "CRITICAL" ? "bg-rose-100 text-rose-600 border-rose-200" : "bg-white text-amber-600 border-amber-200"}`}>
                                     {gap.severity}
                                 </span>
                             </div>
@@ -343,7 +343,7 @@ function GapsBanner({ sources }: { sources: Source[] }) {
                     </div>
                 ))}
             </div>
-            <button onClick={run} className="flex items-center gap-2 text-xs text-white/40 hover:text-white transition mx-auto">
+            <button onClick={run} className="flex items-center gap-2 text-xs text-white/60 hover:text-white transition mx-auto">
                 <RefreshCw size={11} /> Refresh Analysis
             </button>
         </div>
@@ -497,7 +497,7 @@ function GraphBanner({ sources }: { sources: Source[] }) {
                     </div>
                     <div>
                         <h3 className="font-bold text-stone-900 text-lg font-serif">Knowledge Graph</h3>
-                        <p className="text-[10px] text-indigo-600/50 uppercase tracking-widest font-black mt-0.5">Relational Mapping</p>
+                        <p className="text-[11px] text-indigo-600/50 uppercase tracking-widest font-black mt-0.5">Relational Mapping</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4 bg-stone-50 px-5 py-2.5 rounded-2xl border border-stone-100">
@@ -509,7 +509,7 @@ function GraphBanner({ sources }: { sources: Source[] }) {
                     ].map((item) => (
                         <div key={item.type} className="flex items-center gap-2">
                             <div className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(0,0,0,0.5)]" style={{ backgroundColor: item.color }} />
-                            <span className="text-[10px] text-white/60 font-bold uppercase tracking-tighter">{item.label}</span>
+                            <span className="text-[11px] text-white/60 font-bold uppercase tracking-tighter">{item.label}</span>
                         </div>
                     ))}
                 </div>
@@ -523,12 +523,12 @@ function GraphBanner({ sources }: { sources: Source[] }) {
                 {selectedNode && (
                     <div className="w-full lg:w-72 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400/60">{selectedNode.type}</span>
+                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-indigo-400/60">{selectedNode.type}</span>
                             <h3 className="font-bold text-white text-base mt-2 leading-snug font-serif">{selectedNode.label}</h3>
                         </div>
                         {connectedNodes.length > 0 && (
                             <div>
-                                <p className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Deep Connections</p>
+                                <p className="text-[11px] font-black text-white/60 uppercase tracking-widest mb-3">Deep Connections</p>
                                 <div className="space-y-2">
                                     {connectedNodes.map((cp) => (
                                         <button
@@ -536,7 +536,7 @@ function GraphBanner({ sources }: { sources: Source[] }) {
                                             onClick={() => setSelectedNode(cp)}
                                             className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl transition-all group"
                                         >
-                                            <span className="text-[9px] font-black uppercase text-indigo-400 group-hover:text-indigo-300">{cp.type}</span>
+                                            <span className="text-[11px] font-black uppercase text-indigo-400 group-hover:text-indigo-300">{cp.type}</span>
                                             <p className="text-xs font-bold text-white/80 group-hover:text-white leading-tight mt-1">{cp.label}</p>
                                         </button>
                                     ))}
@@ -545,7 +545,7 @@ function GraphBanner({ sources }: { sources: Source[] }) {
                         )}
                         <button
                             onClick={() => setSelectedNode(null)}
-                            className="w-full py-2.5 text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-white/60 transition-colors border-t border-white/5 mt-4"
+                            className="w-full py-2.5 text-[11px] font-black uppercase tracking-widest text-white/60 hover:text-white/60 transition-colors border-t border-white/5 mt-4"
                         >
                             Clear View
                         </button>
@@ -626,11 +626,11 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                                 <AlertTriangle size={18} className="text-rose-600" />
                             </div>
                             <div>
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600/50 block">RESEARCH CHECK</span>
+                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-rose-600/50 block">RESEARCH CHECK</span>
                                 <h3 className="font-bold text-stone-900 text-lg font-serif">Contradiction Catcher</h3>
                             </div>
                         </div>
-                        <p className="text-xs text-stone-400 mt-2">Validate your claims or notebooks against existing literature.</p>
+                        <p className="text-xs text-stone-500 mt-2">Validate your claims or notebooks against existing literature.</p>
                     </div>
                 </div>
 
@@ -641,7 +641,7 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                             onClick={() => setInputMode(m)}
                             className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold border-2 transition-all ${inputMode === m
                                 ? "bg-rose-50 text-rose-900 border-rose-500 shadow-sm"
-                                : "bg-white text-stone-400 border-stone-100 hover:border-rose-500/50"
+                                : "bg-white text-stone-500 border-stone-100 hover:border-rose-500/50"
                                 }`}
                         >
                             {m === "custom" ? "Write thesis" : "Use notebook"}
@@ -665,7 +665,7 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                     <div className="space-y-2">
                         {allNotebooks.length === 0 ? (
                             <div className="bg-stone-50 border-2 border-stone-100 rounded-3xl px-6 py-5 text-center">
-                                <p className="text-sm text-stone-400 italic">No notebooks found. Create one in the Writer first.</p>
+                                <p className="text-sm text-stone-500 italic">No notebooks found. Create one in the Writer first.</p>
                             </div>
                         ) : (
                             <select
@@ -686,9 +686,9 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                     <button
                         onClick={run}
                         disabled={loading || !canRun}
-                        className={`group relative w-full py-4 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-3 overflow-hidden active:scale-95 ${canRun && !loading
+                        className={`group relative w-full py-4 rounded-full font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-3 overflow-hidden active:scale-95 ${canRun && !loading
                             ? "bg-rose-500 text-white shadow-xl shadow-rose-900/20 hover:bg-rose-600"
-                            : "bg-stone-100 text-stone-400 cursor-not-allowed border-2 border-stone-200"
+                            : "bg-stone-100 text-stone-600 cursor-not-allowed border-2 border-stone-200"
                             }`}
                     >
                         <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
@@ -712,7 +712,7 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                             <ShieldCheck size={18} />
                         </div>
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600/50 block">CONTRADICTION SCAN</span>
+                            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-rose-600/50 block">CONTRADICTION SCAN</span>
                             <h4 className="font-bold text-lg font-serif">Inconsistency Analysis</h4>
                         </div>
                     </div>
@@ -733,7 +733,7 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
 function BannerSection({ label, content, labelColor = "text-emerald-400" }: { label: string; content: string; labelColor?: string }) {
     return (
         <div className="space-y-1">
-            <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${labelColor}`}>{label}</p>
+            <p className={`text-[11px] font-black uppercase tracking-[0.2em] ${labelColor}`}>{label}</p>
             <p className="text-sm text-stone-700 leading-relaxed font-serif italic">"{content}"</p>
         </div>
     );
@@ -747,7 +747,7 @@ function BannerLoading({ label, color = "border-emerald-500" }: { label: string;
             </div>
             <div>
                 <p className="text-lg font-bold font-serif italic text-stone-900/90">{label}</p>
-                <p className="text-[10px] font-black uppercase tracking-widest text-stone-400 mt-1">AI models are synthesizing your sources</p>
+                <p className="text-[11px] font-black uppercase tracking-widest text-stone-500 mt-1">AI models are synthesizing your sources</p>
             </div>
         </div>
     );
@@ -829,12 +829,12 @@ function SourceSelector({
                 <div className="px-5 py-3 border-b border-[#2b090d]/5 bg-[#521118]/5 flex items-center gap-3">
                     <FolderOpen size={15} className="text-[#521118]" />
                     <span className="font-bold text-[#2b090d] text-xs uppercase tracking-widest">From Library</span>
-                    <span className="text-[10px] font-black text-[#521118]/40 ml-auto bg-white px-2 py-0.5 rounded-lg border border-[#2b090d]/5">{totalArticles} ARTICLES</span>
+                    <span className="text-[11px] font-black text-[#521118]/70 ml-auto bg-white px-2 py-0.5 rounded-lg border border-[#2b090d]/5">{totalArticles} ARTICLES</span>
                 </div>
                 {folders.length === 0 ? (
                     <div className="px-5 py-10 text-center">
-                        <BookOpen size={24} className="mx-auto mb-3 text-[#521118]/20" />
-                        <p className="text-xs font-bold text-[#521118]/40 uppercase tracking-widest">No articles saved yet</p>
+                        <BookOpen size={24} className="mx-auto mb-3 text-[#521118]/70" />
+                        <p className="text-xs font-bold text-[#521118]/70 uppercase tracking-widest">No articles saved yet</p>
                     </div>
                 ) : (
                     folders.map((folder) => (
@@ -843,14 +843,14 @@ function SourceSelector({
                                 onClick={() => toggleFolder(folder.id)}
                                 className="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-stone-50 transition border-b border-stone-50 text-left"
                             >
-                                <span className="text-stone-400">{expanded.has(folder.id) ? <ChevronDown size={13} /> : <ChevronUp size={13} />}</span>
+                                <span className="text-stone-500">{expanded.has(folder.id) ? <ChevronDown size={13} /> : <ChevronUp size={13} />}</span>
                                 <span className="text-sm font-semibold text-stone-700">{folder.name}</span>
-                                <span className="text-xs text-stone-400 ml-auto">{folder.articles.length}</span>
+                                <span className="text-xs text-stone-500 ml-auto">{folder.articles.length}</span>
                             </button>
                             {expanded.has(folder.id) && (
                                 <div className="divide-y divide-[#2b090d]/5">
                                     {folder.articles.length === 0 ? (
-                                        <p className="px-10 py-3 text-[10px] font-bold text-[#521118]/30 uppercase tracking-widest bg-white/40">No articles in this folder</p>
+                                        <p className="px-10 py-3 text-[11px] font-bold text-[#521118]/70 uppercase tracking-widest bg-white/40">No articles in this folder</p>
                                     ) : (
                                         folder.articles.map((article) => (
                                             <button
@@ -869,12 +869,12 @@ function SourceSelector({
                                                 }, folder.name)}
                                                 className="w-full flex items-start gap-4 px-10 py-4 hover:bg-[#521118]/5 transition-all text-left group"
                                             >
-                                                <span className="mt-1 shrink-0 text-[#2b090d]/30 group-hover:text-[#521118] transition-colors">
+                                                <span className="mt-1 shrink-0 text-[#2b090d]/65 group-hover:text-[#521118] transition-colors">
                                                     {selected.has(article.id) ? <CheckSquare size={16} className="text-[#521118]" /> : <Square size={16} />}
                                                 </span>
                                                 <div className="min-w-0">
                                                     <p className="text-sm font-bold text-[#2b090d] leading-tight font-serif group-hover:text-[#521118] transition-colors">{article.title}</p>
-                                                    <p className="text-[10px] font-black uppercase tracking-wider text-[#521118]/40 mt-1.5">{Array.isArray(article.authors) ? article.authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") : (article.authors || "Unknown")} · {article.year}</p>
+                                                    <p className="text-[11px] font-black uppercase tracking-wider text-[#521118]/70 mt-1.5">{Array.isArray(article.authors) ? article.authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") : (article.authors || "Unknown")} · {article.year}</p>
                                                 </div>
                                             </button>
                                         ))
@@ -891,7 +891,7 @@ function SourceSelector({
                 <div className="px-5 py-3 border-b border-[#2b090d]/5 bg-[#521118]/5 flex items-center gap-3">
                     <Upload size={15} className="text-[#521118]" />
                     <span className="font-bold text-[#2b090d] text-xs uppercase tracking-widest">Upload Context</span>
-                    <span className="text-[10px] font-black text-[#521118]/40 ml-auto bg-white px-2 py-0.5 rounded-lg border border-[#2b090d]/5">PDF / TXT</span>
+                    <span className="text-[11px] font-black text-[#521118]/70 ml-auto bg-white px-2 py-0.5 rounded-lg border border-[#2b090d]/5">PDF / TXT</span>
                 </div>
                 <div className="p-6">
                     <button
@@ -900,9 +900,9 @@ function SourceSelector({
                         className="w-full border-2 border-dashed border-stone-200 rounded-xl py-4 flex flex-col items-center gap-1.5 hover:border-rose-800 hover:bg-rose-50/20 transition disabled:opacity-50"
                     >
                         {uploading ? (
-                            <><Loader2 size={16} className="text-rose-800 animate-spin" /><span className="text-xs text-stone-400">Extracting…</span></>
+                            <><Loader2 size={16} className="text-rose-800 animate-spin" /><span className="text-xs text-stone-500">Extracting…</span></>
                         ) : (
-                            <><Upload size={16} className="text-stone-300" /><span className="text-xs font-semibold text-stone-400">Click to upload</span></>
+                            <><Upload size={16} className="text-stone-500" /><span className="text-xs font-semibold text-stone-500">Click to upload</span></>
                         )}
                     </button>
                     <input ref={fileInputRef} type="file" multiple accept=".pdf,.txt" className="hidden" onChange={handleFileUpload} />
@@ -912,7 +912,7 @@ function SourceSelector({
                                 <div key={s.id} className="flex items-center gap-2 px-3 py-2 bg-stone-50 rounded-xl border border-stone-200">
                                     <CheckSquare size={13} className="text-rose-800 shrink-0" />
                                     <span className="text-xs font-medium text-stone-700 flex-1 truncate">{s.title}</span>
-                                    <button onClick={() => onRemoveUpload(s.id)} className="text-stone-300 hover:text-red-400 transition shrink-0">
+                                    <button onClick={() => onRemoveUpload(s.id)} className="text-stone-500 hover:text-red-400 transition shrink-0">
                                         <X size={13} />
                                     </button>
                                 </div>
@@ -1014,10 +1014,10 @@ export default function AIToolsPage() {
                             <RiGeminiLine size={32} />
                         </div>
                         <div>
-                            <h1 className="text-4xl font-bold text-[#2b090d] tracking-tight font-serif">
+                            <h1 className="page-title">
                                 AI Tools
                             </h1>
-                            <p className="text-[#521118]/60 text-lg mt-1 font-medium">
+                            <p className="text-[#521118]/70 text-lg mt-1 font-medium">
                                 {selectedSources.length === 0
                                     ? "Select research sources to begin advanced analysis."
                                     : `${selectedSources.length} source${selectedSources.length > 1 ? "s" : ""} selected for Systematic Review.`
@@ -1047,10 +1047,10 @@ export default function AIToolsPage() {
                                     : tool.color === "amber" ? "bg-amber-50 text-amber-900 border-amber-500 shadow-sm"
                                         : tool.color === "indigo" ? "bg-indigo-50 text-indigo-900 border-indigo-500 shadow-sm"
                                             : "bg-rose-50 text-rose-900 border-rose-500 shadow-sm"
-                                : tool.color === "emerald" ? "bg-white text-stone-400 border-stone-200 hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-700"
-                                    : tool.color === "amber" ? "bg-white text-stone-400 border-stone-200 hover:border-amber-500/50 hover:bg-amber-50 hover:text-amber-700"
-                                        : tool.color === "indigo" ? "bg-white text-stone-400 border-stone-200 hover:border-indigo-500/50 hover:bg-indigo-50 hover:text-indigo-700"
-                                            : "bg-white text-stone-400 border-stone-200 hover:border-rose-500/50 hover:bg-rose-50 hover:text-rose-700"
+                                : tool.color === "emerald" ? "bg-white text-stone-500 border-stone-200 hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-700"
+                                    : tool.color === "amber" ? "bg-white text-stone-500 border-stone-200 hover:border-amber-500/50 hover:bg-amber-50 hover:text-amber-700"
+                                        : tool.color === "indigo" ? "bg-white text-stone-500 border-stone-200 hover:border-indigo-500/50 hover:bg-indigo-50 hover:text-indigo-700"
+                                            : "bg-white text-stone-500 border-stone-200 hover:border-rose-500/50 hover:bg-rose-50 hover:text-rose-700"
                                 }`}
                         >
                             {tool.icon} {tool.label}
@@ -1088,13 +1088,13 @@ export default function AIToolsPage() {
                                 className="text-center py-24"
                             >
                                 <div className="bg-[#521118]/5 border border-[#521118]/10 p-10 rounded-[2.5rem] w-fit mx-auto shadow-inner mb-6">
-                                    <Sparkles size={48} className="text-[#521118]/20" />
+                                    <Sparkles size={48} className="text-[#521118]/70" />
                                 </div>
-                                <h3 className="font-bold text-2xl text-[#2b090d] font-serif tracking-tight">Ready for Synthesis</h3>
-                                <p className="text-[#521118]/60 text-base mt-2 max-w-sm mx-auto font-medium">Select your sources and let AI synthesize the key findings from across all your papers.</p>
+                                <h2 className="font-bold text-2xl text-[#2b090d] font-serif tracking-tight">Ready for Synthesis</h2>
+                                <p className="text-[#521118]/70 text-base mt-2 max-w-sm mx-auto font-medium">Select your sources and let AI synthesize the key findings from across all your papers.</p>
                                 <button
                                     onClick={() => setShowSelector(true)}
-                                    className="group relative mt-8 bg-[#521118] text-[#e8e4df] px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#2b090d] transition-all duration-300 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95 flex items-center justify-center gap-2 mx-auto"
+                                    className="group relative mt-8 bg-[#521118] text-[#e8e4df] px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-[#2b090d] transition-all duration-300 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95 flex items-center justify-center gap-2 mx-auto"
                                 >
                                     <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                                     <Sparkles size={16} className="text-amber-300 transition-transform group-hover:scale-110" />
@@ -1114,7 +1114,7 @@ export default function AIToolsPage() {
                                         <BookmarkCheck size={24} className="text-[#521118]" />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#521118]/40">Current Context</p>
+                                        <p className="text-[11px] font-black uppercase tracking-widest text-[#521118]/70">Current Context</p>
                                         <h3 className="text-base font-bold text-[#2b090d]">{selectedSources.length} Research Articles Selected</h3>
                                     </div>
                                 </div>
@@ -1133,8 +1133,8 @@ export default function AIToolsPage() {
 
                 {!canUseTool && selectedSources.length > 0 && (
                     <div className="bg-[#521118]/5 border border-[#521118]/10 rounded-2xl px-6 py-4 mb-10 flex items-center gap-3">
-                        <AlertTriangle size={18} className="text-[#521118]/40" />
-                        <p className="text-sm font-bold text-[#521118]/60">Pick at least 2 sources from your research to unlock advanced AI tools.</p>
+                        <AlertTriangle size={18} className="text-[#521118]/70" />
+                        <p className="text-sm font-bold text-[#521118]/70">Pick at least 2 sources from your research to unlock advanced AI tools.</p>
                     </div>
                 )}
 
@@ -1157,7 +1157,7 @@ export default function AIToolsPage() {
                             <h2 className="text-xl font-black font-serif text-[#2b090d] tracking-tight">
                                 Analysis Context
                             </h2>
-                            <span className="bg-[#521118]/10 text-[#521118] px-2.5 py-0.5 rounded-lg text-[10px] font-black border border-[#521118]/10">
+                            <span className="bg-[#521118]/10 text-[#521118] px-2.5 py-0.5 rounded-lg text-[11px] font-black border border-[#521118]/10">
                                 {selectedSources.length} ITEMS
                             </span>
                         </div>

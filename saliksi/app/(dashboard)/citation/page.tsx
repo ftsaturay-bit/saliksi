@@ -210,10 +210,10 @@ export default function CitationPage() {
               <TfiQuoteLeft size={32} />
             </div>
             <div>
-              <h1 className="text-4xl md:text-5xl font-black text-[#2b090d] tracking-tight font-serif">
+              <h1 className="page-title">
                 Citation Generator
               </h1>
-              <p className="text-[#521118]/60 text-lg mt-2 font-medium max-w-2xl">
+              <p className="text-[#521118]/70 text-lg mt-2 font-medium max-w-2xl">
                 Generate APA, MLA, and Chicago citations from links, DOIs, files, or your library.
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function CitationPage() {
                 }}
                 className={`group flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold border transition-all duration-300 ${mode === tab.id
                   ? 'bg-[#521118] text-[#e8e4df] border-[#521118] shadow-md shadow-[#521118]/20'
-                  : 'bg-white/60 backdrop-blur-md text-[#521118]/60 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
+                  : 'bg-white/60 backdrop-blur-md text-[#521118]/70 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
                   }`}
               >
                 {tab.icon} {tab.label}
@@ -264,9 +264,10 @@ export default function CitationPage() {
                     {/* Link / DOI mode */}
                     {mode === 'link' && (
                       <div className="flex-1 flex items-center px-4 h-full">
-                        <LinkIcon className="text-[#521118]/40 shrink-0 mr-3" size={20} />
+                        <LinkIcon className="text-[#521118]/70 shrink-0 mr-3" size={20} />
                         <input
-                          className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-400 text-base h-full"
+                          className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-500 text-base h-full"
+                          aria-label="Article link or DOI"
                           placeholder="https://doi.org/10.xxxx/... or any link"
                           value={input}
                           onChange={(e) => setInput(e.target.value)}
@@ -296,8 +297,8 @@ export default function CitationPage() {
                             onClick={() => fileInputRef.current?.click()}
                             className="w-full h-full flex items-center justify-center gap-3 hover:bg-[#521118]/5 transition-colors duration-300 px-6"
                           >
-                            <Upload size={18} className="text-[#521118]/30" />
-                            <span className="text-[11px] font-black text-[#521118]/60 uppercase tracking-[0.15em]">Upload Research File</span>
+                            <Upload size={18} className="text-[#521118]/70" />
+                            <span className="text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.15em]">Upload Research File</span>
                           </button>
                         )}
                         <input
@@ -317,13 +318,13 @@ export default function CitationPage() {
                           <div className="flex items-center justify-between gap-4 bg-[#521118]/5 px-6 h-full shadow-inner">
                             <div className="min-w-0">
                               <p className="font-bold text-[#2b090d] text-sm leading-snug font-serif line-clamp-1">{selectedArticle.title}</p>
-                              <p className="text-[10px] text-[#521118]/60 mt-0.5 font-black uppercase tracking-widest">
+                              <p className="text-[11px] text-[#521118]/70 mt-0.5 font-black uppercase tracking-widest">
                                 {selectedFolderName} · {selectedArticle.year}
                               </p>
                             </div>
                             <button
                               onClick={() => { setSelectedArticle(null); setShowLibraryPicker(true); }}
-                              className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-400 hover:text-[#521118] transition-all shrink-0"
+                              className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500 hover:text-[#521118] transition-all shrink-0"
                             >
                               <X size={16} />
                             </button>
@@ -334,12 +335,12 @@ export default function CitationPage() {
                             className="w-full h-full flex items-center justify-between px-6 hover:bg-[#521118]/5 transition-all duration-300 text-left group shadow-inner"
                           >
                             <div className="flex items-center gap-3">
-                              <FolderOpen size={18} className="text-[#521118]/40 group-hover:text-[#521118] shrink-0 transition-colors" />
-                              <span className="text-[#521118]/60 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118] transition-colors">
+                              <FolderOpen size={18} className="text-[#521118]/70 group-hover:text-[#521118] shrink-0 transition-colors" />
+                              <span className="text-[#521118]/70 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118] transition-colors">
                                 {totalArticles === 0 ? 'No articles yet' : 'Select From Library'}
                               </span>
                             </div>
-                            <span className="text-[10px] font-black text-[#521118]/30 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
+                            <span className="text-[11px] font-black text-[#521118]/70 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
                           </button>
                         )}
                       </div>
@@ -373,7 +374,7 @@ export default function CitationPage() {
                   >
                     <div className="border border-[#2b090d]/10 rounded-2xl bg-white/40 backdrop-blur-sm shadow-inner max-h-60 overflow-y-auto">
                       {folders.length === 0 ? (
-                        <div className="px-6 py-10 text-center text-[#521118]/40">
+                        <div className="px-6 py-10 text-center text-[#521118]/70">
                           <TfiQuoteLeft size={32} className="mx-auto mb-3 opacity-20" />
                           <p className="text-sm font-medium italic">No articles saved yet. Save articles to your Library first.</p>
                         </div>
@@ -384,17 +385,17 @@ export default function CitationPage() {
                               onClick={() => toggleFolder(folder.id)}
                               className="w-full flex items-center gap-3 px-6 py-4 bg-[#521118]/5 hover:bg-[#521118]/10 transition-colors text-left"
                             >
-                              <span className="text-[#521118]/40">
+                              <span className="text-[#521118]/70">
                                 {expandedFolders.has(folder.id) ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
                               </span>
                               <span className="text-sm font-black uppercase tracking-widest text-[#521118]/70">{folder.name}</span>
-                              <span className="text-[10px] font-black text-[#521118]/30 ml-auto">{folder.articles.length}</span>
+                              <span className="text-[11px] font-black text-[#521118]/70 ml-auto">{folder.articles.length}</span>
                             </button>
 
                             {expandedFolders.has(folder.id) && (
                               <div className="divide-y divide-[#2b090d]/5">
                                 {folder.articles.length === 0 ? (
-                                  <p className="px-10 py-4 text-xs text-[#521118]/40 italic">No articles in this folder.</p>
+                                  <p className="px-10 py-4 text-xs text-[#521118]/70 italic">No articles in this folder.</p>
                                 ) : (
                                   folder.articles.map((article) => (
                                     <button
@@ -402,10 +403,10 @@ export default function CitationPage() {
                                       onClick={() => handleSelectArticle(article, folder.name)}
                                       className="w-full flex items-start gap-4 px-10 py-4 hover:bg-[#521118]/5 transition-all text-left group"
                                     >
-                                      <FileText size={16} className="text-[#521118]/20 group-hover:text-[#521118] mt-0.5 shrink-0 transition-colors" />
+                                      <FileText size={16} className="text-[#521118]/70 group-hover:text-[#521118] mt-0.5 shrink-0 transition-colors" />
                                       <div className="min-w-0">
                                         <p className="text-sm font-bold text-[#2b090d] leading-snug group-hover:text-[#521118] transition-colors font-serif">{article.title}</p>
-                                        <p className="text-[11px] text-[#521118]/50 mt-1 font-medium italic">
+                                        <p className="text-[11px] text-[#521118]/70 mt-1 font-medium italic">
                                           {Array.isArray(article.authors) ? article.authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ") : (article.authors || "Unknown")} · {article.year}
                                         </p>
                                       </div>
@@ -426,7 +427,7 @@ export default function CitationPage() {
 
           {/* Status message */}
           {isGenerating && statusMsg && (
-            <p className="mt-4 text-sm text-[#521118]/60 font-medium italic animate-pulse">{statusMsg}</p>
+            <p className="mt-4 text-sm text-[#521118]/70 font-medium italic animate-pulse">{statusMsg}</p>
           )}
 
           {/* Error */}
@@ -447,7 +448,7 @@ export default function CitationPage() {
                 <button
                   key={example}
                   onClick={() => setInput(example)}
-                  className="text-[10px] font-black uppercase tracking-widest px-4 py-2 bg-white/60 text-[#521118]/60 rounded-xl hover:bg-[#521118] hover:text-[#e8e4df] transition-all duration-300 border border-[#521118]/10"
+                  className="text-[11px] font-black uppercase tracking-widest px-4 py-2 bg-white/60 text-[#521118]/70 rounded-xl hover:bg-[#521118] hover:text-[#e8e4df] transition-all duration-300 border border-[#521118]/10"
                 >
                   {example.length > 45 ? example.slice(0, 45) + '…' : example}
                 </button>
@@ -465,7 +466,7 @@ export default function CitationPage() {
                 className="space-y-6 w-full max-w-3xl"
               >
                 {selectedArticle && (
-                  <div className="text-xs text-[#521118]/40 font-black uppercase tracking-widest mb-4 text-center">
+                  <div className="text-xs text-[#521118]/70 font-black uppercase tracking-widest mb-4 text-center">
                     Citations for: <span className="text-[#521118]">{selectedArticle.title}</span>
                   </div>
                 )}
@@ -496,10 +497,10 @@ function CitationBox({ format, content }: { format: string; content: string }) {
   return (
     <div className="bg-white/80 backdrop-blur-md border border-[#2b090d]/10 rounded-3xl group transition-all duration-300 hover:border-[#521118]/30 p-6 shadow-sm hover:shadow-md">
       <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#2b090d]/5">
-        <h3 className="font-black text-[10px] text-[#521118]/70 uppercase tracking-[0.2em]">{format}</h3>
+        <h3 className="font-black text-[11px] text-[#521118]/70 uppercase tracking-[0.2em]">{format}</h3>
         <button
           onClick={handleCopy}
-          className="text-[#521118]/60 hover:text-[#521118] transition-all flex items-center gap-2 text-xs font-bold bg-[#521118]/5 border border-transparent group-hover:border-[#521118]/10 hover:bg-[#521118]/10 px-4 py-2 rounded-xl"
+          className="text-[#521118]/70 hover:text-[#521118] transition-all flex items-center gap-2 text-xs font-bold bg-[#521118]/5 border border-transparent group-hover:border-[#521118]/10 hover:bg-[#521118]/10 px-4 py-2 rounded-xl"
         >
           {copied ? <Check size={16} className="text-[#521118]" /> : <Copy size={16} />}
           {copied ? 'Copied!' : 'Copy'}

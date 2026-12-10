@@ -50,22 +50,22 @@ export default function ArticleCard({
         group-hover/article:shadow-[0_20px_50px_rgba(43,9,13,0.3)] group-hover/article:scale-[1.01] group-hover/article:bg-white/95 group-hover/article:border-[#521118]/20">
         <div className="flex justify-between items-start gap-4">
           <div className="flex gap-2 items-center flex-wrap">
-            <span className="bg-[#521118]/5 text-[#521118]/60 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-widest transition border border-[#2b090d]/5">
+            <span className="bg-[#521118]/5 text-[#521118]/70 px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest transition border border-[#2b090d]/5">
               {journal}
             </span>
             {localSource && (
-              <span className="bg-rose-50 text-rose-800 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border border-rose-200/50 flex items-center gap-1">
+              <span className="bg-rose-50 text-rose-800 px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest border border-rose-200/50 flex items-center gap-1">
                 <Flag size={10} strokeWidth={3} /> PH Source
               </span>
             )}
             {openAccess && (
-              <span className="bg-[#2e1065]/5 text-[#2e1065] px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border border-[#2e1065]/10 flex items-center gap-1">
+              <span className="bg-[#2e1065]/5 text-[#2e1065] px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest border border-[#2e1065]/10 flex items-center gap-1">
                 <Unlock size={10} strokeWidth={3} /> Open Access
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1 bg-[#521118]/5 px-2 py-1 rounded-lg text-[10px] font-black text-[#521118] border border-[#2b090d]/5 shrink-0">
+          <div className="flex items-center gap-1 bg-[#521118]/5 px-2 py-1 rounded-lg text-[11px] font-black text-[#521118] border border-[#2b090d]/5 shrink-0">
             <ShieldCheck size={12} strokeWidth={3} /> {credibility}
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function ArticleCard({
         {onDelete && (
           <button
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); onDelete(); }}
-            className="absolute top-3 right-3 z-[60] opacity-0 group-hover/article:opacity-100 transition text-stone-300 hover:text-rose-600 bg-white rounded-lg p-1.5 border border-stone-200 shadow-sm"
+            className="absolute top-3 right-3 z-[60] opacity-0 group-hover/article:opacity-100 transition text-stone-500 hover:text-rose-600 bg-white rounded-lg p-1.5 border border-stone-200 shadow-sm"
             title="Delete article"
           >
             <Trash2 size={12} />
@@ -83,10 +83,10 @@ export default function ArticleCard({
         <a href={url || "#"} target="_blank" rel="noreferrer" className="block transition">
           <h3 className="font-bold text-[#2b090d] leading-tight font-serif text-lg transition flex items-start justify-between gap-4 group-hover/article:text-[#521118]">
             <span className="line-clamp-6 group-hover/article:line-clamp-none">{title}</span>
-            <Link2 size={16} className="text-[#521118]/20 shrink-0 mt-1" />
+            <Link2 size={16} className="text-[#521118]/70 shrink-0 mt-1" />
           </h3>
         </a>
-        <p className="text-xs text-[#521118]/40 font-bold uppercase tracking-wide">{authorDisplay} • {dateDisplay}</p>
+        <p className="text-xs text-[#521118]/70 font-bold uppercase tracking-wide">{authorDisplay} • {dateDisplay}</p>
 
         {abstract && (
           <div className="group-hover/article:max-h-[40vh] group-hover/article:overflow-y-auto transition-all pr-1 custom-scrollbar">

@@ -19,8 +19,8 @@ export default function ResultsDashboard() {
           {activeTab === 'synthesis' && (
             <div className="bg-white border border-slate-200 p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-6">
-                <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-emerald-100">Verified Insight</span>
-                <span className="text-[10px] font-mono text-slate-300">ID: PH-STUDY-882</span>
+                <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest border border-emerald-100">Verified Insight</span>
+                <span className="text-[11px] font-mono text-slate-300">ID: PH-STUDY-882</span>
               </div>
               <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Stunting in the Philippine Context</h2>
               <p className="text-slate-600 leading-relaxed text-lg">
@@ -59,19 +59,19 @@ export default function ResultsDashboard() {
         {/* SIDE WIDGETS */}
         <div className="space-y-6">
            <div className="bg-rose-50 border border-rose-100 p-6 rounded-3xl">
-              <h4 className="text-[10px] font-black text-rose-600 uppercase tracking-widest mb-4">Contradiction Found</h4>
+              <h4 className="text-[11px] font-black text-rose-600 uppercase tracking-widest mb-4">Contradiction Found</h4>
               <p className="text-sm font-bold text-slate-800 leading-tight">Santos (2022) vs. Reyes (2020) on SBFP recovery windows.</p>
            </div>
            
            <div className="bg-slate-900 text-white p-6 rounded-3xl">
-              <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Audio Overview</h4>
+              <h4 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Audio Overview</h4>
               <button className="flex items-center gap-4 w-full group">
                  <div className="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-emerald-500 transition-colors">
                     <Volume2 size={20} />
                  </div>
                  <div className="text-left">
                     <p className="text-xs font-bold">Listen to Synthesis</p>
-                    <p className="text-[10px] text-slate-400">3:42 Podcast</p>
+                    <p className="text-[11px] text-slate-400">3:42 Podcast</p>
                  </div>
               </button>
            </div>

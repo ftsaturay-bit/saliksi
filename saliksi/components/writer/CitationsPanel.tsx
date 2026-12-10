@@ -114,7 +114,7 @@ export default function CitationsPanel({
       <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8DFD0] bg-white shrink-0">
         <div className="flex items-center gap-2">
           <span className="text-lg">📚</span>
-          <span className="font-bold text-[#1A0A00] text-[15px]" style={{ fontFamily: 'Georgia, serif' }}>
+          <span className="font-bold text-[#1A0A00] text-[15px] font-serif">
             Citations
           </span>
         </div>
@@ -128,7 +128,7 @@ export default function CitationsPanel({
 
       {/* Format Selector */}
       <div className="px-5 py-3 border-b border-[#E8DFD0] bg-white shrink-0">
-        <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Format</p>
+        <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Format</p>
         <div className="flex gap-2">
           {FORMATS.map((fmt) => (
             <button
@@ -177,7 +177,7 @@ export default function CitationsPanel({
               </div>
             ) : (
               <>
-                <p className="text-[10px] text-gray-400 mb-3">
+                <p className="text-[11px] text-gray-400 mb-3">
                   Click <strong>Cite</strong> to insert an in-text citation at the cursor.
                 </p>
                 <div className="flex flex-col gap-2 mb-4">
@@ -196,17 +196,17 @@ export default function CitationsPanel({
                         <p className="text-xs font-semibold text-[#1A0A00] leading-snug mb-1 line-clamp-2">
                           {source.title ?? 'Untitled'}
                         </p>
-                        <p className="text-[10px] text-gray-400">
+                        <p className="text-[11px] text-gray-400">
                           {firstAuthor(source)} · {source.year ?? 'n.d.'}
                         </p>
                         {source.journal && (
-                          <p className="text-[10px] text-gray-300 italic mt-0.5 truncate">
+                          <p className="text-[11px] text-gray-300 italic mt-0.5 truncate">
                             {source.journal}
                           </p>
                         )}
                         <div className="flex items-center justify-between mt-2">
                           {isCited && (
-                            <span className="text-[10px] text-[#8B1A1A] font-semibold">✓ Cited</span>
+                            <span className="text-[11px] text-[#8B1A1A] font-semibold">✓ Cited</span>
                           )}
                           <button
                             onClick={() => handleCite(source)}
@@ -222,7 +222,7 @@ export default function CitationsPanel({
                 <button
                   onClick={handleGenerateBibliography}
                   disabled={generating}
-                  className="group relative w-full py-3.5 bg-[#1A0A00] text-[#e8e4df] text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-[#2D1500] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-stone-900/10 overflow-hidden active:scale-95"
+                  className="group relative w-full py-3.5 bg-[#1A0A00] text-[#e8e4df] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#2D1500] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-stone-900/10 overflow-hidden active:scale-95"
                 >
                   <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                   {generating ? '⏳ Generating…' : `📄 Generate ${citationFormat} Bibliography`}
@@ -251,7 +251,7 @@ export default function CitationsPanel({
               </div>
             ) : (
               <>
-                <p className="text-[10px] text-gray-400 mb-3">
+                <p className="text-[11px] text-gray-400 mb-3">
                   {bibliography.length} reference{bibliography.length !== 1 ? 's' : ''} · {citationFormat}
                 </p>
                 <div className="flex flex-col gap-2 mb-4">
@@ -264,7 +264,7 @@ export default function CitationsPanel({
                 <div className="flex gap-2">
                   <button
                     onClick={handleInsertBibliography}
-                    className="group relative flex-1 py-3 bg-[#8B1A1A] text-[#e8e4df] text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-[#6B1212] transition-all duration-300 shadow-xl shadow-rose-900/10 overflow-hidden active:scale-95"
+                    className="group relative flex-1 py-3 bg-[#8B1A1A] text-[#e8e4df] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#6B1212] transition-all duration-300 shadow-xl shadow-rose-900/10 overflow-hidden active:scale-95"
                   >
                     <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                     ↳ Insert

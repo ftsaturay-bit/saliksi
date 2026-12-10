@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { X, ChevronRight, ChevronLeft, MapPin, Search, Loader2, Sparkles, BookOpen, Zap, CheckCircle2, AlertTriangle } from "lucide-react";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 /* ─── Types ─────────────────────────────────────────────────── */
 interface GeneratedTopic {
@@ -110,7 +111,7 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
           <div className="flex items-center w-full">
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black transition-all duration-500 flex-shrink-0 shadow-sm
-                ${i < current ? "bg-[#521118] text-[#e8e4df]" : i === current ? "bg-[#521118] text-[#e8e4df] ring-4 ring-[#e8e4df]/60" : "bg-white border border-[#2b090d]/5 text-stone-400"}`}
+                ${i < current ? "bg-[#521118] text-[#e8e4df]" : i === current ? "bg-[#521118] text-[#e8e4df] ring-4 ring-[#e8e4df]/60" : "bg-white border border-[#2b090d]/5 text-stone-500"}`}
             >
               {i < current ? <CheckCircle2 size={16} /> : i + 1}
             </div>
@@ -118,7 +119,7 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
               <div className={`h-1 flex-1 transition-all duration-700 mx-2 rounded-full ${i < current ? "bg-[#521118]" : "bg-[#2b090d]/5"}`} />
             )}
           </div>
-          <span className={`text-[10px] font-black uppercase tracking-[0.2em] text-center leading-tight transition-colors duration-300 ${i === current ? "text-[#521118]" : "text-stone-400"}`}>
+          <span className={`text-[11px] font-black uppercase tracking-[0.2em] text-center leading-tight transition-colors duration-300 ${i === current ? "text-[#521118]" : "text-stone-500"}`}>
             {labels[i]}
           </span>
         </div>
@@ -132,7 +133,7 @@ function FieldSelector({ selected, onChange }: { selected: string[]; onChange: (
   const toggle = (id: string) => onChange(selected.includes(id) ? selected.filter(f => f !== id) : [...selected, id]);
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Research Field(s)</h2>
+      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight">Research Field(s)</h2>
       <p className="text-stone-500 text-sm mb-8 font-medium">Select disciplines you want to research. Your topics will be tailored to these areas.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-2 custom-scrollbar">
         {ALL_FIELDS.map(f => (
@@ -151,7 +152,7 @@ function FieldSelector({ selected, onChange }: { selected: string[]; onChange: (
         ))}
       </div>
       {selected.length > 0 && (
-        <div className="text-[10px] text-[#521118] font-black uppercase tracking-[0.2em] mt-6 flex items-center gap-2">
+        <div className="text-[11px] text-[#521118] font-black uppercase tracking-[0.2em] mt-6 flex items-center gap-2">
            <div className="w-1 h-1 rounded-full bg-[#521118] animate-pulse" />
            {selected.length} field{selected.length > 1 ? "s" : ""} selected
         </div>
@@ -249,20 +250,20 @@ function LocationPicker({ location, onChange }: { location: LocationData | null;
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Pin Your Location</h2>
+      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight">Pin Your Location</h2>
       <p className="text-stone-500 text-sm mb-8 font-medium">Search for your city/municipality or click on the map to pin your research area.</p>
 
       {/* Search bar */}
       <div className="flex gap-3 mb-6 bg-white/60 p-2 rounded-2xl border border-[#2b090d]/5 shadow-sm backdrop-blur-sm">
         <div className="flex-1 relative">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#521118]/40" />
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#521118]/70" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             onKeyDown={e => e.key === "Enter" && handleSearch()}
             placeholder="Search city/municipality in Philippines…"
-            className="w-full pl-11 pr-4 py-3 rounded-xl border-none text-sm bg-transparent focus:outline-none placeholder:text-stone-400 font-medium"
+            className="w-full pl-11 pr-4 py-3 rounded-xl border-none text-sm bg-transparent focus:outline-none placeholder:text-stone-500 font-medium"
           />
         </div>
         <button
@@ -285,7 +286,7 @@ function LocationPicker({ location, onChange }: { location: LocationData | null;
         <div className="mt-6 flex items-start gap-3 p-4 bg-[#521118]/5 rounded-2xl border border-[#521118]/10 animate-in fade-in slide-in-from-top-2">
           <MapPin size={18} className="text-[#521118] mt-0.5 flex-shrink-0" />
           <div>
-            <p className="text-[10px] font-black uppercase tracking-widest text-[#521118]">Selected Location</p>
+            <p className="text-[11px] font-black uppercase tracking-widest text-[#521118]">Selected Location</p>
             <p className="text-[13px] text-stone-900 mt-1 font-bold leading-tight">{location.name}</p>
           </div>
         </div>
@@ -325,7 +326,7 @@ function ContextSelector({
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Choose Your Focus</h2>
+      <h2 className="text-3xl font-black text-stone-900 mb-2 leading-tight">Choose Your Focus</h2>
       <p className="text-stone-500 text-sm mb-6 font-medium">
         Select <span className="text-[#521118] font-bold">local problems</span> and <span className="text-[#521118] font-bold">resources</span> in{" "}
         <span className="font-bold text-[#521118]">{location.name.split(",")[0]}</span> to shape your topics.
@@ -337,7 +338,7 @@ function ContextSelector({
           <BookOpen size={16} className="text-[#521118] mt-0.5 flex-shrink-0 opacity-40" />
           <div className="flex flex-wrap gap-1.5 flex-1">
             {fieldLabels.map((label, i) => (
-              <span key={i} className="text-[9px] px-3 py-1 rounded-full bg-[#521118] text-[#e8e4df] font-black uppercase tracking-[0.1em]">{label}</span>
+              <span key={i} className="text-[11px] px-3 py-1 rounded-full bg-[#521118] text-[#e8e4df] font-black uppercase tracking-[0.1em]">{label}</span>
             ))}
           </div>
         </div>
@@ -345,16 +346,16 @@ function ContextSelector({
         {/* Problems multi-select */}
         <div className="rounded-[1.5rem] border border-[#2b090d]/10 overflow-hidden bg-white/60 backdrop-blur-sm shadow-sm ring-4 ring-transparent hover:ring-[#e8e4df]/40 transition-all duration-500">
           <div className="flex items-center justify-between px-5 py-4 bg-[#521118]/5 border-b border-[#2b090d]/5">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-800 flex items-center gap-2">
+            <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-stone-800 flex items-center gap-2">
               <Zap size={14} className="text-amber-500" /> Local Problems
               {selectedProblems.length > 0 && (
-                <span className="ml-1 px-2 py-0.5 rounded-full bg-[#521118] text-[#e8e4df] text-[9px] font-black">{selectedProblems.length}</span>
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-[#521118] text-[#e8e4df] text-[11px] font-black">{selectedProblems.length}</span>
               )}
             </h3>
             <div className="flex gap-3">
-              <button onClick={selectAllProblems} className="text-[10px] font-black uppercase tracking-widest text-[#521118] hover:underline">All</button>
+              <button onClick={selectAllProblems} className="text-[11px] font-black uppercase tracking-widest text-[#521118] hover:underline">All</button>
               <div className="w-px h-3 bg-[#2b090d]/10" />
-              <button onClick={clearProblems} className="text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-[#521118]">Clear</button>
+              <button onClick={clearProblems} className="text-[11px] font-black uppercase tracking-widest text-stone-500 hover:text-[#521118]">Clear</button>
             </div>
           </div>
           <div className="p-3 flex flex-col gap-2">
@@ -384,16 +385,16 @@ function ContextSelector({
         {/* Resources multi-select */}
         <div className="rounded-[1.5rem] border border-[#2b090d]/10 overflow-hidden bg-white/60 backdrop-blur-sm shadow-sm ring-4 ring-transparent hover:ring-[#e8e4df]/40 transition-all duration-500">
           <div className="flex items-center justify-between px-5 py-4 bg-[#521118]/5 border-b border-[#2b090d]/5">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-800 flex items-center gap-2">
+            <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-stone-800 flex items-center gap-2">
               <Sparkles size={14} className="text-[#521118]" /> Raw Materials & Resources
               {selectedResources.length > 0 && (
-                <span className="ml-1 px-2 py-0.5 rounded-full bg-[#521118] text-[#e8e4df] text-[9px] font-black">{selectedResources.length}</span>
+                <span className="ml-1 px-2 py-0.5 rounded-full bg-[#521118] text-[#e8e4df] text-[11px] font-black">{selectedResources.length}</span>
               )}
             </h3>
             <div className="flex gap-3">
-              <button onClick={selectAllResources} className="text-[10px] font-black uppercase tracking-widest text-[#521118] hover:underline">All</button>
+              <button onClick={selectAllResources} className="text-[11px] font-black uppercase tracking-widest text-[#521118] hover:underline">All</button>
               <div className="w-px h-3 bg-[#2b090d]/10" />
-              <button onClick={clearResources} className="text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-[#521118]">Clear</button>
+              <button onClick={clearResources} className="text-[11px] font-black uppercase tracking-widest text-stone-500 hover:text-[#521118]">Clear</button>
             </div>
           </div>
           <div className="p-3 flex flex-col gap-2">
@@ -422,7 +423,7 @@ function ContextSelector({
 
         {/* Summary hint */}
         {(selectedProblems.length > 0 || selectedResources.length > 0) && (
-          <div className="text-[10px] text-stone-400 font-black uppercase tracking-widest leading-relaxed flex items-center gap-2">
+          <div className="text-[11px] text-stone-500 font-black uppercase tracking-widest leading-relaxed flex items-center gap-2">
              <div className="w-1.5 h-1.5 rounded-full bg-[#521118] animate-pulse" />
              {selectedProblems.length} problem{selectedProblems.length !== 1 ? "s" : ""} · {selectedResources.length} resource{selectedResources.length !== 1 ? "s" : ""} selected
           </div>
@@ -449,14 +450,14 @@ function ContextLoader({ location, fields }: { location: string; fields: string[
         <Sparkles size={24} className="absolute inset-0 m-auto text-[#521118] animate-pulse" />
       </div>
       <div className="text-center space-y-3">
-        <p className="font-black text-stone-900 text-xl" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Analyzing your context…</p>
+        <p className="font-black text-stone-900 text-xl">Analyzing your context…</p>
         <p className="text-sm text-stone-500 max-w-xs mx-auto leading-relaxed font-medium">
           AI is generating problems and raw materials specific to{" "}
           <span className="font-bold text-[#521118]">{location.split(",")[0]}</span>{" "}
           for <span className="font-bold text-stone-700">{fieldLabels}</span>
         </p>
         <div className="flex flex-col items-center gap-2 mt-4">
-          <p className="text-[10px] text-[#521118]/60 font-black uppercase tracking-[0.2em] animate-pulse">{dots[dotIdx]}…</p>
+          <p className="text-[11px] text-[#521118]/70 font-black uppercase tracking-[0.2em] animate-pulse">{dots[dotIdx]}…</p>
         </div>
       </div>
     </div>
@@ -471,6 +472,7 @@ export default function GenerateResearchModal({
   onClose: () => void;
   onComplete: (data: GeneratedData) => void;
 }) {
+  useEscapeKey(true, onClose);
   const [step, setStep] = useState(0); // 0=field, 1=location, 1.5=loading-context, 2=context
   const [loadingContext, setLoadingContext] = useState(false);
   const [contextError, setContextError] = useState("");
@@ -568,20 +570,20 @@ export default function GenerateResearchModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md" onClick={onClose}>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md" onClick={onClose}>
       <div
         className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] w-full max-w-2xl shadow-2xl relative flex flex-col max-h-[92vh] border border-[#2b090d]/10 ring-8 ring-[#e8e4df]/40"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-10 pt-10 pb-2 flex-shrink-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[10px] font-black uppercase tracking-[0.25em] text-[#521118]">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[11px] font-black uppercase tracking-[0.25em] text-[#521118]">
             <Sparkles size={12} />
             <span>AI Research Generator</span>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#521118]/5 hover:bg-[#521118]/10 text-[#521118]/40 hover:text-[#521118] transition-all duration-300"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#521118]/5 hover:bg-[#521118]/10 text-[#521118]/70 hover:text-[#521118] transition-all duration-300"
           >
             <X size={20} />
           </button>
@@ -626,7 +628,7 @@ export default function GenerateResearchModal({
             {step > 0 && !loadingContext ? (
               <button
                 onClick={() => setStep(s => s - 1)}
-                className="flex items-center gap-2 text-[#521118]/60 hover:text-[#521118] font-black uppercase tracking-widest text-[11px] transition-all duration-300 hover:-translate-x-1"
+                className="flex items-center gap-2 text-[#521118]/70 hover:text-[#521118] font-black uppercase tracking-widest text-[11px] transition-all duration-300 hover:-translate-x-1"
               >
                 <ChevronLeft size={16} /> Back
               </button>

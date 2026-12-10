@@ -119,7 +119,7 @@ export default function VaultCopilot({
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <span className="text-[#521118] text-lg">✦</span>
-            <span className="text-[#2b090d] font-bold text-[16px]" style={{ fontFamily: 'Georgia, serif' }}>
+            <span className="text-[#2b090d] font-bold text-[16px] font-serif">
               Vault Co-pilot
             </span>
           </div>
@@ -164,7 +164,7 @@ export default function VaultCopilot({
             <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 ${useVault ? 'bg-[#521118]/5' : 'bg-[#e8e4df]/50'}`}>
                <span className={`text-xl ${useVault ? 'text-[#521118]' : 'text-gray-500'}`}>{useVault ? '✦' : '🌐'}</span>
             </div>
-            <p className="text-[#2b090d] font-black text-sm mb-2" style={{ fontFamily: 'Georgia, serif' }}>
+            <p className="text-[#2b090d] font-black text-sm mb-2 font-serif">
               Your intelligent writing partner.
             </p>
             <p className="text-[#2b090d]/60 text-xs leading-relaxed max-w-[240px] mx-auto">
@@ -194,8 +194,8 @@ export default function VaultCopilot({
           >
             {m.role === 'assistant' && (
               <div className="flex items-center gap-1.5 mb-2">
-                <span className="text-[#521118] text-[10px]">✦</span>
-                <span className="text-[#521118] text-[10px] font-bold uppercase tracking-widest">
+                <span className="text-[#521118] text-[11px]">✦</span>
+                <span className="text-[#521118] text-[11px] font-bold uppercase tracking-widest">
                   Co-pilot
                 </span>
               </div>
@@ -205,7 +205,7 @@ export default function VaultCopilot({
             {m.documentEdit && (
               <button
                 onClick={() => onApplyEdit(m.documentEdit!)}
-                className="group relative w-full mt-3 py-3 bg-[#521118]/5 text-[#521118] border border-[#521118]/10 text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-[#521118] hover:text-white transition-all duration-300 shadow-sm overflow-hidden active:scale-95"
+                className="group relative w-full mt-3 py-3 bg-[#521118]/5 text-[#521118] border border-[#521118]/10 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#521118] hover:text-white transition-all duration-300 shadow-sm overflow-hidden active:scale-95"
               >
                 <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                 <span className="group-hover:-translate-y-0.5 inline-block transition-transform mr-1.5">✎</span> Apply Edit to Document
@@ -219,15 +219,15 @@ export default function VaultCopilot({
                 ↳ Insert Citation
               </button>
             )}
-            <p className={`text-[10px] mt-2 text-right ${m.role === 'user' ? 'text-white/50' : 'text-[#2b090d]/40'}`}>{timeStr(m.timestamp)}</p>
+            <p className={`text-[11px] mt-2 text-right ${m.role === 'user' ? 'text-white/50' : 'text-[#2b090d]/65'}`}>{timeStr(m.timestamp)}</p>
           </div>
         ))}
 
         {loading && (
           <div className="bg-white border border-[#2b090d]/10 mr-6 rounded-2xl rounded-tl-sm p-4 shadow-sm">
             <div className="flex items-center gap-1.5 mb-2.5">
-              <span className="text-[#521118] text-[10px]">✦</span>
-              <span className="text-[#521118] text-[10px] font-bold uppercase tracking-widest">Co-pilot</span>
+              <span className="text-[#521118] text-[11px]">✦</span>
+              <span className="text-[#521118] text-[11px] font-bold uppercase tracking-widest">Co-pilot</span>
             </div>
             <div className="flex gap-1.5 items-center pl-1">
               {[0, 200, 400].map((delay) => (
@@ -247,7 +247,7 @@ export default function VaultCopilot({
       {/* Quick Actions */}
       {messages.length === 0 && (
         <div className="px-4 pb-2 shrink-0">
-          <p className="text-[10px] text-[#2b090d]/40 font-bold uppercase tracking-widest mb-2 px-1">Quick actions</p>
+          <p className="text-[11px] text-[#2b090d]/65 font-bold uppercase tracking-widest mb-2 px-1">Quick actions</p>
           <div className="flex flex-col gap-1.5">
             {QUICK_ACTIONS.map((a) => (
               <button
@@ -273,7 +273,7 @@ export default function VaultCopilot({
             placeholder="Ask Co-pilot..."
             rows={1}
             disabled={loading}
-            className="flex-1 bg-transparent text-[#2b090d] text-[13px] px-2 py-1.5 resize-none outline-none placeholder:text-[#2b090d]/30 min-h-[36px] max-h-[120px]"
+            className="flex-1 bg-transparent text-[#2b090d] text-[13px] px-2 py-1.5 resize-none outline-none placeholder:text-[#2b090d]/65 min-h-[36px] max-h-[120px]"
             style={{ fontFamily: 'inherit' }}
           />
           <button
@@ -285,7 +285,7 @@ export default function VaultCopilot({
             <span className="relative z-10 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↑</span>
           </button>
         </div>
-        <p className="text-[10px] font-semibold text-[#2b090d]/30 text-center mt-2.5">
+        <p className="text-[11px] font-semibold text-[#2b090d]/65 text-center mt-2.5">
           Locked to vault · Shift+Enter for newline
         </p>
       </div>

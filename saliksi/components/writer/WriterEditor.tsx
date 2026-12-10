@@ -90,7 +90,7 @@ const PageSheet = ({
         onInput={(e: any) => onHeaderChange(e.target.innerHTML)}
         className="h-24 px-4 md:px-[96px] pt-8 flex items-center justify-between text-[11px] text-[#2b090d] outline-none border-b border-transparent focus:border-[#521118]/20 transition-colors group relative"
       >
-        <div className="absolute right-8 top-8 text-[9px] font-bold text-[#5a1a1a]/20 uppercase tracking-[0.2em] opacity-0 group-focus:opacity-100 transition-opacity">HEADER</div>
+        <div className="absolute right-8 top-8 text-[11px] font-bold text-[#5a1a1a]/20 uppercase tracking-[0.2em] opacity-0 group-focus:opacity-100 transition-opacity">HEADER</div>
       </div>
 
       {proposals.map((p: any) => (
@@ -100,7 +100,7 @@ const PageSheet = ({
           style={{ top: p.top - 10, left: Math.min(p.left + 10, size.width - 150) }}
         >
           <div className="px-1 flex items-center justify-between gap-4">
-            <span className="text-[10px] font-black text-[#521118] uppercase tracking-widest flex items-center gap-1.5">
+            <span className="text-[11px] font-black text-[#521118] uppercase tracking-widest flex items-center gap-1.5">
               <RiGeminiLine className="text-[#8B1A1A] w-[14px] h-[14px]" />
               AI PROPOSAL
             </span>
@@ -108,7 +108,7 @@ const PageSheet = ({
           <div className="flex items-center gap-1.5 bg-[#f9f7f4] p-1 rounded-xl border border-[#2b090d]/5">
             <button 
               onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); acceptProposal(p.id); }} 
-              className="group relative flex-1 px-4 h-9 flex items-center justify-center gap-1.5 bg-[#521118] text-white hover:bg-[#8B1A1A] rounded-xl transition-all font-black text-[10px] uppercase tracking-widest shadow-lg shadow-[#521118]/20 overflow-hidden active:scale-95"
+              className="group relative flex-1 px-4 h-9 flex items-center justify-center gap-1.5 bg-[#521118] text-white hover:bg-[#8B1A1A] rounded-xl transition-all font-black text-[11px] uppercase tracking-widest shadow-lg shadow-[#521118]/20 overflow-hidden active:scale-95"
               title="Accept Edit"
             >
               <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
@@ -149,7 +149,7 @@ const PageSheet = ({
         onInput={(e: any) => onFooterChange(e.target.innerHTML)}
         className="h-24 px-4 md:px-[96px] pb-8 flex items-end justify-between text-[11px] text-[#2b090d] outline-none border-t border-transparent focus:border-[#521118]/20 transition-colors group relative"
       >
-        <div className="absolute right-8 bottom-8 flex items-center gap-4 text-[9px] font-bold text-[#5a1a1a]/20 uppercase tracking-[0.2em]">
+        <div className="absolute right-8 bottom-8 flex items-center gap-4 text-[11px] font-bold text-[#5a1a1a]/20 uppercase tracking-[0.2em]">
           <span className="opacity-0 group-focus:opacity-100 transition-opacity">FOOTER</span>
           <span className="text-[#5a1a1a]/40">PAGE {idx + 1}</span>
         </div>
@@ -834,7 +834,7 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
           <div className="flex items-center gap-4 bg-white/80 backdrop-blur-md pl-2 pr-5 py-2 rounded-2xl shadow-sm border border-[#2b090d]/5">
             <button
               onClick={onBack}
-              className="p-2 text-[#521118]/60 hover:text-[#521118] hover:bg-[#521118]/5 rounded-xl transition-all"
+              className="p-2 text-[#521118]/70 hover:text-[#521118] hover:bg-[#521118]/5 rounded-xl transition-all"
               title="Back to Library"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
@@ -859,7 +859,7 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
                 </span>
               )}
               <span
-                className="text-[10px] font-bold uppercase tracking-widest text-[#2b090d]/60"
+                className="text-[11px] font-bold uppercase tracking-widest text-[#2b090d]/60"
                 title="Your writing is saved in this browser only. Clearing your browser data or switching devices loses it. Use Export to keep a copy."
               >
                 {formatLastSaved(savedTs)} · This device only
@@ -870,7 +870,7 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
           {/* Right: Stats & Actions */}
           {/* Right: Stats & Actions */}
           <div className="flex items-center gap-2 bg-white/80 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#2b090d]/5">
-            <span className="text-xs font-bold text-[#2b090d]/40 px-3">{wordCount.toLocaleString()} words</span>
+            <span className="text-xs font-bold text-[#2b090d]/65 px-3">{wordCount.toLocaleString()} words</span>
             <div className="w-px h-4 bg-[#2b090d]/10 mr-1" />
             <button
               onClick={() => setShowCitations(!showCitations)}
@@ -881,7 +881,7 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
             <div className="relative">
               <button
                 onClick={() => setShowExportMenu(!showExportMenu)}
-                className="group relative flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#e8e4df] bg-[#8B1A1A] px-5 py-2.5 rounded-xl hover:bg-[#6B1212] shadow-xl shadow-[#8B1A1A]/20 transition-all duration-300 overflow-hidden active:scale-95"
+                className="group relative flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#e8e4df] bg-[#8B1A1A] px-5 py-2.5 rounded-xl hover:bg-[#6B1212] shadow-xl shadow-[#8B1A1A]/20 transition-all duration-300 overflow-hidden active:scale-95"
               >
                 <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                 Export

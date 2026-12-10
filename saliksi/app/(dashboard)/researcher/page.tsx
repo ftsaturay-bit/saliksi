@@ -12,6 +12,7 @@ import { FaCheck } from 'react-icons/fa6';
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import FolderPickerPopup from "@/components/FolderPickerPopup";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 interface Article {
   id: string;
@@ -120,6 +121,7 @@ export default function ResearchDashboard() {
   const [recentlySaved, setRecentlySaved] = useState<Record<string, boolean>>({});
 
   const [showFilterMenu, setShowFilterMenu] = useState(false);
+  useEscapeKey(showFilterMenu, () => setShowFilterMenu(false));
   const [sortBy, setSortBy] = useState<SortOption>("credibility");
   const [filterBy, setFilterBy] = useState<FilterOption>("all");
   const [domainFilter, setDomainFilter] = useState<string>(() => {
@@ -468,24 +470,7 @@ export default function ResearchDashboard() {
         />
       )}
 
-      <motion.div layout className={`flex-1 flex flex-col items-center ${resultsMode ? "px-4 pt-4 md:px-8 md:pt-6 justify-start" : "justify-center px-4 mt-6 md:mt-0"} relative w-full`}>
-        {/* New Research Button (Top Left) */}
-        <AnimatePresence>
-          {resultsMode && (
-            <motion.button
-              key="new-research-btn"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              onClick={handleNewSearch}
-              className="group absolute top-4 left-4 md:top-8 md:left-8 z-[80] flex items-center gap-2 text-sm font-bold text-[#521118] hover:text-[#2b090d] hover:bg-[#521118]/5 transition-all bg-white border border-[#2b090d]/20 px-3 py-1.5 rounded-xl shadow-sm hover:shadow-md shadow-[#2b090d]/5 active:scale-95"
-            >
-              <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              <span>New Research</span>
-            </motion.button>
-          )}
-        </AnimatePresence>
-
+      <motion.div layout className={`flex-1 flex flex-col items-center ${resultsMode ? "px-4 pt-20 md:px-8 md:pt-6 justify-start" : "justify-center px-4 pt-20 md:pt-0"} relative w-full`}>
         {/* Hero */}
         <AnimatePresence mode="popLayout">
           {isHeroVisible && (
@@ -496,19 +481,19 @@ export default function ResearchDashboard() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, filter: "blur(10px)", scale: 0.95, transition: { duration: 0.3 } }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between mb-16 gap-12"
+              className="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between mb-8 md:mb-16 gap-6 md:gap-12"
             >
               {/* Left Content Side */}
               <div className="flex-1 text-left flex flex-col items-start">
                 <div className="inline-block px-4 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[#521118]/70 text-[11px] font-black uppercase tracking-[0.2em] mb-8">
                   For Filipino Researchers
                 </div>
-                <h1 className="text-5xl md:text-8xl font-black text-[#2b090d] tracking-tight leading-[0.9] mb-10 font-serif">
-                  Research <span className="text-[#521118]/60 italic font-medium">for</span> <br />
+                <h1 className="text-5xl md:text-8xl font-semibold text-[#2b090d] tracking-tight leading-[0.9] mb-6 md:mb-10 font-serif">
+                  Research <span className="text-[#521118]/70 italic font-medium">for</span> <br />
                   the <span className="text-[#D97706] italic">Iskolar.</span>
                 </h1>
                 
-                <div className="space-y-3.5 border-t border-[#2b090d]/10 pt-10 w-full max-w-sm">
+                <div className="hidden sm:block space-y-3.5 border-t border-[#2b090d]/10 pt-10 w-full max-w-sm">
                   {[
                     "Discover credible local research.",
                     "Analyze contradictions.",
@@ -526,7 +511,7 @@ export default function ResearchDashboard() {
               <div className="flex flex-col items-center text-center relative">
                 <div className="relative mb-0.5">
                   {/* Sun Rays Background */}
-                  <div className="absolute inset-0 z-0 flex items-center justify-center scale-[1.7]">
+                  <div aria-hidden="true" className="absolute inset-0 z-0 hidden md:flex items-center justify-center scale-[1.7]">
                     <svg 
                       viewBox="0 0 100 100" 
                       className="w-full h-full text-[#521118]/[0.07] animate-spin"
@@ -560,13 +545,13 @@ export default function ResearchDashboard() {
                   <img
                     src="/logo.png"
                     alt="SaLiksi Logo"
-                    className="w-48 h-48 md:w-80 md:h-80 object-contain select-none pointer-events-none drop-shadow-sm transition-transform duration-700 hover:scale-105"
+                    className="w-28 h-28 md:w-80 md:h-80 object-contain select-none pointer-events-none drop-shadow-sm transition-transform duration-700 hover:scale-105"
                     draggable="false"
                   />
                 </div>
                 <div className="flex flex-col items-center -mt-4 md:-mt-6">
-                  <h2 className="text-5xl md:text-7xl font-black text-[#2b090d] tracking-tight leading-none mb-2">
-                    <span className="font-serif">sa</span><span className="italic" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Liksi</span>
+                  <h2 className="text-4xl md:text-7xl font-black text-[#2b090d] tracking-tight leading-none mb-2">
+                    <span className="font-serif">sa</span><span className="italic font-sans">Liksi</span>
                   </h2>
                   <p className="text-lg font-bold italic text-[#521118]/80 leading-none">
                     ang maliksing pananaliksik
@@ -588,17 +573,35 @@ export default function ResearchDashboard() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className={`w-full max-w-4xl relative z-[60] mx-auto ${resultsMode ? "mb-6" : ""}`}
         >
+          {/* New Research button: in the flow above the search bar, so it never covers the query */}
+          <AnimatePresence>
+            {resultsMode && (
+              <motion.button
+                key="new-research-btn"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                onClick={handleNewSearch}
+                className="group mb-4 flex items-center gap-2 min-h-11 text-sm font-bold text-[#521118] hover:text-[#2b090d] hover:bg-[#521118]/5 transition-all bg-white border border-[#2b090d]/20 px-3 py-1.5 rounded-xl shadow-sm hover:shadow-md shadow-[#2b090d]/5 active:scale-95"
+              >
+                <ArrowLeft size={16} aria-hidden="true" className="group-hover:-translate-x-1 transition-transform" />
+                <span>New Research</span>
+              </motion.button>
+            )}
+          </AnimatePresence>
+
           <form onSubmit={handleSearch} className="relative">
-            <div className={`relative transition-all duration-500 rounded-[2.5rem] p-3 flex ring-4 ${inputFocused
+            <div className={`relative transition-all duration-500 rounded-[2.5rem] p-2 md:p-3 flex ring-4 ${inputFocused
               ? "bg-[#f4f2f0] border-[#521118]/40 shadow-[0_20px_80px_-15px_rgba(82,17,24,0.35)] ring-[#521118]/15"
               : "bg-[#e8e4df]/85 backdrop-blur-md border-[#2b090d]/20 shadow-[0_20px_80px_-15px_rgba(43,9,13,0.30)] ring-[#e8e4df]/60"
               } border`}>
-              <div className="pl-6 pr-4 flex items-center justify-center text-[#521118]/60">
-                <Search size={24} strokeWidth={2.5} />
+              <div className="pl-3 pr-2 md:pl-6 md:pr-4 flex items-center justify-center text-[#521118]/70" aria-hidden="true">
+                <Search size={22} strokeWidth={2.5} />
               </div>
               <input
                 ref={inputRef}
-                className="flex-1 bg-transparent border-none outline-none text-lg lg:text-xl py-4 text-[#2b090d] placeholder:text-[#2b090d]/30 font-serif"
+                aria-label="Research topic"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-base sm:text-lg lg:text-xl py-3 md:py-4 text-[#2b090d] placeholder:text-[#2b090d]/65 font-serif"
                 placeholder="What topic are you researching today?"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -606,15 +609,16 @@ export default function ResearchDashboard() {
                 onBlur={() => setTimeout(() => setInputFocused(false), 150)}
                 disabled={isSearching && !resultsMode}
               />
-              <div className="flex items-center gap-3 pr-2 border-l border-[#2b090d]/10 pl-4 py-2">
+              <div className="flex items-center gap-3 pr-1 md:pr-2 border-l border-[#2b090d]/10 pl-2 md:pl-4 py-1 md:py-2">
                 <button
                   type="submit"
                   disabled={!query.trim() || isSearching}
-                  className="group relative bg-[#521118] text-[#e8e4df] h-full px-8 rounded-2xl text-[11px] font-black uppercase tracking-widest shadow-xl shadow-[#521118]/20 hover:bg-[#2b090d] transition-all duration-300 active:scale-95 disabled:opacity-50 flex items-center gap-3 overflow-hidden"
+                  aria-label="Research"
+                  className="group relative bg-[#521118] text-[#e8e4df] h-full min-h-11 px-4 sm:px-8 rounded-2xl text-[11px] font-black uppercase tracking-widest shadow-xl shadow-[#521118]/20 hover:bg-[#2b090d] transition-all duration-300 active:scale-95 disabled:opacity-50 flex items-center gap-3 overflow-hidden"
                 >
                   <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                  {isSearching && !resultsMode ? <span className="animate-pulse">Searching</span> : <span>Research</span>}
-                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  {isSearching && !resultsMode ? <span className="animate-pulse hidden sm:inline">Searching</span> : <span className="hidden sm:inline">Research</span>}
+                  <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
             </div>
@@ -643,7 +647,7 @@ export default function ResearchDashboard() {
                           onMouseDown={() => handleSuggestionClick(s)}
                           className="w-full text-left px-4 py-3 text-sm text-[#2b090d] hover:bg-[#e8e4df]/60 transition flex items-center gap-3 border-b border-[#2b090d]/10 last:border-0"
                         >
-                          <Search size={13} className="text-stone-300" />
+                          <Search size={13} className="text-stone-500" />
                           {s}
                         </button>
                       ))
@@ -664,24 +668,33 @@ export default function ResearchDashboard() {
               exit={{ opacity: 0, transition: { duration: 0 } }}
               className="w-full max-w-4xl mt-3 flex items-center justify-between px-2 relative z-20"
             >
-              <label className="flex items-center gap-2 cursor-pointer select-none py-1">
-                <div
-                  onClick={handleLocalToggle}
-                  className={`w-9 h-5 rounded-full transition-colors relative flex items-center cursor-pointer ${localOnly ? "bg-[#521118]" : "bg-[#e8e4df]"}`}
+              {/* A real switch, so keyboards and screen readers can use it. */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={localOnly}
+                onClick={handleLocalToggle}
+                className="flex items-center gap-2 cursor-pointer select-none py-2 min-h-11 rounded-full"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`w-9 h-5 rounded-full transition-colors relative flex items-center ${localOnly ? "bg-[#521118]" : "bg-[#d6d0c9]"}`}
                 >
-                  <div className={`w-3.5 h-3.5 rounded-full bg-white shadow-sm absolute transition-transform ${localOnly ? "translate-x-[18px]" : "translate-x-0.5"}`} />
-                </div>
-                <span className="text-xs font-semibold text-[#2b090d]/70 flex items-center gap-1.5 leading-none">
-                  <Globe size={13} />
-                  {localOnly ? "Local sources only" : "All sources"}
+                  <span className={`w-3.5 h-3.5 rounded-full bg-white shadow-sm absolute transition-transform ${localOnly ? "translate-x-[18px]" : "translate-x-0.5"}`} />
                 </span>
-              </label>
+                <span className="text-xs font-semibold text-[#2b090d]/75 flex items-center gap-1.5 leading-none">
+                  <Globe size={13} aria-hidden="true" />
+                  Philippine sources only
+                </span>
+              </button>
 
               <div className="flex items-center gap-2">
                 <div className="relative" ref={filterMenuRef}>
                   <button
                     type="button"
                     onClick={() => setShowFilterMenu(!showFilterMenu)}
+                    aria-expanded={showFilterMenu}
+                    aria-haspopup="menu"
                     className="group flex items-center gap-2 text-sm font-bold text-[#521118] hover:text-[#2b090d] hover:bg-[#521118]/5 transition-all bg-white border border-[#2b090d]/20 px-3 py-1.5 rounded-xl shadow-sm hover:shadow-md shadow-[#2b090d]/5"
                   >
                     <Filter size={13} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" />
@@ -699,7 +712,7 @@ export default function ResearchDashboard() {
                         className="absolute right-0 top-full mt-2 w-52 bg-[#e8e4df] border border-[#e8e4df] rounded-2xl shadow-xl z-50 overflow-hidden"
                       >
                         <div className="px-3 py-2 border-b border-[#2b090d]/10">
-                          <p className="text-xs font-bold text-[#521118]/60 uppercase tracking-wider">Sort by</p>
+                          <p className="text-xs font-bold text-[#521118]/70 uppercase tracking-wider">Sort by</p>
                         </div>
                         {[
                           { value: "credibility", label: "Credibility (highest first)" },
@@ -717,7 +730,7 @@ export default function ResearchDashboard() {
                           </button>
                         ))}
                         <div className="px-3 py-2 border-t border-[#2b090d]/10 mt-1">
-                          <p className="text-xs font-bold text-[#521118]/60 uppercase tracking-wider">Filter by</p>
+                          <p className="text-xs font-bold text-[#521118]/70 uppercase tracking-wider">Filter by</p>
                         </div>
                         {[
                           { value: "all", label: "All results" },
@@ -734,7 +747,7 @@ export default function ResearchDashboard() {
                           </button>
                         ))}
                         <div className="px-3 py-2 border-t border-[#2b090d]/10 mt-1">
-                          <p className="text-xs font-bold text-[#521118]/60 uppercase tracking-wider">Domain</p>
+                          <p className="text-xs font-bold text-[#521118]/70 uppercase tracking-wider">Domain</p>
                         </div>
                         {[
                           { value: "all", label: "All domains" },
@@ -835,20 +848,20 @@ export default function ResearchDashboard() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap mb-2">
                               {article.localSource && (
-                                <span className="h-6 inline-flex items-center text-[10px] font-black uppercase tracking-widest px-2.5 rounded-full bg-[#521118]/5 text-[#521118]/60 border border-[#2b090d]/10">
+                                <span className="h-6 inline-flex items-center text-[11px] font-black uppercase tracking-widest px-2.5 rounded-full bg-[#521118]/5 text-[#521118]/70 border border-[#2b090d]/10">
                                   {article.source || "Local Source"}
                                 </span>
                               )}
                               {article.openAccess && (
-                                <span className="h-6 inline-flex items-center text-[10px] font-black uppercase tracking-widest px-2.5 rounded-full bg-[#2e1065]/5 text-[#2e1065] border border-[#2e1065]/10 gap-1.5">
+                                <span className="h-6 inline-flex items-center text-[11px] font-black uppercase tracking-widest px-2.5 rounded-full bg-[#2e1065]/5 text-[#2e1065] border border-[#2e1065]/10 gap-1.5">
                                   <Unlock size={10} strokeWidth={3} /> Open Access
                                 </span>
                               )}
-                              <span className={`h-6 inline-flex items-center text-[10px] font-black uppercase tracking-widest px-2.5 rounded-full border gap-1.5 ${credibilityColor(article.credibility).replace('px-2 py-0.5', '')}`}>
+                              <span className={`h-6 inline-flex items-center text-[11px] font-black uppercase tracking-widest px-2.5 rounded-full border gap-1.5 ${credibilityColor(article.credibility).replace('px-2 py-0.5', '')}`}>
                                 <FaCheck size={10} strokeWidth={3} /> {article.credibility}/100
                               </span>
                               {article.citationCount !== undefined && article.citationCount > 0 && (
-                                <span className="h-6 inline-flex items-center text-[10px] font-black uppercase tracking-widest text-[#521118]/30 px-1">{article.citationCount} citations</span>
+                                <span className="h-6 inline-flex items-center text-[11px] font-black uppercase tracking-widest text-[#521118]/70 px-1">{article.citationCount} citations</span>
                               )}
                             </div>
                             <button onClick={() => toggleCard(article)} className="text-left font-bold text-[#2b090d] text-base leading-snug hover:text-[#521118] transition-colors line-clamp-6">
@@ -859,13 +872,20 @@ export default function ResearchDashboard() {
                           <div className="flex items-center gap-2 shrink-0">
                             <button
                               onClick={() => handleBookmarkClick(article)}
-                              className={`p-2 rounded-xl border transition-all ${isSaved ? "bg-amber-50 border-amber-300 text-amber-700" : "bg-[#e8e4df]/80 border-[#e8e4df] text-[#521118]/40 hover:text-[#521118]"}`}
+                              className={`p-2 rounded-xl border transition-all ${isSaved ? "bg-amber-50 border-amber-300 text-amber-700" : "bg-[#e8e4df]/80 border-[#e8e4df] text-[#521118]/70 hover:text-[#521118]"}`}
                               title={isSaved ? "Saved to Library" : "Save to Library"}
+                              aria-label={isSaved ? `Saved to Library: ${article.title}` : `Save to Library: ${article.title}`}
+                              aria-pressed={isSaved}
                             >
-                              {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+                              {isSaved ? <BookmarkCheck size={16} aria-hidden="true" /> : <Bookmark size={16} aria-hidden="true" />}
                             </button>
-                            <button onClick={() => toggleCard(article)} className="p-2 rounded-xl border border-[#e8e4df] bg-[#e8e4df]/80 text-[#521118]/40 hover:text-[#521118] transition">
-                              {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                            <button
+                              onClick={() => toggleCard(article)}
+                              aria-expanded={isOpen}
+                              aria-label={isOpen ? `Hide details: ${article.title}` : `Show details: ${article.title}`}
+                              className="p-2 rounded-xl border border-[#e8e4df] bg-[#e8e4df]/80 text-[#521118]/70 hover:text-[#521118] transition"
+                            >
+                              {isOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
                             </button>
                           </div>
                         </div>
@@ -883,7 +903,7 @@ export default function ResearchDashboard() {
                             <div className="px-5 pb-5 border-t border-[#2b090d]/10 pt-4 space-y-4">
                               {article.abstract && (
                                 <div>
-                                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#521118]/50 mb-2 flex items-center gap-1">
+                                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#521118]/70 mb-2 flex items-center gap-1">
                                     <BookOpen size={12} /> Abstract
                                   </h4>
                                   <p className="text-sm text-[#2b090d]/70 leading-relaxed">{article.abstract}</p>
@@ -894,7 +914,7 @@ export default function ResearchDashboard() {
                                   <Sparkles size={12} /> Plain Language Summary
                                 </h4>
                                 {cardState?.loadingLayman ? (
-                                  <div className="flex items-center gap-2 text-sm text-[#521118]/50">
+                                  <div className="flex items-center gap-2 text-sm text-[#521118]/70">
                                     <div className="w-3 h-3 rounded-full bg-amber-400 animate-pulse" />
                                     Generating plain language summary...
                                   </div>
@@ -905,7 +925,7 @@ export default function ResearchDashboard() {
                                 )}
                               </div>
                               <div>
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2 flex items-center gap-1">
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2 flex items-center gap-1">
                                   <Quote size={12} /> Generate Citation
                                 </h4>
                                 <div className="flex items-center gap-2 mb-2">
@@ -929,7 +949,7 @@ export default function ResearchDashboard() {
                                 {cardState?.generatedCitation && (
                                   <div className="bg-[#e8e4df]/60 border border-[#e8e4df] rounded-xl p-3 text-sm text-[#2b090d]/80 font-mono leading-relaxed flex items-start justify-between gap-2">
                                     <span>{cardState.generatedCitation}</span>
-                                    <button onClick={() => navigator.clipboard.writeText(cardState.generatedCitation)} className="shrink-0 text-xs text-[#521118]/50 hover:text-[#521118] transition">Copy</button>
+                                    <button onClick={() => navigator.clipboard.writeText(cardState.generatedCitation)} className="shrink-0 text-xs text-[#521118]/70 hover:text-[#521118] transition">Copy</button>
                                   </div>
                                 )}
                               </div>
@@ -966,7 +986,7 @@ export default function ResearchDashboard() {
                       </>
                     ) : (
                       <>
-                        <RefreshCw size={16} className="text-[#521118]/60 group-hover:rotate-180 transition-transform duration-500" />
+                        <RefreshCw size={16} className="text-[#521118]/70 group-hover:rotate-180 transition-transform duration-500" />
                         Load More Results
                       </>
                     )}

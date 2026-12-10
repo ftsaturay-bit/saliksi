@@ -181,7 +181,7 @@ function DimensionRow({ dim, index }: { dim: Dimension; index: number }) {
       >
         {scoreToIcon(dim.score)}
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] uppercase tracking-widest font-black text-stone-400 mb-1">
+          <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">
             {dim.label}
           </p>
           <div className="flex items-center gap-3">
@@ -202,9 +202,9 @@ function DimensionRow({ dim, index }: { dim: Dimension; index: number }) {
           </div>
         </div>
         {open ? (
-          <ChevronUp size={14} className="text-stone-400 mt-1 shrink-0" />
+          <ChevronUp size={14} className="text-stone-500 mt-1 shrink-0" />
         ) : (
-          <ChevronDown size={14} className="text-stone-400 mt-1 shrink-0" />
+          <ChevronDown size={14} className="text-stone-500 mt-1 shrink-0" />
         )}
       </button>
       {open && (
@@ -379,10 +379,10 @@ export default function CredibilityPage() {
             <FaCheck size={32} />
           </div>
           <div>
-            <h1 className="text-4xl md:text-5xl font-black text-[#2b090d] tracking-tight font-serif">
+            <h1 className="page-title">
               Credibility Score
             </h1>
-            <p className="text-[#521118]/60 text-lg mt-2 font-medium max-w-2xl">
+            <p className="text-[#521118]/70 text-lg mt-2 font-medium max-w-2xl">
               AI-driven evaluation against CHED, PHILJOL, and Scopus databases.
             </p>
           </div>
@@ -408,7 +408,7 @@ export default function CredibilityPage() {
               }}
               className={`group flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold border transition-all duration-300 ${mode === tab.id
                 ? 'bg-[#521118] text-[#e8e4df] border-[#521118] shadow-md shadow-[#521118]/20'
-                : 'bg-white/60 backdrop-blur-md text-[#521118]/60 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
+                : 'bg-white/60 backdrop-blur-md text-[#521118]/70 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
                 }`}
             >
               {tab.icon} {tab.label}
@@ -432,9 +432,10 @@ export default function CredibilityPage() {
                   {/* Link / DOI mode */}
                   {mode === 'link' && (
                     <div className="flex-1 flex items-center px-4 h-full">
-                      <LinkIcon className="text-[#521118]/40 shrink-0 mr-3" size={20} />
+                      <LinkIcon className="text-[#521118]/70 shrink-0 mr-3" size={20} />
                       <input
-                        className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-400 text-base h-full"
+                        className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-500 text-base h-full"
+                        aria-label="Article URL or DOI"
                         placeholder="Paste article URL or DOI..."
                         value={urlOrDoi}
                         onChange={(e) => setUrlOrDoi(e.target.value)}
@@ -458,8 +459,8 @@ export default function CredibilityPage() {
                         </div>
                       ) : (
                         <button onClick={() => fileInputRef.current?.click()} className="w-full h-full flex items-center justify-center gap-3 hover:bg-[#521118]/5 transition-colors px-6">
-                          <Upload size={18} className="text-[#521118]/30" />
-                          <span className="text-[11px] font-black text-[#521118]/60 uppercase tracking-[0.15em]">Upload Research File</span>
+                          <Upload size={18} className="text-[#521118]/70" />
+                          <span className="text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.15em]">Upload Research File</span>
                         </button>
                       )}
                       <input type="file" ref={fileInputRef} onChange={(e) => setFile(e.target.files?.[0] || null)} className="hidden" accept=".pdf,.docx" />
@@ -473,21 +474,21 @@ export default function CredibilityPage() {
                         <div className="flex items-center justify-between gap-4 bg-[#521118]/5 px-6 h-full shadow-inner">
                           <div className="min-w-0">
                             <p className="font-bold text-[#2b090d] text-sm leading-snug font-serif line-clamp-1">{selectedArticle.title}</p>
-                            <p className="text-[10px] text-[#521118]/60 mt-0.5 font-black uppercase tracking-widest">{selectedFolderName} · {selectedArticle.year}</p>
+                            <p className="text-[11px] text-[#521118]/70 mt-0.5 font-black uppercase tracking-widest">{selectedFolderName} · {selectedArticle.year}</p>
                           </div>
-                          <button onClick={() => { setSelectedArticle(null); setShowLibraryPicker(true); }} className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-400">
+                          <button onClick={() => { setSelectedArticle(null); setShowLibraryPicker(true); }} className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500">
                             <X size={16} />
                           </button>
                         </div>
                       ) : (
                         <button onClick={() => setShowLibraryPicker(!showLibraryPicker)} className="w-full h-full flex items-center justify-between px-6 hover:bg-[#521118]/5 transition-all text-left group">
                           <div className="flex items-center gap-3">
-                            <FolderOpen size={18} className="text-[#521118]/40 group-hover:text-[#521118] transition-colors" />
-                            <span className="text-[#521118]/60 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118]">
+                            <FolderOpen size={18} className="text-[#521118]/70 group-hover:text-[#521118] transition-colors" />
+                            <span className="text-[#521118]/70 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118]">
                               {totalArticles === 0 ? 'No articles yet' : 'Select From Library'}
                             </span>
                           </div>
-                          <span className="text-[10px] font-black text-[#521118]/30 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
+                          <span className="text-[11px] font-black text-[#521118]/70 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
                         </button>
                       )}
                     </div>
@@ -520,7 +521,7 @@ export default function CredibilityPage() {
                 >
                   <div className="border border-[#2b090d]/10 rounded-2xl bg-white/40 backdrop-blur-sm shadow-inner max-h-60 overflow-y-auto">
                     {folders.length === 0 ? (
-                      <div className="px-6 py-10 text-center text-[#521118]/40">
+                      <div className="px-6 py-10 text-center text-[#521118]/70">
                         <FolderOpen size={32} className="mx-auto mb-3 opacity-20" />
                         <p className="text-sm font-medium italic">No articles saved yet.</p>
                       </div>
@@ -528,18 +529,18 @@ export default function CredibilityPage() {
                       folders.map((folder) => (
                         <div key={folder.id} className="border-b last:border-0 border-[#2b090d]/5">
                           <button onClick={() => toggleFolder(folder.id)} className="w-full flex items-center gap-3 px-6 py-4 bg-[#521118]/5 hover:bg-[#521118]/10 transition-colors text-left">
-                            <span className="text-[#521118]/40">{expandedFolders.has(folder.id) ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</span>
+                            <span className="text-[#521118]/70">{expandedFolders.has(folder.id) ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</span>
                             <span className="text-sm font-black uppercase tracking-widest text-[#521118]/70">{folder.name}</span>
-                            <span className="text-[10px] font-black text-[#521118]/30 ml-auto">{folder.articles.length}</span>
+                            <span className="text-[11px] font-black text-[#521118]/70 ml-auto">{folder.articles.length}</span>
                           </button>
                           {expandedFolders.has(folder.id) && (
                             <div className="divide-y divide-[#2b090d]/5">
                               {folder.articles.map((art) => (
                                 <button key={art.id} onClick={() => handleSelectArticle(art, folder.name)} className="w-full flex items-start gap-4 px-10 py-4 hover:bg-[#521118]/5 transition-all text-left group">
-                                  <FileText size={16} className="text-[#521118]/20 group-hover:text-[#521118] mt-0.5" />
+                                  <FileText size={16} className="text-[#521118]/70 group-hover:text-[#521118] mt-0.5" />
                                   <div className="min-w-0">
                                     <p className="text-sm font-bold text-[#2b090d] leading-snug group-hover:text-[#521118] font-serif truncate">{art.title}</p>
-                                    <p className="text-[11px] text-[#521118]/50 mt-1 font-medium">{art.year}</p>
+                                    <p className="text-[11px] text-[#521118]/70 mt-1 font-medium">{art.year}</p>
                                   </div>
                                 </button>
                               ))}
@@ -558,7 +559,7 @@ export default function CredibilityPage() {
         {/* Status indicator */}
         {analyzing && (
            <div className="mb-12 text-center animate-pulse">
-             <p className="text-sm text-[#521118]/60 font-medium italic">Cross-referencing databases...</p>
+             <p className="text-sm text-[#521118]/70 font-medium italic">Cross-referencing databases...</p>
            </div>
         )}
 
@@ -581,7 +582,7 @@ export default function CredibilityPage() {
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="text-4xl font-black text-stone-900 font-serif leading-none">{result.grade}</span>
-                    <span className="text-[9px] font-black text-stone-400 uppercase tracking-widest mt-1">Grade</span>
+                    <span className="text-[11px] font-black text-stone-500 uppercase tracking-widest mt-1">Grade</span>
                   </div>
                 </div>
                 <div className="text-center md:text-left">
@@ -593,7 +594,7 @@ export default function CredibilityPage() {
                 </div>
               </div>
               <div className="space-y-3">
-                <p className="text-[10px] uppercase tracking-widest font-black text-stone-400 mb-4">Evaluation Breakdown</p>
+                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-4">Evaluation Breakdown</p>
                 {result.dimensions.map((dim, i) => (
                   <DimensionRow key={i} dim={dim} index={i} />
                 ))}
@@ -603,7 +604,7 @@ export default function CredibilityPage() {
             <div className="flex items-start gap-4 px-7 py-5 bg-white border-2 border-stone-200 rounded-[2rem] shadow-sm">
               <ShieldCheck size={20} className="text-rose-800 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-black text-stone-400 mb-1">Dunong Recommendation</p>
+                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">Dunong Recommendation</p>
                 <p className="text-base font-bold text-stone-800">{result.recommendation}</p>
               </div>
             </div>
@@ -620,7 +621,7 @@ export default function CredibilityPage() {
               </div>
             )}
             
-            <p className="text-xs text-stone-400 text-center pt-4 italic">
+            <p className="text-xs text-stone-500 text-center pt-4 italic">
               AI analysis is based on verifiable metadata. Always verify with official databases.
             </p>
           </div>

@@ -3,6 +3,7 @@
 import { X, FolderOpen, Check, Plus, Loader2, FolderInput } from "lucide-react";
 import { useState } from "react";
 import { useLibrary } from "@/lib/libraryContext";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 interface FolderPickerPopupProps {
   articleTitle: string;
@@ -17,6 +18,7 @@ export default function FolderPickerPopup({
   onPick,
   onClose,
 }: FolderPickerPopupProps) {
+  useEscapeKey(true, onClose);
   const { folders, addFolder } = useLibrary();
   const [showCreate, setShowCreate] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
@@ -30,13 +32,13 @@ export default function FolderPickerPopup({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" onClick={onClose}>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div
         className="relative bg-[#e8e4df] rounded-3xl shadow-2xl shadow-[#2b090d]/20 p-8 w-full max-w-md mx-4 border border-[#2b090d]/10 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/40 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
+        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/70 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
           <X size={18} />
         </button>
 
@@ -46,13 +48,13 @@ export default function FolderPickerPopup({
           </div>
           <div className="flex-1 min-w-0">
             <h2 className="font-bold text-xl text-[#2b090d] font-serif tracking-tight truncate">Save to Library</h2>
-            <p className="text-[#521118]/60 text-sm truncate">{articleTitle}</p>
+            <p className="text-[#521118]/70 text-sm truncate">{articleTitle}</p>
           </div>
         </div>
 
         <div className="p-2 -mx-4 max-h-[40vh] overflow-y-auto custom-scrollbar mb-1">
           {folders.length === 0 && !showCreate && (
-            <div className="py-8 px-4 text-center text-[#521118]/40">
+            <div className="py-8 px-4 text-center text-[#521118]/70">
               <FolderOpen size={32} className="mx-auto mb-3 opacity-20" />
               <p className="text-sm font-bold font-serif italic">Select a folder to save this article...</p>
             </div>
@@ -71,7 +73,7 @@ export default function FolderPickerPopup({
                       : "hover:bg-[#2b090d]/5 text-[#2b090d]/70"
                   }`}
                 >
-                  <div className={`p-2 rounded-lg transition-colors ${isSaved ? "bg-[#e8e4df]/20 text-[#e8e4df]" : "bg-[#2b090d]/5 text-[#521118]/40 group-hover:bg-[#521118]/10"}`}>
+                  <div className={`p-2 rounded-lg transition-colors ${isSaved ? "bg-[#e8e4df]/20 text-[#e8e4df]" : "bg-[#2b090d]/5 text-[#521118]/70 group-hover:bg-[#521118]/10"}`}>
                     <FolderOpen size={16} />
                   </div>
                   <span className="flex-1 truncate">{f.name}</span>
@@ -93,7 +95,7 @@ export default function FolderPickerPopup({
                 autoFocus
                 type="text"
                 placeholder="Folder name..."
-                className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3 text-[#2b090d] font-semibold outline-none transition text-base placeholder:text-[#2b090d]/20"
+                className="w-full border-2 border-[#2b090d]/10 bg-white/50 focus:border-[#521118]/30 focus:bg-white focus:ring-4 focus:ring-[#521118]/10 rounded-2xl px-5 py-3 text-[#2b090d] font-semibold outline-none transition text-base placeholder:text-[#2b090d]/65"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleCreateFolder()}
@@ -101,7 +103,7 @@ export default function FolderPickerPopup({
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowCreate(false)}
-                  className="flex-1 px-5 py-2.5 rounded-2xl font-bold text-[#521118]/60 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm"
+                  className="flex-1 px-5 py-2.5 rounded-2xl font-bold text-[#521118]/70 bg-[#2b090d]/5 hover:bg-[#2b090d]/10 transition text-sm"
                 >
                   Cancel
                 </button>

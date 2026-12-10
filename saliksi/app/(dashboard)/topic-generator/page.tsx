@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 
 const GenerateResearchModal = dynamic(() => import("@/components/GenerateResearchModal"), { ssr: false });
 import type { GeneratedData } from "@/components/GenerateResearchModal";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 
 /* ─── Types ─────────────────────────────────────────────────── */
@@ -355,6 +356,7 @@ function ResearchPopup({
   onUseAsTopic?: () => void;   // for phTopics → opens GenerateResearchModal
   onGenerateGaps?: () => void; // for frontiers → generate gap topics
 }) {
+  useEscapeKey(true, onClose);
   const tag = isFrontier(item) ? item.author : item.tag;
   const isResearchFrontier = isFrontier(item);
 
@@ -370,13 +372,13 @@ function ResearchPopup({
       >
         {/* Header row */}
         <div className="flex items-center justify-between mb-6 flex-shrink-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[10px] font-black uppercase tracking-widest text-[#521118]">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 border border-[#521118]/10 text-[11px] font-black uppercase tracking-widest text-[#521118]">
             <Sparkles size={12} />
             <span>{tag}</span>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#521118]/5 hover:bg-[#521118]/10 text-[#521118]/40 hover:text-[#521118] transition-all duration-300"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[#521118]/5 hover:bg-[#521118]/10 text-[#521118]/70 hover:text-[#521118] transition-all duration-300"
           >
             <X size={20} />
           </button>
@@ -385,26 +387,26 @@ function ResearchPopup({
 
         {/* Scrollable body */}
         <div className="overflow-y-auto flex-1 pr-1">
-          <h2 className="text-2xl md:text-3xl font-black text-stone-900 mb-2 leading-tight" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>{item.title}</h2>
+          <h2 className="text-2xl md:text-3xl font-black text-stone-900 mb-2 leading-tight">{item.title}</h2>
 
-          <div className="flex items-center gap-3 mb-8 text-[10px] font-black text-[#521118]/40 uppercase tracking-[0.25em]">
+          <div className="flex items-center gap-3 mb-8 text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.25em]">
             <span>Curated Research Data</span>
           </div>
 
 
           <div className="space-y-6 text-sm leading-relaxed">
             <div>
-              <strong className="text-stone-900 block mb-2 text-[10px] font-black uppercase tracking-widest text-[#521118]/60">Problem Statement</strong>
+              <strong className="text-stone-900 block mb-2 text-[11px] font-black uppercase tracking-widest text-[#521118]/70">Problem Statement</strong>
               <p className="bg-[#521118]/5 p-5 rounded-2xl border border-[#521118]/10 text-stone-700">{item.problem}</p>
             </div>
             <div>
-              <strong className="text-stone-900 block mb-2 text-[10px] font-black uppercase tracking-widest text-[#521118]/60">
+              <strong className="text-stone-900 block mb-2 text-[11px] font-black uppercase tracking-widest text-[#521118]/70">
                 Potential Direction
               </strong>
               <p>{item.opportunity}</p>
             </div>
             <div className="rounded-2xl bg-[#F9F8F6] p-5">
-              <h4 className="text-[10px] font-black uppercase tracking-widest text-stone-900 mb-4">Recommended Next Steps</h4>
+              <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-900 mb-4">Recommended Next Steps</h4>
               <ul className="list-disc pl-4 space-y-2 text-sm">
                 {item.nextSteps.map((s, i) => <li key={i}>{s}</li>)}
               </ul>
@@ -419,12 +421,12 @@ function ResearchPopup({
             <>
               <button
                 onClick={() => { onGenerateGaps?.(); onClose(); }}
-                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
+                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
               >
                 <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                 <AlertTriangle size={18} className="transition-transform group-hover:scale-110" /> Find Research Gaps & Improvements
               </button>
-              <p className="text-center text-[10px] text-stone-400 font-black uppercase tracking-widest">
+              <p className="text-center text-[11px] text-stone-600 font-black uppercase tracking-widest">
                 AI will identify key missing elements or areas for improvement
               </p>
             </>
@@ -432,12 +434,12 @@ function ResearchPopup({
             <>
               <button
                 onClick={() => { onUseAsTopic?.(); onClose(); }}
-                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
+                className="group relative w-full bg-[#521118] hover:bg-[#2b090d] text-[#e8e4df] py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 shadow-xl shadow-[#521118]/20 overflow-hidden active:scale-95"
               >
                 <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
                 <Sparkles size={18} className="transition-transform group-hover:scale-110" /> Auto-Generate Topics
               </button>
-              <p className="text-center text-[10px] text-stone-400 font-black uppercase tracking-widest">
+              <p className="text-center text-[11px] text-stone-600 font-black uppercase tracking-widest">
                 AI will instantly generate 5 research topics for this problem
               </p>
             </>
@@ -466,19 +468,19 @@ function FrontierCard({ trend, height, onClick }: { trend: Frontier; height: str
         <div className={`w-12 h-12 rounded-2xl mb-6 flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 ${isDark ? "bg-white/10" : "bg-[#521118]/5"}`}>
           <FlaskConical size={24} className={isDark ? "text-white" : "text-[#521118]"} />
         </div>
-        <h4 className={`font-black text-xl md:text-2xl mb-3 leading-tight tracking-tight transition-colors
-         ${isDark ? "text-white" : "text-stone-900 group-hover:text-[#521118]"}`} style={{ fontFamily: "'Neue Montreal', sans-serif" }}>
+        <h3 className={`font-black text-xl md:text-2xl mb-3 leading-tight tracking-tight text-balance transition-colors
+         ${isDark ? "text-white" : "text-stone-900 group-hover:text-[#521118]"}`}>
           {trend.title}
-        </h4>
-        <p className={`text-sm leading-relaxed ${isDark ? "text-white/70" : "text-stone-500"}`}>
+        </h3>
+        <p className={`text-sm leading-relaxed ${isDark ? "text-white/70" : "text-stone-600"}`}>
           {trend.desc}
         </p>
       </div>
       <div className={`flex items-center justify-between pt-6 mt-6 border-t font-semibold ${isDark ? "border-white/10" : "border-[#2b090d]/5"}`}>
-        <p className={`text-[9px] md:text-[10px] font-black tracking-[0.2em] uppercase ${isDark ? "text-white/60" : "text-stone-400"} max-w-[60%] truncate`}>
+        <p className={`text-[11px] md:text-[11px] font-black tracking-[0.2em] uppercase ${isDark ? "text-white/60" : "text-stone-600"} max-w-[60%] truncate`}>
           {trend.author}
         </p>
-        <div className={`text-[9px] md:text-[10px] font-black italic uppercase tracking-widest ${isDark ? "text-white/90" : "text-[#521118]"}`}>
+        <div className={`text-[11px] md:text-[11px] font-black italic uppercase tracking-widest ${isDark ? "text-white/90" : "text-[#521118]"}`}>
           TOP TIER
         </div>
       </div>
@@ -507,14 +509,14 @@ function GeneratedResultsView({
     <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-4 border-b border-[#2b090d]/5 gap-4">
         <div>
-          <h2 className="text-2xl font-black text-stone-900 mb-1" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Generated Research Topics</h2>
-          <p className="text-stone-500 text-sm font-medium">
+          <h2 className="text-2xl font-black text-stone-900 mb-1">Generated Research Topics</h2>
+          <p className="text-stone-600 text-sm font-medium">
             AI-generated for <span className="font-bold text-[#521118]">{data.location.name.split(",")[0]}</span> · {data.fields.length} field{data.fields.length > 1 ? "s" : ""}
           </p>
         </div>
         <button
           onClick={onClear}
-          className="text-xs font-bold uppercase tracking-widest text-stone-400 hover:text-stone-700 transition-colors"
+          className="text-xs font-bold uppercase tracking-widest text-stone-600 hover:text-stone-700 transition-colors"
         >
           Clear Results
         </button>
@@ -532,24 +534,24 @@ function GeneratedResultsView({
               className="w-full flex flex-col md:flex-row items-start gap-4 p-6 text-left hover:bg-rose-50/50 transition-colors"
             >
               <div className="flex items-center gap-3 w-full md:w-auto md:flex-col">
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-[#8B1538] text-white" : "bg-stone-100 text-stone-500"}`}>
+                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-[#8B1538] text-white" : "bg-stone-100 text-stone-600"}`}>
                   {i + 1}
                 </span>
                 <div className="md:hidden flex-1" />
-                <ChevronRight size={20} className={`flex-shrink-0 text-stone-400 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
+                <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
               </div>
 
               <div className="flex-1 min-w-0 w-full">
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white bg-[#8B1538] px-2.5 py-1 rounded-full">{t.field}</span>
-                  <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
+                  <span className="text-[11px] font-black uppercase tracking-widest text-white bg-[#8B1538] px-2.5 py-1 rounded-full">{t.field}</span>
+                  <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
                 </div>
                 <h3 className="font-bold text-lg md:text-xl text-stone-900 leading-snug mb-2">{t.title}</h3>
-                <p className={`text-sm text-stone-500 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
+                <p className={`text-sm text-stone-600 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
                   {t.problem}
                 </p>
               </div>
-              <ChevronRight size={20} className={`flex-shrink-0 text-stone-400 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
+              <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
             </button>
 
 
@@ -557,13 +559,13 @@ function GeneratedResultsView({
               <div className="px-6 pb-8 md:pl-[88px] space-y-6 border-t border-stone-100 pt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
                       <Zap size={12} className="text-amber-500" /> Research Opportunity
                     </h4>
                     <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.opportunity}</p>
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-2 flex items-center gap-2">
                       <Sparkles size={12} className="text-amber-500" /> Novelty & Innovation
                     </h4>
                     <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.novelty}</p>
@@ -571,7 +573,7 @@ function GeneratedResultsView({
                 </div>
 
                 <div className="bg-[#8B1538]/5 border border-rose-100 rounded-2xl p-5">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-[#8B1538] mb-3 flex items-center gap-2">
+                  <h4 className="text-[11px] font-black uppercase tracking-widest text-[#8B1538] mb-3 flex items-center gap-2">
                     <FlaskConical size={12} /> Local Resource Integrated
                   </h4>
                   <p className="text-sm text-stone-700 font-semibold">{t.resourceLink}</p>
@@ -579,11 +581,11 @@ function GeneratedResultsView({
 
 
                 <div className="rounded-2xl bg-stone-900 text-white p-6 shadow-xl">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4">Recommended Next Steps</h4>
+                  <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-600 mb-4">Recommended Next Steps</h4>
                   <ul className="space-y-3">
                     {t.nextSteps.map((s, si) => (
                       <li key={si} className="flex items-start gap-3 text-sm text-stone-200">
-                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[10px] mt-0.5">{si + 1}</span>
+                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[11px] mt-0.5">{si + 1}</span>
                         <span className="leading-relaxed">{s}</span>
                       </li>
                     ))}
@@ -629,17 +631,17 @@ function GapResultsView({
     <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-4 border-b border-[#2b090d]/5 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-black uppercase tracking-widest text-amber-700 mb-3 leading-none">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black uppercase tracking-widest text-amber-700 mb-3 leading-none">
             <AlertTriangle size={12} /> Research Gaps Found
           </div>
-          <h2 className="text-2xl font-black text-stone-900 mb-1" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Gaps & Improvements</h2>
-          <p className="text-stone-500 text-sm font-medium">
+          <h2 className="text-2xl font-black text-stone-900 mb-1">Gaps & Improvements</h2>
+          <p className="text-stone-600 text-sm font-medium">
             Based on: <span className="font-bold text-[#521118]">{basedOn.title}</span>
           </p>
         </div>
         <button
           onClick={onClear}
-          className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 hover:text-[#521118] transition-colors"
+          className="text-[11px] font-black uppercase tracking-[0.2em] text-stone-600 hover:text-[#521118] transition-colors"
         >
           Clear Results
         </button>
@@ -658,28 +660,28 @@ function GapResultsView({
               className="w-full flex flex-col md:flex-row items-start gap-4 p-6 text-left hover:bg-amber-50/30 transition-colors"
             >
               <div className="flex items-center gap-3 w-full md:w-auto md:flex-col">
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-amber-500 text-white" : "bg-stone-100 text-stone-500"
+                <span className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-black flex-shrink-0 ${expanded === i ? "bg-amber-500 text-white" : "bg-stone-100 text-stone-600"
                   }`}>
                   {i + 1}
                 </span>
-                <ChevronRight size={20} className={`flex-shrink-0 text-stone-400 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
+                <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform hidden md:block mt-2 ${expanded === i ? "rotate-90" : ""}`} />
               </div>
               <div className="flex-1 min-w-0 w-full">
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white bg-amber-500 px-2.5 py-1 rounded-full">{t.field}</span>
-                  <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
+                  <span className="text-[11px] font-black uppercase tracking-widest text-white bg-amber-500 px-2.5 py-1 rounded-full">{t.field}</span>
+                  <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${difficultyColor[t.difficulty] || "bg-stone-100 text-stone-600"}`}>{t.difficulty}</span>
                   {(t as any).gapType && (
-                    <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${gapTypeColor[(t as any).gapType] || "bg-stone-100 text-stone-600"}`}>
+                    <span className={`text-[11px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${gapTypeColor[(t as any).gapType] || "bg-stone-100 text-stone-600"}`}>
                       {(t as any).gapType} Gap
                     </span>
                   )}
                 </div>
                 <h3 className="font-bold text-lg md:text-xl text-stone-900 leading-snug mb-2">{t.title}</h3>
-                <p className={`text-sm text-stone-500 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
+                <p className={`text-sm text-stone-600 leading-relaxed transition-all duration-300 ${expanded === i ? "line-clamp-none" : "line-clamp-2"}`}>
                   {t.problem}
                 </p>
               </div>
-              <ChevronRight size={20} className={`flex-shrink-0 text-stone-400 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
+              <ChevronRight size={20} className={`flex-shrink-0 text-stone-600 transition-transform md:hidden self-center ${expanded === i ? "rotate-90" : ""}`} />
             </button>
 
 
@@ -687,30 +689,30 @@ function GapResultsView({
               <div className="px-6 pb-8 md:pl-[88px] space-y-6 border-t border-stone-100 pt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-amber-600 mb-2 flex items-center gap-2">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-amber-600 mb-2 flex items-center gap-2">
                       <AlertTriangle size={12} /> Gap This Fills
                     </h4>
                     <p className="text-sm text-stone-700 leading-relaxed bg-amber-50 p-4 rounded-2xl border border-amber-100 h-full">{t.problem}</p>
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
                       <Sparkles size={12} /> Proposed Direction
                     </h4>
                     <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100 h-full">{t.opportunity}</p>
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
+                  <h4 className="text-[11px] font-black uppercase tracking-widest text-[#521118] mb-2 flex items-center gap-2">
                     <Zap size={12} /> How It Differs from the Existing Study
                   </h4>
                   <p className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-100">{t.novelty}</p>
                 </div>
                 <div className="rounded-2xl bg-stone-900 text-white p-6 shadow-xl">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4">Recommended Next Steps</h4>
+                  <h4 className="text-[11px] font-black uppercase tracking-widest text-stone-600 mb-4">Recommended Next Steps</h4>
                   <ul className="space-y-3">
                     {t.nextSteps.map((s, si) => (
                       <li key={si} className="flex items-start gap-3 text-sm text-stone-200">
-                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[10px] mt-0.5">{si + 1}</span>
+                        <span className="w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center font-black flex-shrink-0 text-[11px] mt-0.5">{si + 1}</span>
                         <span className="leading-relaxed">{s}</span>
                       </li>
                     ))}
@@ -808,11 +810,11 @@ export default function TopicGenerator() {
         {/* ── Header ─────────────────────────────────────────── */}
         <div className="w-full flex flex-col xl:flex-row justify-between items-start xl:items-end gap-8 pt-4">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 text-[10px] font-black uppercase tracking-[0.2em] text-[#521118] mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#521118]/5 text-[11px] font-black uppercase tracking-[0.2em] text-[#521118] mb-6">
               <Sparkles size={12} /> Research Synthesis
             </div>
             <div className="w-fit mr-auto text-left">
-              <h1 className="text-5xl md:text-6xl font-black text-[#2b090d] tracking-tight leading-none mb-3" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>Topic Generator</h1>
+              <h1 className="page-title mb-3">Topic Generator</h1>
               <p className="w-full text-base font-semibold italic text-[#521118]/80 leading-tight" style={{ textAlign: 'justify', textAlignLast: 'justify' }}>
                 synthesize global innovations with local problems
               </p>
@@ -833,17 +835,17 @@ export default function TopicGenerator() {
 
         {/* Loading overlay for problem/gap generation */}
         {(generatingGaps || generatingProblem) && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2b090d]/60 backdrop-blur-md">
+          <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2b090d]/60 backdrop-blur-md">
             <div className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-12 flex flex-col items-center gap-6 shadow-2xl border border-[#2b090d]/10 ring-8 ring-[#e8e4df]/40">
               <div className="relative">
                 <div className="absolute inset-0 bg-[#521118]/20 blur-xl rounded-full scale-150 animate-pulse" />
                 <Loader2 size={48} className="text-[#521118] animate-spin relative" />
               </div>
               <div className="text-center">
-                <p className="font-black text-xl text-stone-900 mb-1" style={{ fontFamily: "'Neue Montreal', sans-serif" }}>
+                <p className="font-black text-xl text-stone-900 mb-1">
                   {generatingGaps ? "Finding Research Gaps" : "Synthesizing Topics"}
                 </p>
-                <p className="text-xs font-black text-[#521118]/60 uppercase tracking-widest">
+                <p className="text-xs font-black text-[#521118]/70 uppercase tracking-widest">
                   {generatingGaps ? "Analyzing domain limitations" : "Creating local solutions"}
                 </p>
               </div>
@@ -868,54 +870,61 @@ export default function TopicGenerator() {
             {/* ── Local Priority Watch — looping marquee row ─────── */}
             <section className="w-full min-w-0">
               <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#2b090d]/5 pb-4 mb-8 gap-4">
-                <h3 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118] flex items-center gap-3">
-                  <TrendingUp size={16} /> Local Priority Watch (Top 20)
-                </h3>
-                <span className="text-[10px] font-black text-stone-400 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
+                <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118] flex items-center gap-3">
+                  <TrendingUp size={16} aria-hidden="true" /> Local Priority Watch (Top 20)
+                </h2>
+                <span className="text-[11px] font-black text-stone-600 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
                   Curated from DA, DOST & DENR Priority Lists
                 </span>
               </div>
 
 
               {/* Marquee container — breaking out of padding to feel "full screen" */}
-              <div className="relative -mx-6 md:-mx-14 lg:-mx-20">
+              <div className="marquee-viewport relative -mx-6 md:-mx-14 lg:-mx-20">
                 {/* Fade edges */}
-                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-r from-[#FAF8F5] to-transparent" />
-                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-l from-[#FAF8F5] to-transparent" />
+                <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-r from-[#FAF8F5] to-transparent" />
+                <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-l from-[#FAF8F5] to-transparent" />
 
 
                 <div
                   className="flex gap-5 marquee-track"
                   style={{ width: "max-content" }}
                 >
-                  {/* Render twice for seamless loop */}
-                  {[...phTopics, ...phTopics].map((topic, idx) => (
-                    <div
+                  {/* Rendered twice for a seamless loop. The second copy is hidden from keyboards and
+                      screen readers, so each topic is reachable exactly once. */}
+                  {[...phTopics, ...phTopics].map((topic, idx) => {
+                    const isClone = idx >= phTopics.length;
+                    return (
+                    <button
+                      type="button"
                       key={idx}
                       onClick={() => setSelectedItem(topic)}
-                      className="bg-white/85 backdrop-blur-md border border-[#2b090d]/10 p-6 rounded-[2.5rem] transition-all duration-500 hover:-translate-y-2 hover:border-[#521118]/30 hover:shadow-2xl hover:shadow-[#521118]/10 group flex flex-col justify-between cursor-pointer flex-shrink-0 ring-4 ring-transparent hover:ring-[#e8e4df]/30"
+                      aria-hidden={isClone || undefined}
+                      tabIndex={isClone ? -1 : undefined}
+                      className="text-left bg-white/85 backdrop-blur-md border border-[#2b090d]/10 p-6 rounded-[2.5rem] transition-all duration-500 hover:-translate-y-2 hover:border-[#521118]/30 hover:shadow-2xl hover:shadow-[#521118]/10 group flex flex-col justify-between cursor-pointer flex-shrink-0 ring-4 ring-transparent hover:ring-[#e8e4df]/30"
                       style={{ width: "240px", minHeight: "200px" }}
                     >
-                      <div>
-                        <div className="flex justify-between items-start mb-4">
-                          <span className="w-8 h-8 rounded-full bg-stone-100 border border-[#2b090d]/5 flex items-center justify-center text-[10px] font-black text-stone-400 group-hover:bg-[#521118] group-hover:text-[#e8e4df] group-hover:border-[#521118] transition-all duration-500 shrink-0">
+                      <span className="block">
+                        <span className="flex justify-between items-start mb-4">
+                          <span className="w-8 h-8 rounded-full bg-stone-100 border border-[#2b090d]/5 flex items-center justify-center text-[11px] font-black text-stone-600 group-hover:bg-[#521118] group-hover:text-[#e8e4df] group-hover:border-[#521118] transition-all duration-500 shrink-0">
                             {topic.rank.toString().padStart(2, '0')}
                           </span>
-                          <span className="text-[9px] font-black uppercase text-[#521118]/60 tracking-widest text-right ml-2 leading-tight drop-shadow-sm">{topic.tag}</span>
-                        </div>
-                        <h4 className="font-bold text-[15px] text-stone-900 mb-4 leading-[1.3] group-hover:text-[#521118] line-clamp-3 transition-colors duration-300">
+                          <span className="text-[11px] font-black uppercase text-[#521118]/70 tracking-widest text-right ml-2 leading-tight drop-shadow-sm">{topic.tag}</span>
+                        </span>
+                        <span className="block font-bold text-[15px] text-stone-900 mb-4 leading-[1.3] group-hover:text-[#521118] line-clamp-3 transition-colors duration-300">
                           {topic.title}
-                        </h4>
-                      </div>
-                      <div className="flex items-center justify-between pt-4 border-t border-[#2b090d]/5">
-                        <span className="text-[9px] font-black tracking-widest text-stone-400 uppercase">PRIORITY</span>
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#521118] animate-pulse" />
-                          <span className="text-[9px] font-black text-[#521118] tracking-widest uppercase">CRITICAL</span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                        </span>
+                      </span>
+                      <span className="flex items-center justify-between pt-4 border-t border-[#2b090d]/5">
+                        <span className="text-[11px] font-black tracking-widest text-stone-600 uppercase">PRIORITY</span>
+                        <span className="flex items-center gap-1.5">
+                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#521118] animate-pulse" />
+                          <span className="text-[11px] font-black text-[#521118] tracking-widest uppercase">CRITICAL</span>
+                        </span>
+                      </span>
+                    </button>
+                    );
+                  })}
                 </div>
               </div>
             </section>
@@ -924,8 +933,8 @@ export default function TopicGenerator() {
             {/* ── Global & Local Frontiers ────────────────────────── */}
             <section className="space-y-8 pb-20 w-full">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b090d]/5 pb-4 mb-8">
-                <h3 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118]/40">Global & Local Frontiers (Award-Winning)</h3>
-                <span className="text-[10px] font-black text-stone-400 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
+                <h2 className="text-[11px] font-black uppercase tracking-[0.25em] text-[#521118]/70">Global & Local Frontiers (Award-Winning)</h2>
+                <span className="text-[11px] font-black text-stone-600 uppercase tracking-widest bg-white/60 border border-[#2b090d]/5 px-4 py-2 rounded-full w-max flex-shrink-0 backdrop-blur-sm shadow-sm leading-none">
                   Published Academic Literature Seed Data
                 </span>
               </div>
@@ -989,8 +998,15 @@ export default function TopicGenerator() {
        .marquee-track {
          animation: marquee 40s linear infinite;
        }
-       .marquee-track:hover {
+       /* Pause while hovered or while a card has keyboard focus, so it can be read and clicked. */
+       .marquee-track:hover,
+       .marquee-track:focus-within {
          animation-play-state: paused;
+       }
+       /* With "reduce motion" on, stop the loop and let the row scroll sideways instead. */
+       @media (prefers-reduced-motion: reduce) {
+         .marquee-track { animation: none !important; transform: none !important; }
+         .marquee-viewport { overflow-x: auto; }
        }
      `}</style>
     </motion.div>

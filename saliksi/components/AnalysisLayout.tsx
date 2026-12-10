@@ -25,19 +25,19 @@ export default function AnalysisLayout({ children }: { children: React.ReactNode
         {/* SIDE WIDGETS */}
         <div className="space-y-6">
            <div className="bg-amber-50/80 border border-amber-200/50 p-6 rounded-3xl backdrop-blur-sm shadow-sm">
-              <h4 className="text-[10px] font-black text-rose-700 uppercase tracking-widest mb-4">Contradiction Found</h4>
+              <h4 className="text-[11px] font-black text-rose-700 uppercase tracking-widest mb-4">Contradiction Found</h4>
               <p className="text-sm font-bold text-stone-800 leading-tight">Santos (2022) vs. Reyes (2020) on SBFP recovery windows.</p>
            </div>
            
            <div className="bg-stone-900 border border-stone-800 text-stone-50 p-6 rounded-3xl shadow-xl shadow-stone-900/10">
-              <h4 className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-4">Audio Overview</h4>
+              <h4 className="text-[11px] font-black text-stone-500 uppercase tracking-widest mb-4">Audio Overview</h4>
               <Link href="/audio" className="flex items-center gap-4 w-full group">
                  <div className="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-amber-500 group-hover:text-stone-900 transition-colors">
                     <Volume2 size={20} />
                  </div>
                  <div className="text-left">
                     <p className="text-xs font-bold text-amber-50 group-hover:text-amber-400 transition-colors">Listen to Synthesis</p>
-                    <p className="text-[10px] text-stone-400">3:42 Podcast</p>
+                    <p className="text-[11px] text-stone-500">3:42 Podcast</p>
                  </div>
               </Link>
            </div>

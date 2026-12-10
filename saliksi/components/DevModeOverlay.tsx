@@ -4,8 +4,10 @@ import { useDevMode, LogGroup } from "@/lib/devModeContext";
 import { Terminal, X, Code, Trash2, ChevronRight, Sparkles, Maximize2 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 function DetailedTraceModal({ group, onClose }: { group: LogGroup, onClose: () => void }) {
+  useEscapeKey(true, onClose);
   const [trace, setTrace] = useState<string>('');
   const [isStreaming, setIsStreaming] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -74,7 +76,7 @@ function DetailedTraceModal({ group, onClose }: { group: LogGroup, onClose: () =
   const parts = trace.split(/(?=>\s)/g).filter(s => s.trim());
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10 bg-slate-950/60 backdrop-blur-md animate-in fade-in duration-300">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10 bg-slate-950/60 backdrop-blur-md animate-in fade-in duration-300">
       <div className="relative w-full max-w-5xl bg-slate-950/90 backdrop-blur-xl border border-slate-700/60 rounded-[2.5rem] shadow-[0_30px_100px_rgba(0,0,0,0.8)] flex flex-col max-h-[90vh] md:max-h-[85vh] overflow-hidden overflow-y-hidden ring-4 ring-slate-800/30 animate-in zoom-in-95 duration-300">
         
         {/* Header */}

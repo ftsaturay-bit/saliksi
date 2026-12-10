@@ -8,6 +8,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { Send } from "lucide-react";
 import { FaCheck } from "react-icons/fa6";
+import { useEscapeKey } from "@/lib/useEscapeKey";
 
 type PanelistId = "statistician" | "grammarian" | "methodologist";
 
@@ -157,6 +158,7 @@ export default function DefendersPage() {
   };
 
   const [showWeaponModal, setShowWeaponModal] = useState(false);
+  useEscapeKey(showWeaponModal, () => setShowWeaponModal(false));
 
   const startGame = () => {
     let text = pdfText;
@@ -186,7 +188,7 @@ export default function DefendersPage() {
 
           {/* Title */}
           <div className="text-center space-y-6">
-            <h1 className="text-8xl md:text-[10rem] font-black text-[#521118] uppercase leading-[0.85] tracking-tighter" style={{ textShadow: "6px 6px 0 #2b090d" }}>
+            <h1 className="text-[clamp(3rem,9vw,8rem)] font-black text-[#521118] uppercase leading-[0.85] tracking-tighter break-words max-w-full" style={{ textShadow: "6px 6px 0 #2b090d" }}>
               Thesis<br />Defenders
             </h1>
             <span className="inline-block bg-[#2b090d] text-[#f8f0e3] px-6 py-2 text-base font-black uppercase tracking-widest">Gisado Edition</span>
@@ -203,14 +205,14 @@ export default function DefendersPage() {
             <Play size={32} fill="white" /> Start Game
           </motion.button>
 
-          <p className="text-[10px] font-black text-[#2b090d]/30 uppercase tracking-widest">Press to begin your defense</p>
+          <p className="text-[11px] font-black text-[#2b090d]/65 uppercase tracking-widest">Press to begin your defense</p>
         </motion.div>
       )}
 
       {/* ── WEAPON SELECTION MODAL ── */}
       <AnimatePresence>
         {showWeaponModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -225,7 +227,7 @@ export default function DefendersPage() {
               className="relative bg-[#f8f0e3] border-[6px] border-[#2b090d] shadow-[12px_12px_0_#2b090d] w-full max-w-lg p-10 space-y-6"
             >
               <h2 className="text-2xl font-black text-[#2b090d] uppercase text-center tracking-tight" style={{ textShadow: "2px 2px 0 rgba(43,9,13,0.15)" }}>Choose Your Weapon</h2>
-              <p className="text-[10px] font-black text-[#2b090d]/40 uppercase tracking-widest text-center">Select a paper to defend</p>
+              <p className="text-[11px] font-black text-[#2b090d]/65 uppercase tracking-widest text-center">Select a paper to defend</p>
 
               <select
                 className="w-full bg-white border-[3px] border-[#2b090d] p-4 text-sm font-black text-[#2b090d] outline-none"
@@ -248,7 +250,7 @@ export default function DefendersPage() {
                 <Upload size={24} className={pdfName ? "text-emerald-600" : "text-[#521118]"} />
                 <div className="text-left">
                   <p className="text-sm font-black uppercase">{isExtracting ? "READING PDF…" : pdfName || "UPLOAD PDF FILE"}</p>
-                  <p className="text-[10px] text-[#2b090d]/40 font-bold uppercase">Max 10 MB</p>
+                  <p className="text-[11px] text-[#2b090d]/65 font-bold uppercase">Max 10 MB</p>
                 </div>
               </button>
               {uploadError && (
@@ -285,10 +287,10 @@ export default function DefendersPage() {
               <div className="bg-[#f8f0e3] border-[3px] border-[#2b090d] shadow-[4px_4px_0_#2b090d] px-5 py-3 min-w-[240px]">
                 <div className="flex justify-between items-baseline">
                   <span className="font-black text-sm text-[#2b090d] uppercase">{PANELISTS[activePanelist].name}</span>
-                  <span className="text-[10px] font-black text-[#2b090d]/40">{PANELISTS[activePanelist].title}</span>
+                  <span className="text-[11px] font-black text-[#2b090d]/65">{PANELISTS[activePanelist].title}</span>
                 </div>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="text-[10px] font-black text-amber-600">HP</span>
+                  <span className="text-[11px] font-black text-amber-600">HP</span>
                   <div className="flex-1 h-3 bg-[#2b090d]/10 border border-[#2b090d]/20 overflow-hidden">
                     <div className="h-full bg-emerald-400 transition-all duration-700" style={{ width: "100%" }} />
                   </div>
@@ -315,10 +317,10 @@ export default function DefendersPage() {
               <div className="bg-[#f8f0e3] border-[3px] border-[#2b090d] shadow-[4px_4px_0_#2b090d] px-5 py-3 min-w-[240px]">
                 <div className="flex justify-between items-baseline">
                   <span className="font-black text-sm text-[#2b090d] uppercase">You (Defender)</span>
-                  <span className="text-[10px] font-black text-[#2b090d]/40">LV 1</span>
+                  <span className="text-[11px] font-black text-[#2b090d]/65">LV 1</span>
                 </div>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="text-[10px] font-black text-amber-600">HP</span>
+                  <span className="text-[11px] font-black text-amber-600">HP</span>
                   <div className="flex-1 h-3 bg-[#2b090d]/10 border border-[#2b090d]/20 overflow-hidden">
                     <motion.div
                       className={`h-full transition-all duration-700 ${hpColor(yourHp)}`}
@@ -326,7 +328,7 @@ export default function DefendersPage() {
                     />
                   </div>
                 </div>
-                <p className="text-right text-[10px] font-black text-[#2b090d]/50 mt-1">{Math.round(yourHp)} / 100</p>
+                <p className="text-right text-[11px] font-black text-[#2b090d]/65 mt-1">{Math.round(yourHp)} / 100</p>
               </div>
             </div>
 
@@ -345,7 +347,7 @@ export default function DefendersPage() {
             </motion.div>
 
             {/* Round indicator */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-[#2b090d] text-[#f8f0e3] px-4 py-1 text-[10px] font-black uppercase tracking-widest">
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-[#2b090d] text-[#f8f0e3] px-4 py-1 text-[11px] font-black uppercase tracking-widest">
               Round {Math.min(questionCount + 1, 5)} / 5
             </div>
           </div>
@@ -375,17 +377,17 @@ export default function DefendersPage() {
                             style={{ imageRendering: "pixelated" }}
                           />
                         </div>
-                        <span className={`text-[10px] font-black uppercase tracking-widest ${PANELISTS[msg.panelistId!].textColor}`}>
+                        <span className={`text-[11px] font-black uppercase tracking-widest ${PANELISTS[msg.panelistId!].textColor}`}>
                           {PANELISTS[msg.panelistId!].role}
                         </span>
                       </div>
                       <p className="text-sm font-bold text-[#2b090d] leading-relaxed">{msg.content}</p>
-                      <div className="absolute bottom-2 right-3 animate-bounce text-[#2b090d]/30">▼</div>
+                      <div className="absolute bottom-2 right-3 animate-bounce text-[#2b090d]/65">▼</div>
                     </div>
                   ) : (
                     <div className="flex justify-end">
                       <div className="bg-[#521118] text-white border-[3px] border-[#2b090d] shadow-[4px_4px_0_#2b090d] p-5 max-w-[85%]">
-                        <p className="text-[10px] font-black uppercase text-white/50 mb-1">Your answer</p>
+                        <p className="text-[11px] font-black uppercase text-white/50 mb-1">Your answer</p>
                         <p className="text-sm font-bold leading-relaxed">{msg.content}</p>
                       </div>
                     </div>
@@ -417,7 +419,7 @@ export default function DefendersPage() {
               <div className="shrink-0 p-4 bg-[#2b090d] border-t-[4px] border-black flex gap-3">
                 <div className="flex-1 bg-black/60 border-[2px] border-white/20 p-3">
                   <input
-                    className="w-full bg-transparent text-white placeholder:text-white/30 outline-none font-black text-sm"
+                    className="w-full bg-transparent text-white placeholder:text-white/60 outline-none font-black text-sm"
                     placeholder="TYPE YOUR DEFENSE…"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
