@@ -10,6 +10,7 @@ import { useState, useEffect, useRef, useCallback, useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { strengthLabel } from "@/lib/strength";
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import FolderPickerPopup from "@/components/FolderPickerPopup";
@@ -81,13 +82,6 @@ function readSession<T>(key: string, fallback: T): T {
 }
 
 /** Plain-words band for a source-strength score. No traffic-light colors: a low score is not an accusation. */
-function strengthLabel(score: number) {
-  if (score >= 85) return "Very strong";
-  if (score >= 70) return "Strong";
-  if (score >= 50) return "Moderate";
-  return "Limited";
-}
-
 const SENSITIVE_KEYWORDS = [
   // Self-harm & Suicide
   "suicide", "suicidal", "kill myself", "end my life", "want to die",

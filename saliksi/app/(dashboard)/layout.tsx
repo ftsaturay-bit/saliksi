@@ -21,7 +21,7 @@ export default function DashboardLayout({
             Skip to main content
           </a>
           <Sidebar />
-          <div id="main-content" tabIndex={-1} className="focus:outline-none flex-1 bg-[#FAF8F5] flex flex-col overflow-y-auto overflow-x-hidden h-screen relative min-w-0 custom-scrollbar">
+          <div id="main-content" tabIndex={-1} className="focus:outline-none flex-1 bg-[#FAF8F5] flex flex-col *:shrink-0 overflow-y-auto overflow-x-hidden h-screen relative min-w-0 custom-scrollbar">
             {/* Grain/Noise Overlay */}
             <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[100] opacity-[0.035] noise-texture mix-blend-multiply" />
             

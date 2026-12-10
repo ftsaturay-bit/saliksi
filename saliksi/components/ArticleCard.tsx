@@ -1,4 +1,10 @@
-import { Bookmark, ShieldCheck, Flag, Unlock, Link2, Trash2 } from "lucide-react";
+"use client";
+
+import { useId, useState } from "react";
+import { Flag, Unlock, ExternalLink, Pencil, Trash2, FileText, Quote, Check, Copy, AlertCircle } from "lucide-react";
+import { strengthLabel } from "@/lib/strength";
+import { openStoredFile } from "@/lib/openStoredFile";
+import { formatReference, missingDetails, copyReference, type CiteStyle } from "@/lib/citeFormat";
 
 export interface Author {
   firstName: string;
@@ -6,8 +12,13 @@ export interface Author {
   lastName: string;
 }
 
+const STYLES: CiteStyle[] = ["APA", "MLA", "Chicago"];
+
+/**
+ * A saved article in the Library. It stays in the normal page flow: the abstract and the
+ * citation open in place, so nothing ever floats over the cards around it.
+ */
 export default function ArticleCard({
-  articleId,
   title,
   authors,
   year,
@@ -19,12 +30,14 @@ export default function ArticleCard({
   localSource,
   openAccess,
   url,
-  hideActions = false,
-  onDelete
+  onEdit,
+  onDelete,
+  selectMode = false,
+  selected = false,
+  onToggleSelect,
 }: {
-  articleId?: string;
   title: string;
-  authors: string | Author[];
+  authors: Author[];
   year: string;
   month?: string;
   day?: string;
@@ -34,76 +47,225 @@ export default function ArticleCard({
   localSource?: boolean;
   openAccess?: boolean;
   url?: string;
-  hideActions?: boolean;
+  onEdit?: () => void;
   onDelete?: () => void;
+  selectMode?: boolean;
+  selected?: boolean;
+  onToggleSelect?: () => void;
 }) {
-  const authorDisplay = Array.isArray(authors)
-    ? authors.map(a => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`).join(", ")
-    : authors || "Unknown Author";
+  const [expanded, setExpanded] = useState(false);
+  const [citeOpen, setCiteOpen] = useState(false);
+  const [style, setStyle] = useState<CiteStyle>("APA");
+  const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
+  const id = useId();
 
-  const dateDisplay = [year, month, day].filter(Boolean).join(" ");
+  const authorDisplay = authors
+    .filter((a) => a.lastName && a.lastName !== "Unknown")
+    .map((a) => `${a.firstName ? `${a.firstName.charAt(0)}. ` : ""}${a.lastName}`.trim())
+    .join(", ");
+
+  const rated = credibility > 0;
+  const filled = rated ? Math.max(1, Math.round(credibility / 20)) : 0;
+  const isUpload = !!url && url.startsWith("idb://");
+  const hasLink = !!url && url !== "#";
+
+  const source = { title, authors, year, month, day, journal, url };
+  const reference = formatReference(source, style);
+  const missing = missingDetails(source);
+
+  const copy = async () => {
+    const ok = await copyReference(reference);
+    setCopied(ok ? "ok" : "fail");
+    setTimeout(() => setCopied(null), 2500);
+  };
+
+  const titleClass =
+    "font-serif text-lg font-semibold leading-snug text-[#2b090d] decoration-[#521118]/30 underline-offset-4 hover:text-[#521118] hover:underline";
 
   return (
-    <div className="relative h-full w-full group/article [&:hover]:h-full hover:z-50">
-      <div className="bg-white/80 backdrop-blur-sm border border-[#2b090d]/10 p-5 rounded-2xl shadow-sm transition-all cursor-pointer flex flex-col gap-3 h-full 
-        group-hover/article:absolute group-hover/article:top-0 group-hover/article:left-0 group-hover/article:w-full group-hover/article:h-auto group-hover/article:z-50 
-        group-hover/article:shadow-[0_20px_50px_rgba(43,9,13,0.3)] group-hover/article:scale-[1.01] group-hover/article:bg-white/95 group-hover/article:border-[#521118]/20">
-        <div className="flex justify-between items-start gap-4">
-          <div className="flex gap-2 items-center flex-wrap">
-            <span className="bg-[#521118]/5 text-[#521118]/70 px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest transition border border-[#2b090d]/5">
-              {journal}
-            </span>
-            {localSource && (
-              <span className="bg-rose-50 text-rose-800 px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest border border-rose-200/50 flex items-center gap-1">
-                <Flag size={10} strokeWidth={3} /> PH Source
-              </span>
-            )}
-            {openAccess && (
-              <span className="bg-[#2e1065]/5 text-[#2e1065] px-2 py-1 rounded-md text-[11px] font-black uppercase tracking-widest border border-[#2e1065]/10 flex items-center gap-1">
-                <Unlock size={10} strokeWidth={3} /> Open Access
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1 bg-[#521118]/5 px-2 py-1 rounded-lg text-[11px] font-black text-[#521118] border border-[#2b090d]/5 shrink-0">
-            <ShieldCheck size={12} strokeWidth={3} /> {credibility}
-          </div>
-        </div>
-
-        {onDelete && (
-          <button
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); onDelete(); }}
-            className="absolute top-3 right-3 z-[60] opacity-0 group-hover/article:opacity-100 transition text-stone-500 hover:text-rose-600 bg-white rounded-lg p-1.5 border border-stone-200 shadow-sm"
-            title="Delete article"
+    <article
+      className={`relative flex flex-col gap-3 rounded-2xl border bg-white/80 p-5 shadow-sm transition-colors ${
+        selected ? "border-[#521118] ring-2 ring-[#521118]/20" : "border-[#2b090d]/10 hover:border-[#521118]/25"
+      }`}
+    >
+      {selectMode && (
+        <label className="absolute inset-0 z-10 cursor-pointer rounded-2xl">
+          <input type="checkbox" checked={selected} onChange={onToggleSelect} className="peer sr-only" />
+          <span className="sr-only">Select “{title}”</span>
+          <span
+            aria-hidden="true"
+            className={`absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-md border-2 transition peer-focus-visible:ring-2 peer-focus-visible:ring-[#521118]/40 ${
+              selected ? "border-[#521118] bg-[#521118] text-white" : "border-[#2b090d]/30 bg-white"
+            }`}
           >
-            <Trash2 size={12} />
-          </button>
-        )}
+            {selected && <Check size={14} strokeWidth={3} />}
+          </span>
+        </label>
+      )}
 
-        <a href={url || "#"} target="_blank" rel="noreferrer" className="block transition">
-          <h3 className="font-bold text-[#2b090d] leading-tight font-serif text-lg transition flex items-start justify-between gap-4 group-hover/article:text-[#521118]">
-            <span className="line-clamp-6 group-hover/article:line-clamp-none">{title}</span>
-            <Link2 size={16} className="text-[#521118]/70 shrink-0 mt-1" />
-          </h3>
-        </a>
-        <p className="text-xs text-[#521118]/70 font-bold uppercase tracking-wide">{authorDisplay} • {dateDisplay}</p>
-
-        {abstract && (
-          <div className="group-hover/article:max-h-[40vh] group-hover/article:overflow-y-auto transition-all pr-1 custom-scrollbar">
-            <p className="text-sm text-[#2b090d]/70 line-clamp-2 group-hover/article:line-clamp-none leading-relaxed italic mt-1 border-l-2 border-[#2b090d]/10 pl-3 transition-all">
-              {abstract}
-            </p>
-          </div>
-        )}
-
-        {!hideActions && (
-          <div className="flex justify-end mt-auto pt-2">
-            <button className="text-xs font-bold text-[#f4f2f0] bg-[#521118] hover:bg-[#2b090d] px-4 py-2 rounded-xl border border-[#2b090d]/10 transition-all flex items-center gap-2 shadow-md shadow-[#2b090d]/10">
-              <Bookmark size={14} /> Save to Library
-            </button>
-          </div>
+      <div className={`flex items-start justify-between gap-3 ${selectMode ? "pr-9" : ""}`}>
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <span className="max-w-full truncate rounded-md bg-[#521118]/[0.06] px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[#521118]/80">
+            {journal}
+          </span>
+          {localSource && !isUpload && (
+            <span className="flex items-center gap-1 rounded-md bg-rose-50 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-800">
+              <Flag size={10} strokeWidth={3} aria-hidden="true" /> PH source
+            </span>
+          )}
+          {openAccess && (
+            <span className="flex items-center gap-1 rounded-md bg-[#2e1065]/5 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2e1065]">
+              <Unlock size={10} strokeWidth={3} aria-hidden="true" /> Open access
+            </span>
+          )}
+        </div>
+        {!selectMode && (
+          <span
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#521118]/[0.06] px-2.5 py-1 text-xs font-semibold text-[#521118]"
+            title={rated ? `Source strength ${credibility}/100: an AI estimate from the paper's details` : "Not rated: there wasn't enough information to estimate source strength"}
+          >
+            <span aria-hidden="true" className="flex gap-[3px]">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} className={`h-2.5 w-1.5 rounded-[2px] ${i < filled ? "bg-[#521118]" : rated ? "bg-[#521118]/20" : "border border-dashed border-[#521118]/30"}`} />
+              ))}
+            </span>
+            <span className="tabular-nums">
+              <span className="sr-only">Source strength: </span>
+              {rated ? credibility : "Not rated"}
+              {rated && <span className="sr-only">, {strengthLabel(credibility).toLowerCase()} (AI estimate)</span>}
+            </span>
+          </span>
         )}
       </div>
-    </div>
+
+      <h3>
+        {isUpload ? (
+          <button type="button" onClick={() => openStoredFile(url!)} className={`text-left ${titleClass}`}>
+            {title}
+            <FileText size={15} aria-hidden="true" className="ml-1.5 inline align-[-2px] text-[#521118]/60" />
+            <span className="sr-only"> (open PDF)</span>
+          </button>
+        ) : hasLink ? (
+          <a href={url} target="_blank" rel="noreferrer" className={titleClass}>
+            {title}
+            <ExternalLink size={15} aria-hidden="true" className="ml-1.5 inline align-[-2px] text-[#521118]/60" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          <span className="font-serif text-lg font-semibold leading-snug text-[#2b090d]">{title}</span>
+        )}
+      </h3>
+
+      <p className="text-xs font-semibold text-[#521118]/75">
+        {[authorDisplay || "Unknown author", year].filter(Boolean).join(" · ")}
+      </p>
+
+      {abstract && (
+        <div>
+          <p
+            id={`${id}-abstract`}
+            className={`border-l-2 border-[#2b090d]/10 pl-3 text-sm leading-relaxed text-[#2b090d]/75 ${expanded ? "" : "line-clamp-3"}`}
+          >
+            {abstract}
+          </p>
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            aria-controls={`${id}-abstract`}
+            className="mt-1.5 min-h-8 rounded-lg px-1 text-xs font-semibold text-[#521118] hover:underline"
+          >
+            {expanded ? "Show less" : "Show full abstract"}
+          </button>
+        </div>
+      )}
+
+      {citeOpen && !selectMode && (
+        <div id={`${id}-cite`} className="rounded-xl border border-[#2b090d]/10 bg-[#f7f4f0] p-3">
+          <div role="radiogroup" aria-label="Citation style" className="mb-2.5 flex gap-1">
+            {STYLES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={style === s}
+                onClick={() => setStyle(s)}
+                className={`min-h-8 rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  style === s ? "bg-[#521118] text-white" : "text-[#2b090d]/70 hover:bg-[#521118]/[0.06]"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          <p className="select-all break-words pl-6 -indent-6 font-serif text-[0.95rem] leading-relaxed text-[#2b090d]">
+            {reference.parts.map((p, i) => (p.italic ? <i key={i}>{p.text}</i> : <span key={i}>{p.text}</span>))}
+          </p>
+          {missing.length > 0 && (
+            <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-amber-900">
+              <AlertCircle size={13} aria-hidden="true" className="mt-px shrink-0" />
+              <span>
+                Missing {missing.join(", ")}.{" "}
+                {onEdit && (
+                  <button type="button" onClick={onEdit} className="font-semibold underline underline-offset-2">
+                    Add them
+                  </button>
+                )}{" "}
+                before you use this citation.
+              </span>
+            </p>
+          )}
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-[#2b090d]/55">{style === "Chicago" ? "Chicago 17th, bibliography" : style === "APA" ? "APA 7th" : "MLA 9th"}</span>
+            <button
+              type="button"
+              onClick={copy}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#521118] px-3 text-xs font-semibold text-white hover:bg-[#2b090d]"
+            >
+              {copied === "ok" ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+              {copied === "ok" ? "Copied" : copied === "fail" ? "Couldn't copy" : "Copy"}
+            </button>
+            <span className="sr-only" aria-live="polite">{copied === "ok" ? `${style} citation copied` : ""}</span>
+          </div>
+        </div>
+      )}
+
+      {!selectMode && (onEdit || onDelete) && (
+        <div className="mt-auto flex items-center gap-1 border-t border-[#2b090d]/[0.06] pt-3">
+          <button
+            type="button"
+            onClick={() => setCiteOpen((v) => !v)}
+            aria-expanded={citeOpen}
+            aria-controls={`${id}-cite`}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+              citeOpen ? "bg-[#521118]/10 text-[#521118]" : "text-[#521118] hover:bg-[#521118]/5"
+            }`}
+          >
+            <Quote size={13} aria-hidden="true" /> {citeOpen ? "Hide citation" : "Cite"}
+          </button>
+          <span className="flex-1" />
+          {onEdit && (
+            <button
+              type="button"
+              onClick={onEdit}
+              aria-label={`Edit details of “${title}”`}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#2b090d]/70 hover:bg-[#521118]/5 hover:text-[#521118]"
+            >
+              <Pencil size={13} aria-hidden="true" /> <span aria-hidden="true">Edit details</span>
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={`Remove “${title}” from this folder`}
+              className="grid min-h-9 min-w-9 place-items-center rounded-lg text-[#2b090d]/55 hover:bg-rose-50 hover:text-rose-700"
+            >
+              <Trash2 size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+    </article>
   );
 }

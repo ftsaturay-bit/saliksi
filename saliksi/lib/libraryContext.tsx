@@ -25,6 +25,17 @@ interface LibraryContextType {
   removeNotebook: (folderId: string, notebookId: string) => void;
   addToVault: (folderId: string, item: Omit<VaultFile, "addedAt">) => void;
   removeFromVault: (folderId: string, itemId: string) => void;
+  // Put back something that was just deleted, at its old position (used by Undo).
+  restoreFolder: (folder: Folder, index: number) => void;
+  restoreArticle: (folderId: string, article: SavedArticle, index: number) => void;
+  restoreNotebook: (folderId: string, notebook: Notebook, index: number) => void;
+  restoreVaultItem: (folderId: string, item: VaultFile, index: number) => void;
+}
+
+function insertAt<T>(list: T[], item: T, index: number): T[] {
+  const next = [...list];
+  next.splice(Math.min(Math.max(index, 0), next.length), 0, item);
+  return next;
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
@@ -188,6 +199,41 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const restoreFolder = (folder: Folder, index: number) => {
+    setFolders((prev) => (prev.some((f) => f.id === folder.id) ? prev : insertAt(prev, folder, index)));
+    setActiveFolderId(folder.id);
+  };
+
+  const restoreArticle = (folderId: string, article: SavedArticle, index: number) => {
+    setFolders((prev) =>
+      prev.map((f) =>
+        f.id === folderId && !f.articles.some((a) => a.id === article.id)
+          ? { ...f, articles: insertAt(f.articles, article, index) }
+          : f
+      )
+    );
+  };
+
+  const restoreNotebook = (folderId: string, notebook: Notebook, index: number) => {
+    setFolders((prev) =>
+      prev.map((f) =>
+        f.id === folderId && !f.notebooks.some((nb) => nb.id === notebook.id)
+          ? { ...f, notebooks: insertAt(f.notebooks, notebook, index) }
+          : f
+      )
+    );
+  };
+
+  const restoreVaultItem = (folderId: string, item: VaultFile, index: number) => {
+    setFolders((prev) =>
+      prev.map((f) =>
+        f.id === folderId && !(f.vault || []).some((v) => v.id === item.id)
+          ? { ...f, vault: insertAt(f.vault || [], item, index) }
+          : f
+      )
+    );
+  };
+
   return (
     <LibraryContext.Provider
       value={{
@@ -205,6 +251,10 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
         removeNotebook,
         addToVault,
         removeFromVault,
+        restoreFolder,
+        restoreArticle,
+        restoreNotebook,
+        restoreVaultItem,
       }}
     >
       {children}
