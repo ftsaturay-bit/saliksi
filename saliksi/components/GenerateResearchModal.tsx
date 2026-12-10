@@ -254,7 +254,7 @@ function LocationPicker({ location, onChange }: { location: LocationData | null;
       <p className="text-stone-500 text-sm mb-8 font-medium">Search for your city/municipality or click on the map to pin your research area.</p>
 
       {/* Search bar */}
-      <div className="flex gap-3 mb-6 bg-white/60 p-2 rounded-2xl border border-[#2b090d]/5 shadow-sm backdrop-blur-sm">
+      <div className="flex gap-3 mb-6 bg-white/60 p-2 rounded-2xl border border-[#2b090d]/5 shadow-sm backdrop-blur-sm focus-within:border-[#521118]/40 focus-within:ring-2 focus-within:ring-[#521118]/10 transition-colors">
         <div className="flex-1 relative">
           <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#521118]/70" />
           <input

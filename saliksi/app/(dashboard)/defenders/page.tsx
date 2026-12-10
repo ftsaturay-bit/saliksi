@@ -417,7 +417,7 @@ export default function DefendersPage() {
             {/* Input bar */}
             {gameState === "playing" && (
               <div className="shrink-0 p-4 bg-[#2b090d] border-t-[4px] border-black flex gap-3">
-                <div className="flex-1 bg-black/60 border-[2px] border-white/20 p-3">
+                <div className="flex-1 bg-black/60 border-[2px] border-white/20 focus-within:border-white p-3">
                   <input
                     className="w-full bg-transparent text-white placeholder:text-white/60 outline-none font-black text-sm"
                     placeholder="TYPE YOUR DEFENSE…"
