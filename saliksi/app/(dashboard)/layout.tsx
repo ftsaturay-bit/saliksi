@@ -14,8 +14,14 @@ export default function DashboardLayout({
     <DevModeProvider>
       <LibraryProvider>
         <div className="flex min-h-screen overflow-x-hidden">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-[#521118] focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
           <Sidebar />
-          <div className="flex-1 bg-[#FAF8F5] flex flex-col overflow-y-auto overflow-x-hidden h-screen relative min-w-0 custom-scrollbar">
+          <div id="main-content" tabIndex={-1} className="focus:outline-none flex-1 bg-[#FAF8F5] flex flex-col overflow-y-auto overflow-x-hidden h-screen relative min-w-0 custom-scrollbar">
             {/* Grain/Noise Overlay */}
             <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[100] opacity-[0.035] noise-texture mix-blend-multiply" />
             

@@ -14,6 +14,7 @@ import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import { getStoredFolders, type Folder } from "@/lib/libraryStore";
 import { motion, AnimatePresence } from "framer-motion";
+import Dropdown from "@/components/ui/Dropdown";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -668,16 +669,14 @@ function ContradictionBanner({ sources }: { sources: Source[] }) {
                                 <p className="text-sm text-stone-500 italic">No notebooks found. Create one in the Writer first.</p>
                             </div>
                         ) : (
-                            <select
+                            <Dropdown
+                                ariaLabel="Notebook to check"
+                                placeholder="Choose a notebook to check…"
                                 value={selectedNotebookId}
-                                onChange={(e) => setSelectedNotebookId(e.target.value)}
-                                className={`w-full bg-slate-50 border-2 ${selectedNotebookId ? 'border-rose-500/20' : 'border-stone-100'} rounded-full px-6 py-3.5 text-sm text-stone-700 outline-none focus:border-rose-500/50 transition-all bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%207.5L10%2012.5L15%207.5%22%20stroke%3D%22%2371717A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_1.5rem_center] bg-no-repeat appearance-none select-none`}
-                            >
-                                <option value="" disabled>Select a notebook to verify...</option>
-                                {allNotebooks.map((nb: any) => (
-                                    <option key={nb.id} value={nb.id}>{nb.folderName} / {nb.name}</option>
-                                ))}
-                            </select>
+                                onChange={setSelectedNotebookId}
+                                options={allNotebooks.map((nb) => ({ value: nb.id, label: nb.name, group: nb.folderName }))}
+                                className={`w-full min-h-12 rounded-full border-2 bg-slate-50 px-6 text-sm text-stone-700 hover:border-rose-500/30 ${selectedNotebookId ? "border-rose-500/20" : "border-stone-100"}`}
+                            />
                         )}
                     </div>
                 )}

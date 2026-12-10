@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Dropdown from "@/components/ui/Dropdown";
 
 interface OutlineItem {
   id: string;
@@ -142,15 +143,16 @@ export default function DocumentNavigator({
 
         <div className="flex items-center justify-between bg-white border border-[#2b090d]/5 p-2 rounded-xl">
           <span className="text-[11px] font-bold text-[#2b090d]/65 ml-1">PAPER SIZE</span>
-          <select
+          <Dropdown
+            ariaLabel="Paper size"
             value={paperSize}
-            onChange={(e) => setPaperSize(e.target.value)}
-            className="bg-transparent border-none text-[11px] font-black text-[#521118] outline-none cursor-pointer p-0"
-          >
-            <option value="Letter">Letter</option>
-            <option value="Legal">Legal</option>
-            <option value="A4">A4</option>
-          </select>
+            onChange={setPaperSize}
+            options={[{ value: "Letter", label: "Letter" }, { value: "Legal", label: "Legal" }, { value: "A4", label: "A4" }]}
+            size="sm"
+            align="end"
+            menuMinWidth={120}
+            className="min-h-8 px-2 rounded-lg text-[11px] font-black text-[#521118] hover:bg-[#521118]/5"
+          />
         </div>
       </div>
 

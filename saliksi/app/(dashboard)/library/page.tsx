@@ -28,6 +28,7 @@ import { useLibrary } from "@/lib/libraryContext";
 import ArticleCard from "@/components/ArticleCard";
 import type { SavedArticle, Notebook, VaultFile, Author } from "@/lib/libraryStore";
 import { useEscapeKey } from "@/lib/useEscapeKey";
+import Dropdown from "@/components/ui/Dropdown";
 
 type SortOption = "savedAt" | "title" | "credibility";
 
@@ -1053,14 +1054,21 @@ This also deletes its ${contents}. This can't be undone.`
                   </h3>
                   <div className="flex items-center gap-2.5">
                     {/* Sort */}
-                    <div className="flex items-center gap-2 bg-white border border-[#2b090d]/10 rounded-xl px-3.5 py-1.5 shadow-sm">
-                      <SortAsc size={13} className="text-[#521118]/70" />
-                      <select value={sort} onChange={(e) => setSort(e.target.value as SortOption)} className="text-xs font-bold text-[#2b090d]/70 bg-transparent outline-none cursor-pointer">
-                        <option value="savedAt">Recently Saved</option>
-                        <option value="title">Title A–Z</option>
-                        <option value="credibility">Credibility</option>
-                      </select>
-                    </div>
+                    <Dropdown
+                      ariaLabel="Sort articles"
+                      value={sort}
+                      onChange={(v) => setSort(v as SortOption)}
+                      options={[
+                        { value: "savedAt", label: "Recently saved" },
+                        { value: "title", label: "Title A–Z" },
+                        { value: "credibility", label: "Source strength" },
+                      ]}
+                      icon={<SortAsc size={13} aria-hidden="true" className="text-[#521118]/70" />}
+                      size="sm"
+                      align="end"
+                      menuMinWidth={170}
+                      className="min-h-8 px-3 rounded-xl border border-[#2b090d]/10 bg-white text-xs font-bold text-[#2b090d]/80 hover:bg-[#521118]/5"
+                    />
                     {/* Search */}
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#521118]/70" size={13} />

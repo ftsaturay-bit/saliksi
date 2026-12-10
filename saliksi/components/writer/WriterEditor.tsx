@@ -13,6 +13,7 @@ import VaultCopilot from './VaultCopilot';
 import CitationsPanel from './CitationsPanel';
 import DocumentNavigator from './DocumentNavigator';
 import { RiGeminiLine } from 'react-icons/ri';
+import Dropdown from "@/components/ui/Dropdown";
 
 interface Props {
   notebook: Notebook;
@@ -209,6 +210,7 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
   const [fmt, setFmt] = useState({ bold: false, italic: false, underline: false, strike: false });
   const [currentFont, setCurrentFont] = useState('Georgia');
   const [currentSize, setCurrentSize] = useState('12');
+  const [currentBlock, setCurrentBlock] = useState('p');
   const [textColor, setTextColor] = useState('#000000');
   const [hlColor, setHlColor] = useState('#FFFF00');
 
@@ -935,41 +937,50 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
 
               <div className="w-px h-4 bg-[#2b090d]/10 mx-1" />
 
-              <select
-                className="h-7 px-1.5 border-none bg-transparent text-[#2b090d] text-[13px] font-bold cursor-pointer outline-none hover:bg-black/5 rounded-lg transition-colors"
-                onChange={(e) => { document.getElementById(`page-editor-${activePageIndex}`)?.focus(); document.execCommand('formatBlock', false, e.target.value); triggerAutoSave(); }}
-                defaultValue="p"
-              >
-                {PARA_STYLES.map((s) => (
-                  <option key={s.tag} value={s.tag}>{s.label}</option>
-                ))}
-              </select>
+              <Dropdown
+                keepFocus
+                size="sm"
+                ariaLabel="Paragraph style"
+                title="Paragraph style"
+                value={currentBlock}
+                onChange={(v) => { setCurrentBlock(v); document.getElementById(`page-editor-${activePageIndex}`)?.focus(); document.execCommand('formatBlock', false, v); triggerAutoSave(); }}
+                options={PARA_STYLES.map((s) => ({ value: s.tag, label: s.label }))}
+                menuMinWidth={150}
+                className="h-7 px-1.5 rounded-lg text-[#2b090d] text-[13px] font-bold hover:bg-black/5"
+              />
 
               <div className="w-px h-4 bg-[#2b090d]/10 mx-1" />
 
-              <select
-                className="h-7 px-1.5 border-none bg-transparent text-[#2b090d] text-[13px] font-bold cursor-pointer outline-none hover:bg-black/5 rounded-lg transition-colors w-24"
+              <Dropdown
+                keepFocus
+                size="sm"
+                ariaLabel="Font"
+                title="Font"
                 value={currentFont}
-                onChange={(e) => { setCurrentFont(e.target.value); exec('fontName', e.target.value); }}
-              >
-                {FONT_FAMILIES.map((f) => <option key={f} value={f}>{f}</option>)}
-              </select>
+                onChange={(v) => { setCurrentFont(v); exec('fontName', v); }}
+                options={FONT_FAMILIES.map((f) => ({ value: f, label: f, style: { fontFamily: f } }))}
+                menuMinWidth={170}
+                className="h-7 px-1.5 rounded-lg text-[#2b090d] text-[13px] font-bold hover:bg-black/5 w-28"
+              />
 
-              <select
+              <Dropdown
+                keepFocus
+                size="sm"
+                ariaLabel="Font size"
+                title="Font size"
                 value={currentSize}
-                onChange={(e) => {
-                  setCurrentSize(e.target.value);
+                onChange={(v) => {
+                  setCurrentSize(v);
                   exec('fontSize', '7');
                   document.getElementById(`page-editor-${activePageIndex}`)?.querySelectorAll('font[size="7"]').forEach((el) => {
                     (el as HTMLElement).removeAttribute('size');
-                    (el as HTMLElement).style.fontSize = `${e.target.value}pt`;
+                    (el as HTMLElement).style.fontSize = `${v}pt`;
                   });
                 }}
-                className="h-7 px-1 border-none bg-transparent text-[#2b090d] text-[13px] font-bold cursor-pointer outline-none hover:bg-black/5 rounded-lg transition-colors"
-                title="Font Size"
-              >
-                {FONT_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
+                options={FONT_SIZES.map((s) => ({ value: s, label: s }))}
+                menuMinWidth={72}
+                className="h-7 px-1.5 rounded-lg text-[#2b090d] text-[13px] font-bold hover:bg-black/5"
+              />
 
               <div className="w-px h-4 bg-[#2b090d]/10 mx-1" />
 

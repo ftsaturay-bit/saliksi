@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Send } from "lucide-react";
 import { FaCheck } from "react-icons/fa6";
 import { useEscapeKey } from "@/lib/useEscapeKey";
+import Dropdown from "@/components/ui/Dropdown";
 
 type PanelistId = "statistician" | "grammarian" | "methodologist";
 
@@ -229,16 +230,16 @@ export default function DefendersPage() {
               <h2 className="text-2xl font-black text-[#2b090d] uppercase text-center tracking-tight" style={{ textShadow: "2px 2px 0 rgba(43,9,13,0.15)" }}>Choose Your Weapon</h2>
               <p className="text-[11px] font-black text-[#2b090d]/65 uppercase tracking-widest text-center">Select a paper to defend</p>
 
-              <select
-                className="w-full bg-white border-[3px] border-[#2b090d] p-4 text-sm font-black text-[#2b090d] outline-none"
-                onChange={(e) => {
-                  const v = e.target.value; if (!v) { setSelectedNotebook({ folderId: "", notebookId: "" }); return; }
+              <Dropdown
+                tone="brutal"
+                ariaLabel="Notebook to defend"
+                placeholder="[ SELECT NOTEBOOK ]"
+                value={selectedNotebook.notebookId ? `${selectedNotebook.folderId}|${selectedNotebook.notebookId}` : ""}
+                onChange={(v) => {
                   const [fId, nId] = v.split("|"); setSelectedNotebook({ folderId: fId, notebookId: nId }); setPdfName(""); setPdfText("");
                 }}
-              >
-                <option value="">[ SELECT NOTEBOOK ]</option>
-                {folders.map(f => (<optgroup key={f.id} label={`📂 ${f.name}`}>{f.notebooks?.map(nb => (<option key={nb.id} value={`${f.id}|${nb.id}`}>⚡ {nb.name}</option>))}</optgroup>))}
-              </select>
+                options={folders.flatMap((f) => (f.notebooks ?? []).map((nb) => ({ value: `${f.id}|${nb.id}`, label: nb.name, group: f.name })))}
+              />
 
               <div className="flex items-center gap-4 opacity-30"><div className="h-px bg-black flex-1" /><span className="text-xs font-black">OR</span><div className="h-px bg-black flex-1" /></div>
 

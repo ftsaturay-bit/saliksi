@@ -1,6 +1,6 @@
 "use client";
 
-import { X, FolderOpen, Check, Plus, Loader2, FolderInput } from "lucide-react";
+import { X, FolderOpen, Check, Plus, FolderInput } from "lucide-react";
 import { useState } from "react";
 import { useLibrary } from "@/lib/libraryContext";
 import { useEscapeKey } from "@/lib/useEscapeKey";
@@ -32,22 +32,22 @@ export default function FolderPickerPopup({
   };
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-4" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-labelledby="folder-picker-title" className="fixed inset-0 z-[100] flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" onClick={onClose} />
       <div
         className="relative bg-[#e8e4df] rounded-3xl shadow-2xl shadow-[#2b090d]/20 p-8 w-full max-w-md mx-4 border border-[#2b090d]/10 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="absolute top-4 right-4 text-[#521118]/70 hover:text-[#521118] p-1 rounded-lg hover:bg-[#521118]/5 transition">
-          <X size={18} />
+        <button onClick={onClose} aria-label="Close" className="absolute top-3 right-3 w-11 h-11 grid place-items-center text-[#521118]/70 hover:text-[#521118] rounded-xl hover:bg-[#521118]/5 transition">
+          <X size={18} aria-hidden="true" />
         </button>
 
         <div className="flex items-center gap-3 mb-3">
           <div className="bg-[#521118]/10 text-[#521118] p-3 rounded-2xl">
-            <FolderInput size={22} />
+            <FolderInput size={22} aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="font-bold text-xl text-[#2b090d] font-serif tracking-tight truncate">Save to Library</h2>
+            <h2 id="folder-picker-title" className="font-bold text-xl text-[#2b090d] font-serif tracking-tight truncate">Save to Library</h2>
             <p className="text-[#521118]/70 text-sm truncate">{articleTitle}</p>
           </div>
         </div>
@@ -55,8 +55,9 @@ export default function FolderPickerPopup({
         <div className="p-2 -mx-4 max-h-[40vh] overflow-y-auto custom-scrollbar mb-1">
           {folders.length === 0 && !showCreate && (
             <div className="py-8 px-4 text-center text-[#521118]/70">
-              <FolderOpen size={32} className="mx-auto mb-3 opacity-20" />
-              <p className="text-sm font-bold font-serif italic">Select a folder to save this article...</p>
+              <FolderOpen size={32} aria-hidden="true" className="mx-auto mb-3 opacity-40" />
+              <p className="text-sm font-semibold text-[#2b090d]">You don&apos;t have any folders yet.</p>
+              <p className="mt-1 text-sm">Create one below, for example one per chapter.</p>
             </div>
           )}
 

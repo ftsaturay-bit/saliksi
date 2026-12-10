@@ -95,12 +95,12 @@ export default function Sidebar() {
       <Link href="/researcher" className="px-5 py-6 border-b border-[#2b090d]/10 flex items-center hover:bg-[#2b090d]/5 transition cursor-pointer overflow-hidden">
         <img
           src="/logo.png"
-          alt="SaLiksi"
+          alt=""
           className="w-10 h-10 object-contain shrink-0 drop-shadow-sm"
           draggable="false"
         />
         <div className={`ml-3 overflow-hidden transition-all duration-500 flex items-center ${isCollapsed ? 'w-0 opacity-0 pointer-events-none' : 'w-32 opacity-100'}`}>
-          <span className="font-black text-xl tracking-tight text-[#521118] font-serif whitespace-nowrap">SaLiksi</span>
+          <span className="font-black text-xl tracking-tight text-[#521118] font-serif whitespace-nowrap">saLiksi</span>
         </div>
       </Link>
 

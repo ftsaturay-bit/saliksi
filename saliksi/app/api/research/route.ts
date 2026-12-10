@@ -216,20 +216,18 @@ export async function POST(req: Request) {
       capped.map(async (r) => {
         const { _scoreMeta, ...rest } = r;
         try {
-          const { score } = await scoreCredibility(_scoreMeta);
-          return { ...rest, credibility: score };
+          const { score, reasoning } = await scoreCredibility(_scoreMeta);
+          return { ...rest, credibility: score, credibilityReason: reasoning };
         } catch {
-          return { ...rest, credibility: 0 };
+          // null means "not rated": the scorer failed, which says nothing about the paper itself.
+          return { ...rest, credibility: null, credibilityReason: "" };
         }
       })
     );
 
-    // Sort: local first, then by credibility
-    scored.sort((a, b) => {
-      if (a.localSource && !b.localSource) return -1;
-      if (!a.localSource && b.localSource) return 1;
-      return b.credibility - a.credibility;
-    });
+    // Keep each database's own relevance order, with Philippine sources first.
+    // (Array.prototype.sort is stable, so ties keep their relevance order.)
+    scored.sort((a, b) => Number(b.localSource) - Number(a.localSource));
 
     if (scored.length === 0) {
       return NextResponse.json({

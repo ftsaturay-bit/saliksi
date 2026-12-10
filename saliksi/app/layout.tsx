@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SaLiksi",
+  title: "saLiksi",
   description: "Ang maliksing pananaliksik for the Iskolar",
   icons: {
     icon: "/logo.png",
