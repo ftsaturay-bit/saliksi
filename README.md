@@ -32,13 +32,15 @@ It focuses on **Philippine data and local academic databases**. saLiksi was buil
 |---|---|
 | **Pages** | 8 |
 | **API routes** | 22 |
-| **Source files** | 61 TypeScript files, about 13,800 lines |
-| **Research databases** | OpenAlex, Semantic Scholar, CrossRef, PHILJOL, HERDIN |
+| **Source files** | 71 TypeScript files, about 16,000 lines |
+| **Research databases** | OpenAlex, Semantic Scholar, CrossRef, PHILJOL |
 | **Accounts or database** | None. Your data stays in your browser |
 
 ---
 
 ## Features
+
+The sidebar groups the pages in the order you work: **Find** (Search Engine, Topic Generator), **Check** (Credibility Checker, AI Tools) and **Write** (Writer, Citation Generator, Thesis Defenders), with the Library on its own. Collapse it with the tab on its edge or **Ctrl+B**.
 
 ### 🔍 Search Engine
 Search OpenAlex, Semantic Scholar and PHILJOL from one box. Search suggestions are AI-powered. Each result gets a credibility score from 0 to 100, and you can get a plain-language summary of any paper. A filter shows only Philippine sources.
@@ -52,8 +54,8 @@ Save articles into folders. Upload PDFs and the AI fills in their details. Keep 
 ### 📝 Writer
 A full rich-text editor built on Tiptap. Its AI assistant uses the sources in your vault to cite, rephrase, expand, check and summarize your writing, and to find more sources. Export to **PDF** or **Word (DOCX)**.
 
-### 🛡️ Credibility Score
-Paste a URL, DOI or text to get an **A–F grade**. The grade covers peer review, accreditation (CHED, PHILJOL, Scopus) and publisher reputation. Each part of the score can be expanded.
+### 🛡️ Credibility Checker
+Paste a link or DOI, upload a file, or pick a paper from your library. saLiksi first looks the paper up in **Crossref and OpenAlex** to confirm the journal, publisher and retraction status. The AI then estimates its credibility from those facts and gives a **score from 0 to 100** with a plain label (Limited, Moderate, Strong or Very strong). Each part of the score has a short explanation, and anything the AI could not confirm is worded as its own judgement.
 
 ### 🧠 AI Tools
 Analysis tools that work on your saved sources:
@@ -63,7 +65,9 @@ Analysis tools that work on your saved sources:
 - **Contradiction catcher:** checks a thesis claim against the literature you picked
 
 ### 📑 Citation Generator
-Make citations in **APA 7th**, **MLA 9th** and **Chicago 17th** style. Start from a URL or DOI, an uploaded file, or an article in your library. Details are looked up from CrossRef, Semantic Scholar or the web page itself.
+Make citations in **APA 7th**, **MLA 9th** and **Chicago 17th** style. Start from a URL or DOI, an uploaded file, or an article in your library. Details are looked up from CrossRef, Semantic Scholar or the web page itself, and you can check and edit them before citing.
+
+Citations are formatted by fixed style rules, not written by the AI, so italics, initials and page ranges come out the same every time. The AI is only used to read details out of pasted text or an uploaded file, and the page tells you when it did. Build a reference list as you go: it is sorted, saved in your browser, and copies into Word or Google Docs with the italics kept.
 
 ### ⚔️ Thesis Defenders
 Practice your defense as a retro RPG-style battle. You face 3 AI panelists, Dr. Cruz, Prof. Garcia and Dr. Santos, over 5 rounds. The AI grades each answer as you go and you lose HP for weak ones.
@@ -129,7 +133,7 @@ Open [http://localhost:3000](http://localhost:3000). The app opens on the Search
 | **Styling** | Tailwind CSS 4, Framer Motion |
 | **AI** | Groq, with automatic fallback between models (see below) |
 | **Editor** | Tiptap |
-| **Research data** | OpenAlex, Semantic Scholar, CrossRef, PHILJOL, HERDIN |
+| **Research data** | OpenAlex, Semantic Scholar, CrossRef, PHILJOL |
 | **Maps** | Leaflet and OpenStreetMap |
 | **Storage** | The browser's localStorage and IndexedDB |
 | **PDF** | pdfjs-dist and unpdf to read, html2pdf.js to export |
@@ -155,6 +159,7 @@ openai/gpt-oss-120b  →  openai/gpt-oss-20b  →  qwen/qwen3.8-27b
 | Search suggestions | `/api/suggestions` |
 | Plain-language summaries | `/api/layman` |
 | Credibility analysis | `/api/credibility` |
+| Reading citation details from text or a file | `/api/citation` |
 | Literature synthesis and contradiction catcher | `/api/synthesis` |
 | Gap detection | `/api/gaps` |
 | Knowledge graph | `/api/graph` |
@@ -168,7 +173,7 @@ openai/gpt-oss-120b  →  openai/gpt-oss-20b  →  qwen/qwen3.8-27b
 
 ## Built for the Philippines
 
-- 🇵🇭 **PHILJOL and HERDIN** for Philippine journals and health research
+- 🇵🇭 **PHILJOL** for Philippine journals, with Philippine sources shown first in search
 - 🏫 **CHED accreditation** checks in the credibility score
 - 📍 **Topics by location** through OpenStreetMap
 - 🧭 **20 Philippine research problems** and **9 research frontiers** to start from
@@ -194,7 +199,7 @@ saliksi/
 │   │   ├── topic-generator/  # Topic Generator
 │   │   ├── library/          # Library
 │   │   ├── writer/           # Writer and AI assistant
-│   │   ├── credibility/      # Credibility Score
+│   │   ├── credibility/      # Credibility Checker
 │   │   ├── aitools/          # AI Tools
 │   │   ├── citation/         # Citation Generator
 │   │   └── defenders/        # Thesis Defenders
@@ -215,7 +220,9 @@ saliksi/
 | **Dark** | `#2b090d` |
 | **Background** | `#FAF8F5` |
 | **Font** | Neue Montreal |
-| **Effects** | Frosted glass, grain texture, soft blurs, Framer Motion animations |
+| **Surfaces** | Flat warm-tinted cards (`surface-card`), no glass or heavy shadows |
+| **Effects** | Grain texture, a soft background glow, Framer Motion animations |
+| **Shared pieces** | `PageHeader` (icon, title, description) on every page; page widths `page-container` and `page-container-wide` in `globals.css` |
 
 ---
 
