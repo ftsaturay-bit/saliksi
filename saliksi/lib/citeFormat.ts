@@ -27,7 +27,7 @@ const MONTHS_SHORT: Record<string, string> = {
 };
 
 function realAuthors(source: CiteSource) {
-  return source.authors.filter((a) => a.lastName.trim() && a.lastName.trim().toLowerCase() !== "unknown");
+  return (Array.isArray(source.authors) ? source.authors : []).filter((a) => typeof a?.lastName === "string" && a.lastName.trim() && a.lastName.trim().toLowerCase() !== "unknown");
 }
 
 function initials(a: { firstName: string; middleName?: string }) {

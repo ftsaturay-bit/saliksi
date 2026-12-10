@@ -1,172 +1,139 @@
 import { NextRequest, NextResponse } from "next/server";
 import { askGroqJSON } from "@/lib/groq";
-import { CREDIBILITY_QUALITATIVE_GUIDELINES, scoreCredibility } from "@/lib/credibility";
+import { findDoi, lookupDoi, lookupUrl, type LookedUpSource } from "@/lib/sourceLookup";
 
-const SYSTEM_PROMPT = `You are an academic credibility evaluator for saLiksi, a Filipino research platform. 
-Your role is to analyze articles and assign credibility grades based on verifiable metadata.
+// One AI call scores three dimensions using the facts we looked up; the overall
+// score is worked out from those dimensions here, so the number can't disagree
+// with its own evidence.
 
-${CREDIBILITY_QUALITATIVE_GUIDELINES}
+const WEIGHTS: Record<string, number> = { "Peer review": 0.4, "Indexing": 0.3, "Publisher": 0.3 };
 
-GRADE SCALE CONTEXT:
-- A: 80–100. Peer-reviewed, accredited, credible publisher. Safe to cite.
-- B: 60–79. Peer-reviewed but not formally accredited.
-- C: 40–59. Not peer-reviewed but from a credible institution.
-- D: 20–39. Unknown peer review status, unclear publisher.
-- F: 0–19. No verifiable peer review, no identifiable publisher.
+const SYSTEM_PROMPT = `You assess how strong an academic source is for a Filipino college student's research. You are an AI estimate, not a database check: be honest about uncertainty.
 
-CRITICAL RULES:
-- Base evaluation ONLY on verifiable metadata: author, journal name, ISSN, publisher, DOI, URL domain.
-- NEVER fabricate accreditation status. If you cannot verify, say so explicitly.
-- For Philippine journals: CHED-accredited journals, PHILJOL (Philippine Journals Online), HERDIN (Health Research and Development Information Network).
-- Government domains (.gov, .edu.ph, .gov.ph), established universities are credible publishers.
-- Predatory journals, unknown blogs, social media, news sites = Grade F.
-- ResearchGate, Academia.edu, preprint servers (arXiv, bioRxiv) = Grade D unless the underlying journal is identified.
+You will get VERIFIED FACTS (looked up from Crossref, OpenAlex or the web page) and sometimes TEXT from a document. Treat verified facts as true. Anything else you say is your own judgement and must be worded as such ("likely", "appears to", "could not confirm").
 
-Respond ONLY with a valid JSON object. No markdown, no explanation outside the JSON.
+Score each dimension 0-100:
+- "Peer review": is this a peer-reviewed journal article or conference paper? Preprints, theses, blogs, news = low unless facts say otherwise.
+- "Indexing": is the venue recognised (Scopus/Web of Science/PubMed/DOAJ/PHILJOL/CHED-accredited)? DOAJ listing is a verified fact when given. Do not claim Scopus or CHED status as certain; you cannot check those lists.
+- "Publisher": is the publisher or institution reputable (major academic publisher, university press, government agency, established Philippine university)? Known predatory publishers = very low.
+Crossref and OpenAlex confirm the journal, publisher, ISSN and retraction status; they do NOT confirm peer review or Scopus/CHED status, so never call those "verified".
+Not being listed in DOAJ is normal for subscription journals (Elsevier, Springer, Wiley, Taylor & Francis…) and is not a negative signal on its own; DOAJ only lists open-access journals.
+If something cannot be judged from the facts or text, score it 30 or lower and say it could not be confirmed.
+A retracted paper must score 10 or lower on every dimension.
 
-JSON structure:
+Respond ONLY with JSON:
 {
-  "verdict": "One sentence summary of the overall credibility",
-  "metadata": {
-    "title": "extracted or inferred title, or null",
-    "authors": "extracted authors or null",
-    "journal": "journal name or null",
-    "issn": "ISSN if found or null",
-    "publisher": "publisher name or null",
-    "doi": "DOI if found or null",
-    "year": "publication year or null",
-    "citationCount": <number or null>
-  },
+  "verdict": "One plain sentence a student understands, consistent with the scores",
   "dimensions": [
-    {
-      "label": "Peer Review",
-      "score": <0-100>,
-      "note": "explanation based on evidence found"
-    },
-    {
-      "label": "Accreditation",
-      "score": <0-100>,
-      "note": "explanation of CHED, PHILJOL, or Scopus status"
-    },
-    {
-      "label": "Publisher Credibility",
-      "score": <0-100>,
-      "note": "explanation based on publisher/institution identified"
-    }
+    { "label": "Peer review", "score": <0-100>, "note": "one or two sentences: the evidence, saying which parts were looked up and which are your judgement" },
+    { "label": "Indexing", "score": <0-100>, "note": "..." },
+    { "label": "Publisher", "score": <0-100>, "note": "..." }
   ],
-  "recommendation": "Detailed citation recommendation"
+  "recommendation": "One or two sentences on how to use this source, consistent with the scores",
+  "guessed": { "title": "title if visible in the input, else null", "journal": "journal if visible, else null", "year": "year if visible, else null", "authors": ["Full Name", "..."] }
 }`;
 
-function extractTextFromContent(content: string): string {
-  // Clean up extracted text
-  return content.slice(0, 8000); // Limit to avoid token overflow
+interface AIResult {
+  verdict?: string;
+  dimensions?: { label?: string; score?: number; note?: string }[];
+  recommendation?: string;
+  guessed?: { title?: string | null; journal?: string | null; year?: string | null; authors?: string[] | null };
+}
+
+function factsBlock(src: LookedUpSource | null) {
+  if (!src || !src.checked.length) return "VERIFIED FACTS: none — nothing could be looked up for this input.";
+  const lines = [
+    src.title && `Title: ${src.title}`,
+    src.authors.length && `Authors: ${src.authors.map((a) => `${a.firstName} ${a.lastName}`.trim()).slice(0, 8).join(", ")}`,
+    src.journal && `Journal/venue: ${src.journal}`,
+    src.publisher && `Publisher: ${src.publisher}`,
+    src.issn && `ISSN: ${src.issn}`,
+    src.year && `Year: ${src.year}`,
+    src.type && `Type: ${src.type}`,
+    src.citationCount !== null && `Cited by: ${src.citationCount}`,
+    src.inDoaj !== null && `Journal listed in DOAJ: ${src.inDoaj ? "yes" : "no"}`,
+    src.retracted !== null && `Retracted: ${src.retracted ? "YES" : "no"}`,
+    src.abstract && `Abstract: ${src.abstract.slice(0, 800)}`,
+  ].filter(Boolean);
+  return `VERIFIED FACTS (from ${src.checked.join(", ")}):\n${lines.join("\n")}`;
+}
+
+const clamp = (n: unknown) => Math.min(100, Math.max(0, Math.round(Number(n) || 0)));
+
+function splitName(full: string) {
+  const parts = full.trim().split(/\s+/);
+  return { firstName: parts.slice(0, -1).join(" "), lastName: parts.at(-1) ?? "" };
 }
 
 export async function POST(req: NextRequest) {
+  let body: { url?: string; doi?: string; text?: string };
   try {
-    const contentType = req.headers.get("content-type") || "";
-
-    let analysisInput = "";
-    let inputType: "url" | "doi" | "file" | "text" = "url";
-
-    if (contentType.includes("multipart/form-data")) {
-      const formData = await req.formData();
-      const urlOrDoi = formData.get("urlOrDoi") as string | null;
-      const file = formData.get("file") as File | null;
-      const fileText = formData.get("fileText") as string | null;
-
-      if (file && fileText) {
-        inputType = "file";
-        analysisInput = `FILE UPLOAD ANALYSIS
-Filename: ${file.name}
-File type: ${file.type}
-Extracted text content:
-${extractTextFromContent(fileText)}`;
-      } else if (urlOrDoi) {
-        inputType = urlOrDoi.startsWith("10.") || urlOrDoi.includes("doi.org")
-          ? "doi"
-          : "url";
-        analysisInput = `${inputType.toUpperCase()} INPUT: ${urlOrDoi}`;
-      } else {
-        return NextResponse.json(
-          { error: "No valid input provided." },
-          { status: 400 }
-        );
-      }
-    } else {
-      const body = await req.json();
-      const { url, doi, text } = body;
-
-      if (text) {
-        inputType = "text";
-        analysisInput = `TEXT CONTENT ANALYSIS: ${extractTextFromContent(text)}`;
-      } else if (doi) {
-        inputType = "doi";
-        analysisInput = `DOI INPUT: ${doi}`;
-      } else if (url) {
-        inputType = "url";
-        analysisInput = `URL INPUT: ${url}`;
-      } else if (body.urlOrDoi) {
-        inputType = body.urlOrDoi.startsWith("10.") || body.urlOrDoi.includes("doi.org")
-          ? "doi"
-          : "url";
-        analysisInput = `${inputType.toUpperCase()} INPUT: ${body.urlOrDoi}`;
-      } else {
-        return NextResponse.json(
-          { error: "Please provide a URL, DOI, or content to analyze." },
-          { status: 400 }
-        );
-      }
-    }
-
-    const userMessage = `Analyze the credibility of this academic article and return a JSON evaluation.
-
-${analysisInput}
-
-Evaluate based strictly on verifiable signals from the input. If this is a URL, analyze the domain, URL structure, and any identifiable journal/publisher information. If it is a DOI, analyze the DOI prefix (publisher registry), suffix patterns, and known publisher associations. If it is a file/text, extract all metadata signals from the content.
-
-Cross-reference against:
-- CHED accreditation lists (Philippine Commission on Higher Education)
-- PHILJOL (Philippine Journals Online)
-- Scopus indexed journals and publishers
-- Known predatory journal indicators
-
-Return ONLY the JSON object.`;
-
-    console.log("[Credibility API] Received analysisInput:", analysisInput.slice(0, 500) + (analysisInput.length > 500 ? "..." : ""));
-
-    // Parse JSON safely using our helper
-    let result;
-    try {
-      const fullPrompt = `${SYSTEM_PROMPT}\n\n${userMessage}`;
-      result = await askGroqJSON<any>(fullPrompt, 1500);
-    } catch (err: unknown) {
-      return NextResponse.json(
-        {
-          error: "Failed to parse AI response. Please try again.",
-          raw: err instanceof Error ? err.message : "Unknown syntax error",
-        },
-        { status: 500 }
-      );
-    }
-
-    // 2. Fetch the OFFICIAL EXACT score using the identical shared AI scorer
-    const officialScorer = await scoreCredibility(result.metadata || {});
-    result.score = officialScorer.score;
-    
-    // 3. Assign the Grade using math so it's impossible to mismatch
-    if (result.score >= 80) result.grade = "A";
-    else if (result.score >= 60) result.grade = "B";
-    else if (result.score >= 40) result.grade = "C";
-    else if (result.score >= 20) result.grade = "D";
-    else result.grade = "F";
-
-    // Return the result directly as the frontend expects
-    return NextResponse.json(result);
-  } catch (error: unknown) {
-    console.error("Credibility API error:", error);
-    const message =
-      error instanceof Error ? error.message : "Unknown error occurred";
-    return NextResponse.json({ error: message }, { status: 500 });
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "We couldn't read that request. Please try again." }, { status: 400 });
   }
+  const { url, doi, text } = body;
+  if (!url && !doi && !text) {
+    return NextResponse.json({ error: "Add a link, a DOI or a file to check." }, { status: 400 });
+  }
+
+  // 1. Look up what we can.
+  let looked: LookedUpSource | null = null;
+  let input = "";
+  if (doi) {
+    const clean = findDoi(doi);
+    if (!clean) return NextResponse.json({ error: "That doesn't look like a DOI. A DOI starts with 10., like 10.1000/xyz123." }, { status: 400 });
+    looked = await lookupDoi(clean);
+    input = `DOI: ${clean}`;
+    if (!looked.checked.length) {
+      return NextResponse.json({ error: `We couldn't find the DOI ${clean} in Crossref or OpenAlex. Check it for typos, or paste the article's link instead.` }, { status: 404 });
+    }
+  } else if (url) {
+    looked = await lookupUrl(url);
+    input = `LINK: ${url}`;
+  } else if (text) {
+    const textDoi = findDoi(text.slice(0, 20000));
+    if (textDoi) looked = await lookupDoi(textDoi);
+    input = `TEXT FROM THE STUDENT'S DOCUMENT OR LIBRARY ENTRY:\n${text.slice(0, 8000)}`;
+  }
+
+  // 2. One AI call, grounded in those facts.
+  let ai: AIResult;
+  try {
+    ai = await askGroqJSON<AIResult>(`${SYSTEM_PROMPT}\n\n${factsBlock(looked)}\n\n${input}`, 1200);
+  } catch {
+    return NextResponse.json({ error: "The AI didn't send back a usable answer. Please try again." }, { status: 502 });
+  }
+
+  const dims = Object.keys(WEIGHTS).map((label) => {
+    const d = ai.dimensions?.find((x) => x.label?.toLowerCase() === label.toLowerCase());
+    let score = clamp(d?.score ?? 0);
+    if (looked?.retracted) score = Math.min(score, 10);
+    return { label, score, note: d?.note?.trim() || "The AI couldn't judge this from the details available." };
+  });
+  const score = Math.round(dims.reduce((sum, d) => sum + d.score * WEIGHTS[d.label], 0));
+
+  const g = ai.guessed ?? {};
+  const metadata = {
+    title: looked?.title ?? g.title ?? null,
+    authors: looked?.authors.length ? looked.authors : (g.authors ?? []).filter(Boolean).map(splitName),
+    journal: looked?.journal ?? g.journal ?? null,
+    publisher: looked?.publisher ?? null,
+    year: looked?.year ?? g.year ?? null,
+    doi: looked?.doi ?? null,
+    abstract: looked?.abstract ?? null,
+    citationCount: looked?.citationCount ?? null,
+    openAccess: looked?.openAccess ?? null,
+  };
+
+  return NextResponse.json({
+    score,
+    verdict: looked?.retracted ? "This paper has been retracted, so it should not be cited as evidence." : (ai.verdict?.trim() || ""),
+    recommendation: ai.recommendation?.trim() || "",
+    dimensions: dims,
+    facts: looked?.facts ?? [],
+    checked: looked?.checked ?? [],
+    retracted: looked?.retracted ?? false,
+    metadata,
+  });
 }

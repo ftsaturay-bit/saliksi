@@ -1,642 +1,755 @@
 "use client";
 
 import {
-  ShieldCheck, Search, Upload, X, FileText,
-  CheckCircle2, XCircle, HelpCircle, AlertTriangle,
-  ChevronDown, ChevronUp, Loader2, Library, FolderOpen, Link as LinkIcon
+  Upload, X, FileText, AlertTriangle, ChevronDown, ChevronRight, Loader2,
+  FolderOpen, Link as LinkIcon, RotateCcw, BookmarkPlus, Check, Sparkles, SearchCheck,
 } from "lucide-react";
-import { FaCheck } from 'react-icons/fa6';
-import { useState, useRef, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
-import { SavedArticle } from "@/lib/libraryStore";
+import type { SavedArticle, Folder } from "@/lib/libraryStore";
+import { strengthLabel } from "@/lib/strength";
 import FolderPickerPopup from "@/components/FolderPickerPopup";
+import UndoToast, { useUndoToast } from "@/components/ui/UndoToast";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
-type Grade = "A" | "B" | "C" | "D" | "F";
-type InputMode = 'link' | 'file' | 'library';
+type InputMode = "link" | "file" | "library";
 
-interface Dimension {
-  label: string;
+interface Dimension { label: string; score: number; note: string }
+interface Fact { label: string; value: string; source: string }
+
+interface StrengthResult {
   score: number;
-  note: string;
-}
-
-interface CredibilityResult {
-  grade: Grade;
   verdict: string;
-  dimensions: Dimension[];
   recommendation: string;
-  metadata?: {
+  dimensions: Dimension[];
+  facts: Fact[];
+  checked: string[];
+  retracted: boolean;
+  metadata: {
     title: string | null;
-    authors: string | null;
+    authors: { firstName: string; lastName: string }[];
     journal: string | null;
-    issn: string | null;
     publisher: string | null;
-    doi: string | null;
     year: string | null;
+    doi: string | null;
+    abstract: string | null;
+    citationCount: number | null;
+    openAccess: boolean | null;
   };
 }
 
-// ─── Grade Config ───────────────────────────────────────────────────────────
+type Payload = { text?: string; url?: string; doi?: string };
 
-const GRADE_CONFIG: Record<Grade, {
-  label: string;
-  color: string;
-  bg: string;
-  border: string;
-  ring: string;
-  badgeBg: string;
-  badgeText: string;
-  arc: number; // out of 251 (full circle circumference)
-}> = {
-  A: {
-    label: "Safe to Cite",
-    color: "text-emerald-800",
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
-    ring: "focus:ring-emerald-300/30",
-    badgeBg: "bg-emerald-600",
-    badgeText: "text-white",
-    arc: 20,
-  },
-  B: {
-    label: "Cite with Standard Caution",
-    color: "text-blue-800",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
-    ring: "focus:ring-blue-300/30",
-    badgeBg: "bg-blue-600",
-    badgeText: "text-white",
-    arc: 60,
-  },
-  C: {
-    label: "Cite with Caution",
-    color: "text-amber-800",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
-    ring: "focus:ring-amber-300/30",
-    badgeBg: "bg-amber-500",
-    badgeText: "text-white",
-    arc: 110,
-  },
-  D: {
-    label: "Verify Before Citing",
-    color: "text-orange-800",
-    bg: "bg-orange-50",
-    border: "border-orange-200",
-    ring: "focus:ring-orange-300/30",
-    badgeBg: "bg-orange-500",
-    badgeText: "text-white",
-    arc: 170,
-  },
-  F: {
-    label: "Do Not Cite",
-    color: "text-red-800",
-    bg: "bg-red-50",
-    border: "border-red-200",
-    ring: "focus:ring-red-300/30",
-    badgeBg: "bg-red-600",
-    badgeText: "text-white",
-    arc: 251,
-  },
-};
+const WEIGHT_LABEL: Record<string, string> = { "Peer review": "40%", Indexing: "30%", Publisher: "30%" };
 
-const GRADE_DESCRIPTIONS: Record<Grade, string> = {
-  A: "Peer-reviewed, accredited, credible publisher.",
-  B: "Peer-reviewed but not formally accredited.",
-  C: "Not peer-reviewed but from a credible institution.",
-  D: "Unknown peer review status, unclear publisher.",
-  F: "No verifiable peer review, no identifiable publisher.",
-};
+const MODES: { id: InputMode; label: string; icon: typeof LinkIcon }[] = [
+  { id: "link", label: "Link or DOI", icon: LinkIcon },
+  { id: "file", label: "Upload", icon: Upload },
+  { id: "library", label: "Library", icon: FolderOpen },
+];
 
-const GRADE_STROKE: Record<Grade, string> = {
-  A: "#059669",
-  B: "#2563EB",
-  C: "#D97706",
-  D: "#EA580C",
-  F: "#DC2626",
-};
+const MIN_FILE_TEXT = 200;
 
-// ─── Helpers ────────────────────────────────────────────────────────────────
+// ─── Input helpers ─────────────────────────────────────────────────────────
 
-function scoreToColor(score: number) {
-  if (score >= 75) return "text-emerald-600";
-  if (score >= 50) return "text-amber-600";
-  if (score >= 25) return "text-orange-500";
-  return "text-red-500";
-}
-
-function scoreToIcon(score: number) {
-  if (score >= 75) return <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />;
-  if (score >= 40) return <HelpCircle size={18} className="text-amber-500 shrink-0 mt-0.5" />;
-  return <XCircle size={18} className="text-red-500 shrink-0 mt-0.5" />;
+/** Turns what the student pasted into a DOI or a link, or null if it's neither. */
+function parseLinkInput(raw: string): Payload | null {
+  const val = raw.trim();
+  if (!val || /\s/.test(val)) return null;
+  if (/(^|\/)10\.\d{4,9}\/\S+/.test(val)) return { doi: val };
+  const withScheme = /^https?:\/\//i.test(val) ? val : /^[\w-]+(\.[\w-]+)+(\/|$)/.test(val) ? `https://${val}` : null;
+  if (!withScheme) return null;
+  try {
+    const u = new URL(withScheme);
+    return u.hostname.includes(".") ? { url: u.toString() } : null;
+  } catch {
+    return null;
+  }
 }
 
 async function extractPdfText(file: File): Promise<string> {
   try {
     const pdfjsLib = await import("pdfjs-dist");
-    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-      "pdfjs-dist/build/pdf.worker.min.mjs",
-      import.meta.url
-    ).toString();
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    const maxPages = Math.min(pdf.numPages, 6);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
     const parts: string[] = [];
-    for (let i = 1; i <= maxPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-        parts.push(content.items.map((item: unknown) => ((item as { str?: string }).str ?? "")).join(" "));
+    for (let i = 1; i <= Math.min(pdf.numPages, 6); i++) {
+      const content = await (await pdf.getPage(i)).getTextContent();
+      parts.push(content.items.map((item: unknown) => (item as { str?: string }).str ?? "").join(" "));
     }
-    return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 5000);
+    return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 8000);
   } catch {
     return "";
   }
 }
 
+/** Reads word/document.xml out of a .docx (a zip file) with the browser's own decompressor. */
 async function extractDocxText(file: File): Promise<string> {
   try {
-    const buffer = await file.arrayBuffer();
-    const decoder = new TextDecoder("utf-8", { fatal: false });
-    const raw = decoder.decode(new Uint8Array(buffer));
-    const matches = raw.match(/<w:t[^>]*>([^<]+)<\/w:t>/g) ?? [];
-    return matches.map((m) => m.replace(/<[^>]+>/g, "")).join(" ").slice(0, 6000);
+    const buf = new Uint8Array(await file.arrayBuffer());
+    const view = new DataView(buf.buffer);
+    let eocd = -1;
+    for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return "";
+    const count = view.getUint16(eocd + 10, true);
+    let p = view.getUint32(eocd + 16, true);
+    const dec = new TextDecoder();
+    for (let n = 0; n < count && view.getUint32(p, true) === 0x02014b50; n++) {
+      const method = view.getUint16(p + 10, true);
+      const size = view.getUint32(p + 20, true);
+      const nameLen = view.getUint16(p + 28, true);
+      const next = p + 46 + nameLen + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
+      const name = dec.decode(buf.subarray(p + 46, p + 46 + nameLen));
+      if (name === "word/document.xml") {
+        const local = view.getUint32(p + 42, true);
+        const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+        const raw = buf.slice(start, start + size);
+        let xml: string;
+        if (method === 0) xml = dec.decode(raw);
+        else if (method === 8) xml = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+        else return "";
+        return xml
+          .replace(/<\/w:p>/g, "\n")
+          .replace(/<w:tab\/>/g, " ")
+          .replace(/<[^>]+>/g, "")
+          .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+          .replace(/[ \t]+/g, " ")
+          .replace(/\n\s*\n+/g, "\n")
+          .trim()
+          .slice(0, 8000);
+      }
+      p = next;
+    }
+    return "";
   } catch {
-    return `Document: ${file.name}`;
+    return "";
   }
 }
 
-// ─── Sub-components ─────────────────────────────────────────────────────────
+function authorNames(authors: unknown): string {
+  if (!Array.isArray(authors)) return typeof authors === "string" ? authors : "";
+  return authors
+    .map((a) => (typeof a === "string" ? a : `${(a as { firstName?: string }).firstName ?? ""} ${(a as { lastName?: string }).lastName ?? ""}`.trim()))
+    .filter(Boolean)
+    .join(", ");
+}
 
-function DimensionRow({ dim, index }: { dim: Dimension; index: number }) {
-  const [open, setOpen] = useState(false);
+function libraryPayload(a: SavedArticle): Payload {
+  const names = authorNames(a.authors);
+  return {
+    text: [
+      `Title: ${a.title}`,
+      names && `Authors: ${names}`,
+      a.year && `Year: ${a.year}`,
+      a.journal && `Journal: ${a.journal}`,
+      a.url && a.url !== "#" && !a.url.startsWith("idb://") && `URL: ${a.url}`,
+      a.citationCount !== undefined && `Citation count: ${a.citationCount}`,
+      a.abstract && `Abstract: ${a.abstract.slice(0, 1500)}`,
+    ].filter(Boolean).join("\n"),
+  };
+}
+
+async function requestStrength(payload: Payload): Promise<StrengthResult> {
+  const res = await fetch("/api/credibility", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "The check didn't finish. Please try again.");
+  return data as StrengthResult;
+}
+
+// ─── Small pieces ──────────────────────────────────────────────────────────
+
+function StrengthPill({ score }: { score: number }) {
+  const rated = score > 0;
+  const filled = rated ? Math.max(1, Math.round(score / 20)) : 0;
   return (
-    <div className="bg-stone-50 border border-stone-100 rounded-2xl overflow-hidden">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-start gap-3 p-5 text-left hover:bg-stone-100/60 transition-colors"
-      >
-        {scoreToIcon(dim.score)}
-        <div className="flex-1 min-w-0">
-          <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">
-            {dim.label}
-          </p>
-          <div className="flex items-center gap-3">
-            <div className="flex-1 h-1.5 bg-stone-200 rounded-full overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-700"
-                style={{
-                  width: `${dim.score}%`,
-                  backgroundColor:
-                    dim.score >= 75 ? "#059669" : dim.score >= 40 ? "#D97706" : "#DC2626",
-                  transitionDelay: `${index * 120}ms`,
-                }}
-              />
-            </div>
-            <span className={`text-sm font-black tabular-nums ${scoreToColor(dim.score)}`}>
-              {dim.score}
-            </span>
-          </div>
-        </div>
-        {open ? (
-          <ChevronUp size={14} className="text-stone-500 mt-1 shrink-0" />
-        ) : (
-          <ChevronDown size={14} className="text-stone-500 mt-1 shrink-0" />
-        )}
-      </button>
-      {open && (
-        <div className="px-5 pb-4 pt-0 border-t border-stone-100">
-          <p className="text-sm text-stone-600 leading-relaxed">{dim.note}</p>
-        </div>
-      )}
-    </div>
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#521118]/[0.06] px-2.5 py-1 text-xs font-semibold text-[#521118]">
+      <span aria-hidden="true" className="flex gap-[3px]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} className={`h-2.5 w-1.5 rounded-[2px] ${i < filled ? "bg-[#521118]" : rated ? "bg-[#521118]/20" : "border border-dashed border-[#521118]/30"}`} />
+        ))}
+      </span>
+      <span className="tabular-nums">{rated ? score : "Not rated"}</span>
+      {rated && <span className="sr-only">, {strengthLabel(score).toLowerCase()}</span>}
+    </span>
   );
 }
 
-// ─── Main Page ───────────────────────────────────────────────────────────────
+function ResultCard({
+  result, children, previousScore,
+}: { result: StrengthResult; children?: ReactNode; previousScore?: number }) {
+  const m = result.metadata;
+  const label = strengthLabel(result.score);
+  const filled = result.score > 0 ? Math.max(1, Math.round(result.score / 20)) : 0;
+  return (
+    <section aria-labelledby="result-verdict" className="w-full max-w-3xl motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
+      <div className="rounded-3xl border border-[#2b090d]/10 bg-white/90 p-6 shadow-xl shadow-[#2b090d]/5 md:p-8">
+        {result.retracted && (
+          <div role="alert" className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+            <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+            OpenAlex lists this paper as retracted. Don&apos;t cite it as evidence.
+          </div>
+        )}
+
+        <div className="flex flex-col gap-6 md:flex-row md:items-start">
+          <div className="shrink-0">
+            <p className="font-serif text-6xl font-bold leading-none text-[#2b090d] tabular-nums">
+              {result.score}<span className="ml-1 text-xl font-semibold text-stone-500">/100</span>
+            </p>
+            <div aria-hidden="true" className="mt-3 flex gap-1">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} className={`h-2 w-7 rounded-sm ${i < filled ? "bg-[#521118]" : "bg-[#521118]/15"}`} />
+              ))}
+            </div>
+            <p className="mt-2 text-sm font-semibold text-[#521118]">{label} source</p>
+            <p className="text-xs text-stone-500">AI estimate</p>
+            {previousScore !== undefined && (
+              <p className="mt-2 text-xs text-stone-600">
+                Saved score: {previousScore > 0 ? previousScore : "not rated"}
+              </p>
+            )}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            {(m.title || m.journal) && (
+              <p className="mb-2 text-sm text-stone-600">
+                {m.title && <span className="font-serif font-semibold text-[#2b090d]">{m.title}</span>}
+                {m.title && (m.journal || m.year) && " · "}
+                {[m.journal, m.year].filter(Boolean).join(", ")}
+              </p>
+            )}
+            <h2 id="result-verdict" className="font-serif text-2xl font-semibold leading-snug text-[#2b090d]">
+              {result.verdict || `${label} source, by the AI's estimate.`}
+            </h2>
+            {result.recommendation && (
+              <p className="mt-3 text-sm leading-relaxed text-stone-700">
+                <span className="font-semibold text-[#2b090d]">How to use it: </span>{result.recommendation}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-8">
+          <div>
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#2b090d]">
+              <SearchCheck size={16} className="text-[#521118]" aria-hidden="true" /> What we looked up
+            </h3>
+            {result.facts.length ? (
+              <dl className="divide-y divide-[#2b090d]/5 rounded-2xl border border-[#2b090d]/10 bg-[#f7f5f2]">
+                {result.facts.map((f, i) => (
+                  <div key={i} className="grid gap-x-4 gap-y-0.5 px-4 py-2.5 text-sm sm:grid-cols-[12rem_1fr]">
+                    <dt className="text-stone-600">{f.label}</dt>
+                    <dd className="font-medium text-[#2b090d]">
+                      {f.value} <span className="ml-1 text-xs font-normal text-stone-500">({f.source})</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="rounded-2xl border border-dashed border-[#2b090d]/20 px-4 py-3 text-sm leading-relaxed text-stone-600">
+                Nothing could be looked up for this source, so the score rests on the AI&apos;s judgement alone. A DOI gives a much better check.
+              </p>
+            )}
+          </div>
+
+          <div>
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#2b090d]">
+              <Sparkles size={16} className="text-[#521118]" aria-hidden="true" /> How the AI scored it
+            </h3>
+            <ul className="space-y-3">
+              {result.dimensions.map((d) => (
+                <li key={d.label} className="rounded-2xl border border-[#2b090d]/10 bg-white px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="font-semibold text-[#2b090d]">
+                      {d.label} <span className="font-normal text-stone-500">· {WEIGHT_LABEL[d.label]} of the score</span>
+                    </span>
+                    <span className="font-semibold tabular-nums text-[#521118]">{d.score}<span className="sr-only"> out of 100</span></span>
+                  </div>
+                  <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#521118]/10">
+                    <div className="h-full rounded-full bg-[#521118]" style={{ width: `${d.score}%` }} />
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{d.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {children && <div className="mt-8 flex flex-wrap items-end gap-3 border-t border-[#2b090d]/10 pt-6">{children}</div>}
+      </div>
+      <p className="mt-4 text-center text-xs leading-relaxed text-stone-500">
+        This is an AI estimate. Facts marked Crossref, OpenAlex or Web page were looked up; the scores are the AI&apos;s judgement.
+        For CHED accreditation, check your school&apos;s official list.
+      </p>
+    </section>
+  );
+}
+
+const primaryBtn = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#521118] px-5 text-sm font-semibold text-[#f5f2ed] transition-colors hover:bg-[#2b090d] disabled:opacity-40";
+const secondaryBtn = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#2b090d]/15 bg-white px-5 text-sm font-semibold text-[#521118] transition-colors hover:border-[#521118]/40 disabled:opacity-40";
+
+// ─── Page ──────────────────────────────────────────────────────────────────
 
 export default function CredibilityPage() {
-  const { folders, saveArticle } = useLibrary();
+  const { folders, saveArticle, removeArticle, editArticle } = useLibrary();
   const { addLog, startLogGroup, streamAITrace } = useDevMode();
-  const [mode, setMode] = useState<InputMode>('link');
+  const { toast, show: showToast, dismiss: dismissToast } = useUndoToast();
+
+  const [mode, setMode] = useState<InputMode>("link");
   const [urlOrDoi, setUrlOrDoi] = useState("");
+  const [linkInvalid, setLinkInvalid] = useState(false);
   const [file, setFile] = useState<File | null>(null);
-  const [selectedArticle, setSelectedArticle] = useState<SavedArticle | null>(null);
-  const [selectedFolderName, setSelectedFolderName] = useState('');
+  const [picked, setPicked] = useState<{ folderId: string; articleId: string } | null>(null);
+  const [showLibraryPicker, setShowLibraryPicker] = useState(true);
+  const [collapsedFolders, setCollapsedFolders] = useState<Set<string>>(new Set());
+
+  const [results, setResults] = useState<Partial<Record<InputMode, StrengthResult>>>({});
+  const [errors, setErrors] = useState<Partial<Record<InputMode, string>>>({});
   const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<CredibilityResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [showLibraryPicker, setShowLibraryPicker] = useState(false);
+  const [saveTitle, setSaveTitle] = useState("");
   const [showFolderPicker, setShowFolderPicker] = useState(false);
-  const [addedToLibrary, setAddedToLibrary] = useState(false);
-  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
-  const [isAnimating, setIsAnimating] = useState(true);
+  const [updatedFor, setUpdatedFor] = useState<string | null>(null);
+  const [batch, setBatch] = useState<{ folderId: string; done: number; total: number } | null>(null);
+  const cancelBatch = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const result = results[mode];
+  const error = errors[mode];
+  const pickedFolder = picked ? folders.find((f) => f.id === picked.folderId) : undefined;
+  const pickedArticle = pickedFolder?.articles.find((a) => a.id === picked?.articleId);
+  const totalArticles = folders.reduce((n, f) => n + f.articles.length, 0);
+  const busy = analyzing || !!batch;
 
+  const setResultFor = (m: InputMode, r: StrengthResult | undefined) => setResults((prev) => ({ ...prev, [m]: r }));
+  const setErrorFor = (m: InputMode, e: string | undefined) => setErrors((prev) => ({ ...prev, [m]: e }));
 
-  const toggleFolder = (id: string) =>
-    setExpandedFolders((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
+  const switchMode = (m: InputMode) => {
+    setMode(m);
+    setLinkInvalid(false);
+  };
 
-  const performAnalysis = async (payload: { text?: string; url?: string; doi?: string }) => {
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = (i + (e.key === "ArrowRight" ? 1 : MODES.length - 1)) % MODES.length;
+    switchMode(MODES[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
+  const buildPayload = async (): Promise<Payload | null> => {
+    if (mode === "link") {
+      const p = parseLinkInput(urlOrDoi);
+      if (!p) {
+        setLinkInvalid(true);
+        return null;
+      }
+      return p;
+    }
+    if (mode === "file") {
+      if (!file) return null;
+      const text = file.name.toLowerCase().endsWith(".docx") ? await extractDocxText(file) : await extractPdfText(file);
+      if (text.length < MIN_FILE_TEXT) {
+        setErrorFor("file", "We couldn't read the text in this file. If it's a scanned PDF, paste the paper's DOI or link instead.");
+        return null;
+      }
+      return { text: `File name: ${file.name}\n${text}` };
+    }
+    return pickedArticle ? libraryPayload(pickedArticle) : null;
+  };
+
+  const handleAnalyze = async () => {
+    if (busy) return;
+    const m = mode;
+    setErrorFor(m, undefined);
     setAnalyzing(true);
-    setError(null);
-    setResult(null);
-    setAddedToLibrary(false);
+    const payload = await buildPayload();
+    if (!payload) {
+      setAnalyzing(false);
+      return;
+    }
+    setResultFor(m, undefined);
+    setUpdatedFor(null);
 
-    const source = "Credibility Engine";
-    const runTitle = payload.doi ? `Evaluating DOI: ${payload.doi}` : payload.url ? `Evaluating Link: ${payload.url}` : `Evaluating Text Content`;
-    const groupId = startLogGroup("/credibility", runTitle, source);
-    
+    const groupId = startLogGroup("/credibility", payload.doi ? `Checking DOI: ${payload.doi}` : payload.url ? `Checking link: ${payload.url}` : "Checking text", "Source strength");
     streamAITrace(
       groupId,
-      "Credibility analysis of academic source",
-      `The system evaluates credibility across 3 dimensions: Peer Review Status, Accreditation (CHED/PHILJOL/Scopus), and Publisher Credibility. Input type: ${payload.doi ? 'DOI: ' + payload.doi : payload.url ? 'URL: ' + payload.url : 'Text (' + (payload.text?.length || 0) + ' chars)'}. It uses Groq LLM with a detailed system prompt that includes grading rubric (A-F scale), cross-references against CHED whitelist, PHILJOL index, Scopus publisher lists, and checks for predatory journal indicators. Response is strict JSON with grade, verdict, dimensional scores, and recommendation.`
+      "Source strength check",
+      "Looks the DOI (or a DOI found on the page or in the text) up in Crossref and OpenAlex, then asks the AI to score peer review, indexing and publisher using those facts. The overall score is the weighted mean of the three (40/30/30); a retraction caps it."
     );
-
     try {
-      const res = await fetch("/api/credibility", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Analysis failed. Please try again.");
-      setResult(data as CredibilityResult);
-    } catch (err: unknown) {
-      const errMsg = err instanceof Error ? err.message : "Something went wrong.";
-      addLog(`Analysis failed: ${errMsg}`, groupId);
-      setError(errMsg);
+      const r = await requestStrength(payload);
+      setResultFor(m, r);
+      if (m !== "library") setSaveTitle(r.metadata.title ?? (m === "file" && file ? file.name.replace(/\.(pdf|docx)$/i, "") : ""));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "The check didn't finish. Please try again.";
+      addLog(`Check failed: ${msg}`, groupId);
+      setErrorFor(m, msg);
     } finally {
       setAnalyzing(false);
     }
   };
 
-  const handleAnalyze = async () => {
-    if (mode === 'link' && !urlOrDoi.trim()) {
-      setError("Please enter a URL or DOI.");
-      return;
+  const resetMode = () => {
+    setResultFor(mode, undefined);
+    setErrorFor(mode, undefined);
+    setUpdatedFor(null);
+    if (mode === "link") setUrlOrDoi("");
+    if (mode === "file") setFile(null);
+    if (mode === "library") {
+      setPicked(null);
+      setShowLibraryPicker(true);
     }
-    if (mode === 'file' && !file) {
-      setError("Please upload a file.");
-      return;
-    }
-    if (mode === 'library' && !selectedArticle) {
-      setError("Please select an article from your library.");
-      return;
-    }
-
-    const payload: { text?: string; url?: string; doi?: string } = {};
-
-    if (mode === 'library' && selectedArticle) {
-      payload.text = [
-        `Title: ${selectedArticle.title}`,
-        `Authors: ${Array.isArray(selectedArticle.authors) ? selectedArticle.authors.map(a => `${a.firstName} ${a.lastName}`).join(", ") : selectedArticle.authors}`,
-        `Year: ${selectedArticle.year}`,
-        `Journal: ${selectedArticle.journal}`,
-        selectedArticle.url ? `URL: ${selectedArticle.url}` : '',
-        selectedArticle.citationCount !== undefined ? `Citation Count: ${selectedArticle.citationCount}` : ''
-      ].filter(Boolean).join('\n');
-    } else if (mode === 'file' && file) {
-      let text = "";
-      if (file.name.toLowerCase().endsWith(".docx")) {
-        text = await extractDocxText(file);
-      } else if (file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf") {
-        text = await extractPdfText(file);
-      }
-      payload.text = text || `FILE: ${file.name}`;
-    } else {
-      const val = urlOrDoi.trim();
-      const isDoi = val.startsWith("10.") || val.includes("doi.org");
-      if (isDoi) {
-        payload.doi = val;
-      } else {
-        payload.url = val;
-      }
-    }
-
-    await performAnalysis(payload);
   };
 
-  const handleSelectArticle = (article: SavedArticle, folderName: string) => {
-    setSelectedArticle(article);
-    setSelectedFolderName(folderName);
-    setShowLibraryPicker(false);
-    setError(null);
-    setResult(null);
-  };
+  // ── Saving ──
+  const resultUrl = (r: StrengthResult) =>
+    r.metadata.doi ? `https://doi.org/${r.metadata.doi}` : mode === "link" ? (parseLinkInput(urlOrDoi)?.url ?? "") : "";
+
+  const savedFolderIds = result
+    ? folders
+        .filter((f) => f.articles.some((a) => {
+          const u = resultUrl(result);
+          const doi = result.metadata.doi?.toLowerCase();
+          return (!!u && a.url === u) || (!!doi && !!a.url && a.url.toLowerCase().includes(doi));
+        }))
+        .map((f) => f.id)
+    : [];
 
   const handleConfirmSave = (folderId: string) => {
     if (!result) return;
-    const meta = result.metadata;
-    const score = result.grade === 'A' ? 95 : result.grade === 'B' ? 80 : result.grade === 'C' ? 60 : result.grade === 'D' ? 40 : 20;
-
-    const article = {
-      id: crypto.randomUUID(),
-      title: meta?.title || "Untitled Article",
-      authors: Array.isArray(meta?.authors) ? meta?.authors : [],
-      year: meta?.year || new Date().getFullYear().toString(),
-      journal: meta?.journal || meta?.publisher || "Unknown Source",
-      credibility: score,
-      abstract: result.verdict,
+    const m = result.metadata;
+    const id = crypto.randomUUID();
+    saveArticle(folderId, {
+      id,
+      title: saveTitle.trim() || m.title || "Untitled source",
+      authors: m.authors,
+      year: m.year ?? "",
+      journal: m.journal || m.publisher || "Unknown source",
+      credibility: result.score,
+      abstract: m.abstract ?? "",
       keywords: [],
-      localSource: mode === 'file',
-      url: meta?.doi ? `https://doi.org/${meta.doi}` : urlOrDoi,
-    };
-
-    saveArticle(folderId, article);
-    setAddedToLibrary(true);
+      localSource: mode === "file",
+      url: resultUrl(result),
+      citationCount: m.citationCount ?? undefined,
+      openAccess: m.openAccess ?? undefined,
+    });
     setShowFolderPicker(false);
+    const name = folders.find((f) => f.id === folderId)?.name ?? "your Library";
+    showToast(`Saved to “${name}”`, () => removeArticle(folderId, id));
   };
 
-  const totalArticles = folders.reduce((a, f) => a + f.articles.length, 0);
-  const cfg = result ? GRADE_CONFIG[result.grade] : null;
+  const updatePickedScore = () => {
+    if (!result || !pickedArticle || !picked) return;
+    const before = pickedArticle.credibility;
+    const { folderId, articleId } = picked;
+    editArticle(folderId, articleId, { credibility: result.score });
+    setUpdatedFor(articleId);
+    showToast(`Updated the score to ${result.score}`, () => {
+      editArticle(folderId, articleId, { credibility: before });
+      setUpdatedFor(null);
+    });
+  };
+
+  // ── Rate everything unrated in a folder ──
+  const rateFolder = async (folder: Folder) => {
+    const targets = folder.articles.filter((a) => !(a.credibility > 0));
+    if (!targets.length || busy) return;
+    cancelBatch.current = false;
+    setBatch({ folderId: folder.id, done: 0, total: targets.length });
+    const changed: { id: string; before: number }[] = [];
+    let failed = 0;
+    for (const a of targets) {
+      if (cancelBatch.current) break;
+      try {
+        const r = await requestStrength(libraryPayload(a));
+        editArticle(folder.id, a.id, { credibility: r.score });
+        changed.push({ id: a.id, before: a.credibility });
+      } catch {
+        failed++;
+      }
+      setBatch((b) => (b ? { ...b, done: b.done + 1 } : b));
+    }
+    setBatch(null);
+    const msg = `Rated ${changed.length} of ${targets.length} in “${folder.name}”${failed ? ` · ${failed} couldn't be checked` : ""}`;
+    showToast(msg, changed.length ? () => changed.forEach((c) => editArticle(folder.id, c.id, { credibility: c.before })) : undefined);
+  };
+
+  // ── Render ──
+  const statusText = analyzing
+    ? "Looking up the paper's details, then asking the AI. This takes about 10 seconds."
+    : batch
+      ? `Rating ${Math.min(batch.done + 1, batch.total)} of ${batch.total}…`
+      : "";
 
   return (
-    <motion.main 
-      className={`min-h-screen w-full pb-24 relative font-sans overflow-x-hidden ${isAnimating ? "overflow-hidden" : "overflow-y-auto"}`}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        onAnimationComplete={() => setIsAnimating(false)}
-        className="w-full flex flex-col items-center"
-      >
-        <div className="max-w-4xl w-full mx-auto px-8 pt-16 relative flex flex-col items-center">
+    <main className="min-h-screen w-full overflow-x-hidden pb-24 font-sans">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-16 sm:px-8">
+        <header className="mb-10 pr-12 text-center md:pr-0">
+          <h1 className="page-title">Source Strength</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#521118]/75 md:text-lg">
+            Check how strong a source is before you cite it. We look the paper up in Crossref and OpenAlex, then the AI estimates its strength from those facts.
+          </p>
+        </header>
 
-        {/* ── Header ─────────────────────────────────────────────────────────── */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <div className="bg-[#521118]/10 text-[#521118] border border-[#521118]/10 p-4 rounded-3xl shadow-sm mb-6">
-            <FaCheck size={32} />
-          </div>
-          <div>
-            <h1 className="page-title">
-              Credibility Score
-            </h1>
-            <p className="text-[#521118]/70 text-lg mt-2 font-medium max-w-2xl">
-              AI-driven evaluation against CHED, PHILJOL, and Scopus databases.
-            </p>
-          </div>
-        </div>
-
-        {/* Mode tabs */}
-        <div className="flex gap-3 mb-8">
-          {([
-            { id: 'link', label: 'URL or DOI', icon: <LinkIcon size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-            { id: 'file', label: 'Upload File', icon: <Upload size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-            { id: 'library', label: 'From Library', icon: <FolderOpen size={14} className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12" /> },
-          ] as { id: InputMode; label: string; icon: React.ReactNode }[]).map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setMode(tab.id);
-                setError(null);
-                setResult(null);
-                setSelectedArticle(null);
-                setFile(null);
-                setUrlOrDoi('');
-                setShowLibraryPicker(false);
-              }}
-              className={`group flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold border transition-all duration-300 ${mode === tab.id
-                ? 'bg-[#521118] text-[#e8e4df] border-[#521118] shadow-md shadow-[#521118]/20'
-                : 'bg-white/60 backdrop-blur-md text-[#521118]/70 border-[#521118]/10 hover:border-[#521118]/30 hover:text-[#521118]'
+        <div role="tablist" aria-label="What to check" className="mb-6 flex gap-2">
+          {MODES.map((t, i) => {
+            const Icon = t.icon;
+            const active = mode === t.id;
+            return (
+              <button
+                key={t.id}
+                ref={(el) => { tabRefs.current[i] = el; }}
+                type="button"
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-selected={active}
+                aria-controls="check-panel"
+                tabIndex={active ? 0 : -1}
+                onClick={() => switchMode(t.id)}
+                onKeyDown={(e) => onTabKey(e, i)}
+                className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors ${
+                  active
+                    ? "border-[#521118] bg-[#521118] text-[#f5f2ed]"
+                    : "border-[#521118]/15 bg-white/70 text-[#521118]/80 hover:border-[#521118]/40 hover:text-[#521118]"
                 }`}
-            >
-              {tab.icon} {tab.label}
-            </button>
-          ))}
+              >
+                <Icon size={15} aria-hidden="true" /> {t.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Generator Box */}
-        <div className="bg-white/90 backdrop-blur-md border border-[#2b090d]/10 rounded-3xl p-6 md:p-8 shadow-xl shadow-[#2b090d]/5 mb-10 w-full max-w-3xl overflow-hidden flex flex-col justify-center">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={mode}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-              className="w-full"
-            >
-              <div className="flex flex-col sm:flex-row gap-3 items-stretch w-full">
-                <div className="relative flex-1 w-full flex items-center bg-[#F9FBFD]/50 border-2 border-[#2b090d]/10 rounded-2xl focus-within:border-[#521118] focus-within:ring-4 focus-within:ring-[#521118]/5 transition-all overflow-hidden shadow-inner h-16">
-                  {/* Link / DOI mode */}
-                  {mode === 'link' && (
-                    <div className="flex-1 flex items-center px-4 h-full">
-                      <LinkIcon className="text-[#521118]/70 shrink-0 mr-3" size={20} />
-                      <input
-                        className="w-full bg-transparent py-4 outline-none text-[#2b090d] font-serif placeholder:font-sans placeholder:text-stone-500 text-base h-full"
-                        aria-label="Article URL or DOI"
-                        placeholder="Paste article URL or DOI..."
-                        value={urlOrDoi}
-                        onChange={(e) => setUrlOrDoi(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleAnalyze()}
-                      />
-                    </div>
-                  )}
+        <div id="check-panel" role="tabpanel" aria-labelledby={`tab-${mode}`} className="mb-8 w-full max-w-3xl rounded-3xl border border-[#2b090d]/10 bg-white/90 p-5 shadow-xl shadow-[#2b090d]/5 md:p-6">
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-stretch">
+            <div className="flex min-h-14 flex-1 items-center overflow-hidden rounded-2xl border-2 border-[#2b090d]/10 bg-[#faf9f7] transition-colors focus-within:border-[#521118]">
+              {mode === "link" && (
+                <label className="flex h-full w-full items-center px-4">
+                  <LinkIcon className="mr-3 shrink-0 text-[#521118]/70" size={18} aria-hidden="true" />
+                  <span className="sr-only">Article link or DOI</span>
+                  <input
+                    className="h-full w-full bg-transparent py-3 text-base text-[#2b090d] outline-none placeholder:text-stone-500"
+                    placeholder="Paste a link or a DOI, like 10.1000/xyz123"
+                    value={urlOrDoi}
+                    aria-invalid={linkInvalid}
+                    aria-describedby={linkInvalid ? "link-hint" : undefined}
+                    onChange={(e) => { setUrlOrDoi(e.target.value); setLinkInvalid(false); }}
+                    onKeyDown={(e) => { if (e.key === "Enter") handleAnalyze(); }}
+                  />
+                </label>
+              )}
 
-                  {/* File upload mode */}
-                  {mode === 'file' && (
-                    <div className="flex-1 h-full">
-                      {file ? (
-                        <div className="flex items-center justify-between px-5 h-full bg-[#521118]/5">
-                          <div className="flex items-center gap-3 overflow-hidden">
-                            <FileText className="text-[#521118]" size={20} />
-                            <span className="font-bold text-[#521118] truncate text-sm">{file.name}</span>
-                          </div>
-                          <button onClick={() => setFile(null)} className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500">
-                            <X size={18} />
-                          </button>
-                        </div>
-                      ) : (
-                        <button onClick={() => fileInputRef.current?.click()} className="w-full h-full flex items-center justify-center gap-3 hover:bg-[#521118]/5 transition-colors px-6">
-                          <Upload size={18} className="text-[#521118]/70" />
-                          <span className="text-[11px] font-black text-[#521118]/70 uppercase tracking-[0.15em]">Upload Research File</span>
-                        </button>
-                      )}
-                      <input type="file" ref={fileInputRef} onChange={(e) => setFile(e.target.files?.[0] || null)} className="hidden" accept=".pdf,.docx" />
+              {mode === "file" && (
+                <div className="h-full w-full">
+                  {file ? (
+                    <div className="flex h-full min-h-14 items-center justify-between gap-3 px-4">
+                      <span className="flex min-w-0 items-center gap-3">
+                        <FileText className="shrink-0 text-[#521118]" size={18} aria-hidden="true" />
+                        <span className="truncate text-sm font-semibold text-[#2b090d]">{file.name}</span>
+                      </span>
+                      <button type="button" onClick={() => { setFile(null); setErrorFor("file", undefined); }} aria-label={`Remove ${file.name}`} className="grid min-h-9 min-w-9 place-items-center rounded-full text-stone-500 hover:bg-[#521118]/10">
+                        <X size={16} aria-hidden="true" />
+                      </button>
                     </div>
+                  ) : (
+                    <button type="button" onClick={() => fileInputRef.current?.click()} className="flex h-full min-h-14 w-full items-center gap-3 px-4 text-left text-sm font-semibold text-[#521118]/80 hover:bg-[#521118]/5">
+                      <Upload size={18} aria-hidden="true" /> Choose a PDF or Word file
+                    </button>
                   )}
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={(e) => { setFile(e.target.files?.[0] || null); setErrorFor("file", undefined); e.target.value = ""; }}
+                    className="hidden"
+                    accept=".pdf,.docx"
+                  />
+                </div>
+              )}
 
-                  {/* Library mode */}
-                  {mode === 'library' && (
-                    <div className="flex-1 h-full">
-                      {selectedArticle ? (
-                        <div className="flex items-center justify-between gap-4 bg-[#521118]/5 px-6 h-full shadow-inner">
-                          <div className="min-w-0">
-                            <p className="font-bold text-[#2b090d] text-sm leading-snug font-serif line-clamp-1">{selectedArticle.title}</p>
-                            <p className="text-[11px] text-[#521118]/70 mt-0.5 font-black uppercase tracking-widest">{selectedFolderName} · {selectedArticle.year}</p>
-                          </div>
-                          <button onClick={() => { setSelectedArticle(null); setShowLibraryPicker(true); }} className="p-1 hover:bg-[#521118]/10 rounded-full text-stone-500">
-                            <X size={16} />
-                          </button>
-                        </div>
-                      ) : (
-                        <button onClick={() => setShowLibraryPicker(!showLibraryPicker)} className="w-full h-full flex items-center justify-between px-6 hover:bg-[#521118]/5 transition-all text-left group">
-                          <div className="flex items-center gap-3">
-                            <FolderOpen size={18} className="text-[#521118]/70 group-hover:text-[#521118] transition-colors" />
-                            <span className="text-[#521118]/70 font-bold uppercase tracking-wide text-xs group-hover:text-[#521118]">
-                              {totalArticles === 0 ? 'No articles yet' : 'Select From Library'}
-                            </span>
-                          </div>
-                          <span className="text-[11px] font-black text-[#521118]/70 bg-[#521118]/5 px-2 py-1 rounded-md">{totalArticles}</span>
-                        </button>
-                      )}
+              {mode === "library" && (
+                <div className="h-full w-full">
+                  {pickedArticle ? (
+                    <div className="flex h-full min-h-14 items-center justify-between gap-3 px-4 py-2">
+                      <div className="min-w-0">
+                        <p className="line-clamp-1 font-serif text-sm font-semibold text-[#2b090d]">{pickedArticle.title}</p>
+                        <p className="mt-0.5 text-xs text-stone-600">{pickedFolder?.name}{pickedArticle.year ? ` · ${pickedArticle.year}` : ""}</p>
+                      </div>
+                      <button type="button" onClick={() => { setPicked(null); setShowLibraryPicker(true); }} aria-label="Choose a different article" className="grid min-h-9 min-w-9 place-items-center rounded-full text-stone-500 hover:bg-[#521118]/10">
+                        <X size={16} aria-hidden="true" />
+                      </button>
                     </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowLibraryPicker((v) => !v)}
+                      aria-expanded={showLibraryPicker}
+                      aria-controls="library-picker"
+                      className="flex h-full min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-sm font-semibold text-[#521118]/80 hover:bg-[#521118]/5"
+                    >
+                      <span className="flex items-center gap-3"><FolderOpen size={18} aria-hidden="true" /> {totalArticles ? "Pick an article from your Library" : "Your Library is empty"}</span>
+                      <span className="shrink-0 text-xs font-semibold text-stone-500">{totalArticles} saved</span>
+                    </button>
                   )}
                 </div>
-
-                <button
-                  onClick={handleAnalyze}
-                  disabled={analyzing || (mode === 'link' && !urlOrDoi.trim()) || (mode === 'file' && !file) || (mode === 'library' && !selectedArticle)}
-                  className="group relative bg-[#521118] text-[#e8e4df] px-8 rounded-2xl font-bold hover:bg-[#2b090d] transition-all duration-300 disabled:opacity-40 shadow-xl shadow-[#521118]/20 flex items-center justify-center gap-3 h-16 min-w-[180px] overflow-hidden active:scale-95"
-                >
-                  <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                  {analyzing ? <Loader2 size={20} className="animate-spin" /> : <ShieldCheck size={20} className="transition-transform group-hover:scale-110" />}
-                  <span className="uppercase tracking-widest text-xs font-black">{analyzing ? 'Analyzing...' : 'Analyze Content'}</span>
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Library picker */}
-          {mode === 'library' && (
-            <AnimatePresence>
-              {showLibraryPicker && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                  animate={{ height: 'auto', opacity: 1, marginTop: 16 }}
-                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="border border-[#2b090d]/10 rounded-2xl bg-white/40 backdrop-blur-sm shadow-inner max-h-60 overflow-y-auto">
-                    {folders.length === 0 ? (
-                      <div className="px-6 py-10 text-center text-[#521118]/70">
-                        <FolderOpen size={32} className="mx-auto mb-3 opacity-20" />
-                        <p className="text-sm font-medium italic">No articles saved yet.</p>
-                      </div>
-                    ) : (
-                      folders.map((folder) => (
-                        <div key={folder.id} className="border-b last:border-0 border-[#2b090d]/5">
-                          <button onClick={() => toggleFolder(folder.id)} className="w-full flex items-center gap-3 px-6 py-4 bg-[#521118]/5 hover:bg-[#521118]/10 transition-colors text-left">
-                            <span className="text-[#521118]/70">{expandedFolders.has(folder.id) ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</span>
-                            <span className="text-sm font-black uppercase tracking-widest text-[#521118]/70">{folder.name}</span>
-                            <span className="text-[11px] font-black text-[#521118]/70 ml-auto">{folder.articles.length}</span>
-                          </button>
-                          {expandedFolders.has(folder.id) && (
-                            <div className="divide-y divide-[#2b090d]/5">
-                              {folder.articles.map((art) => (
-                                <button key={art.id} onClick={() => handleSelectArticle(art, folder.name)} className="w-full flex items-start gap-4 px-10 py-4 hover:bg-[#521118]/5 transition-all text-left group">
-                                  <FileText size={16} className="text-[#521118]/70 group-hover:text-[#521118] mt-0.5" />
-                                  <div className="min-w-0">
-                                    <p className="text-sm font-bold text-[#2b090d] leading-snug group-hover:text-[#521118] font-serif truncate">{art.title}</p>
-                                    <p className="text-[11px] text-[#521118]/70 mt-1 font-medium">{art.year}</p>
-                                  </div>
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </motion.div>
               )}
-            </AnimatePresence>
+            </div>
+
+            {(mode !== "library" || pickedArticle) && (
+              <button
+                type="button"
+                onClick={handleAnalyze}
+                disabled={busy || (mode === "link" && !urlOrDoi.trim()) || (mode === "file" && !file)}
+                className={`${primaryBtn} min-h-14 rounded-2xl px-6 sm:min-w-[11rem]`}
+              >
+                {analyzing ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <SearchCheck size={18} aria-hidden="true" />}
+                {analyzing ? "Checking…" : "Check source"}
+              </button>
+            )}
+          </div>
+
+          {mode === "link" && linkInvalid && (
+            <p id="link-hint" className="mt-2 px-1 text-sm text-red-700">
+              That doesn&apos;t look like a link or a DOI. Paste something like https://journal.org/article or 10.1000/xyz123.
+            </p>
+          )}
+          {mode === "file" && !file && (
+            <p className="mt-2 px-1 text-xs text-stone-500">We read the first pages of the file on your device and send only that text. Scanned PDFs can&apos;t be read.</p>
+          )}
+
+          {mode === "library" && showLibraryPicker && !pickedArticle && (
+            <div id="library-picker" className="mt-4 max-h-80 overflow-y-auto rounded-2xl border border-[#2b090d]/10 bg-[#faf9f7]">
+              {totalArticles === 0 ? (
+                <p className="px-6 py-8 text-center text-sm text-stone-600">
+                  Save papers from <Link href="/search" className="font-semibold text-[#521118] underline underline-offset-2">Search</Link> and they&apos;ll show up here.
+                </p>
+              ) : (
+                folders.filter((f) => f.articles.length).map((folder) => {
+                  const open = !collapsedFolders.has(folder.id);
+                  const unrated = folder.articles.filter((a) => !(a.credibility > 0)).length;
+                  const rating = batch?.folderId === folder.id;
+                  return (
+                    <div key={folder.id} className="border-b border-[#2b090d]/5 last:border-0">
+                      <div className="flex items-center gap-2 bg-[#521118]/[0.04] pr-3">
+                        <button
+                          type="button"
+                          aria-expanded={open}
+                          onClick={() => setCollapsedFolders((prev) => { const n = new Set(prev); if (n.has(folder.id)) n.delete(folder.id); else n.add(folder.id); return n; })}
+                          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-4 text-left text-sm font-semibold text-[#2b090d]"
+                        >
+                          {open ? <ChevronDown size={15} aria-hidden="true" /> : <ChevronRight size={15} aria-hidden="true" />}
+                          <span className="truncate">{folder.name}</span>
+                          <span className="shrink-0 text-xs font-normal text-stone-500">{folder.articles.length}</span>
+                        </button>
+                        {rating && batch ? (
+                          <button type="button" onClick={() => { cancelBatch.current = true; }} className="min-h-9 shrink-0 rounded-full px-3 text-xs font-semibold text-[#521118] hover:bg-[#521118]/10">
+                            Stop ({batch.done}/{batch.total})
+                          </button>
+                        ) : unrated > 0 ? (
+                          <button type="button" disabled={busy} onClick={() => rateFolder(folder)} className="min-h-9 shrink-0 rounded-full px-3 text-xs font-semibold text-[#521118] hover:bg-[#521118]/10 disabled:opacity-40">
+                            Rate {unrated} unrated
+                          </button>
+                        ) : null}
+                      </div>
+                      {open && (
+                        <ul className="divide-y divide-[#2b090d]/5">
+                          {folder.articles.map((art) => (
+                            <li key={art.id}>
+                              <button
+                                type="button"
+                                disabled={!!batch}
+                                onClick={() => { setPicked({ folderId: folder.id, articleId: art.id }); setShowLibraryPicker(false); setErrorFor("library", undefined); setResultFor("library", undefined); setUpdatedFor(null); }}
+                                className="flex w-full items-center gap-3 py-3 pl-10 pr-4 text-left hover:bg-[#521118]/5 disabled:opacity-60"
+                              >
+                                <span className="min-w-0 flex-1">
+                                  <span className="block truncate font-serif text-sm font-semibold text-[#2b090d]">{art.title}</span>
+                                  <span className="block truncate text-xs text-stone-500">{[art.journal, art.year].filter(Boolean).join(" · ")}</span>
+                                </span>
+                                <StrengthPill score={art.credibility} />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
           )}
         </div>
 
-        {/* Status indicator */}
-        {analyzing && (
-           <div className="mb-12 text-center animate-pulse">
-             <p className="text-sm text-[#521118]/70 font-medium italic">Cross-referencing databases...</p>
-           </div>
-        )}
+        <p role="status" aria-live="polite" className={statusText ? "mb-8 text-center text-sm text-[#521118]/75" : "sr-only"}>
+          {statusText}
+        </p>
 
-        {/* Error */}
         {error && (
-          <div className="mb-10 flex items-center gap-3 text-red-700 bg-red-50 px-5 py-4 rounded-2xl text-sm font-bold border border-red-100 shadow-sm animate-in shake-1">
-            <AlertTriangle size={18} /> {error}
+          <div role="alert" className="mb-8 flex w-full max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+            <AlertTriangle size={18} className="shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1 font-medium">{error}</span>
+            <button type="button" onClick={handleAnalyze} disabled={busy} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 font-semibold text-red-800 hover:bg-red-100">
+              <RotateCcw size={14} aria-hidden="true" /> Try again
+            </button>
           </div>
         )}
 
-        {/* Results */}
-        {result && cfg && (
-          <div className="animate-in fade-in zoom-in-95 duration-500 space-y-5 w-full max-w-3xl">
-            <div className={`rounded-[2.5rem] border-2 ${cfg.border} ${cfg.bg} p-8 md:p-10 shadow-xl shadow-[#2b090d]/5`}>
-              <div className="flex flex-col md:flex-row gap-8 items-center mb-8 pb-8 border-b border-black/5">
-                <div className="relative w-28 h-28 shrink-0">
-                  <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="40" stroke="#e7e5e4" strokeWidth="8" fill="none" />
-                    <circle cx="50" cy="50" r="40" stroke={GRADE_STROKE[result.grade]} strokeWidth="8" fill="none" strokeLinecap="round" strokeDasharray="251" strokeDashoffset={cfg.arc} className="transition-all duration-1000" />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-4xl font-black text-stone-900 font-serif leading-none">{result.grade}</span>
-                    <span className="text-[11px] font-black text-stone-500 uppercase tracking-widest mt-1">Grade</span>
-                  </div>
-                </div>
-                <div className="text-center md:text-left">
-                  <div className={`inline-block text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3 ${cfg.badgeBg} ${cfg.badgeText}`}>
-                    {cfg.label}
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-black text-stone-900 mb-2 font-serif leading-tight">{GRADE_DESCRIPTIONS[result.grade]}</h2>
-                  <p className="text-stone-600 leading-relaxed text-sm">{result.verdict}</p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-4">Evaluation Breakdown</p>
-                {result.dimensions.map((dim, i) => (
-                  <DimensionRow key={i} dim={dim} index={i} />
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 px-7 py-5 bg-white border-2 border-stone-200 rounded-[2rem] shadow-sm">
-              <ShieldCheck size={20} className="text-rose-800 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">saLiksi Recommendation</p>
-                <p className="text-base font-bold text-stone-800">{result.recommendation}</p>
-              </div>
-            </div>
-
-            {mode !== 'library' && (
-              <div className="flex justify-center pt-4">
-                <button 
-                  onClick={() => setShowFolderPicker(true)} 
-                  disabled={addedToLibrary} 
-                  className={`w-full max-w-sm py-3.5 text-sm font-bold rounded-full transition-all flex items-center justify-center gap-2 shadow-sm ${addedToLibrary ? "bg-emerald-50 text-emerald-700 border-2 border-emerald-200" : "bg-amber-100 text-amber-900 border-2 border-amber-200 hover:bg-amber-200"}`}
-                >
-                  {addedToLibrary ? <><CheckCircle2 size={16} /> Added to Library</> : <><Library size={16} /> Add to Library</>}
+        {result && (
+          <ResultCard result={result} previousScore={mode === "library" && updatedFor !== pickedArticle?.id ? pickedArticle?.credibility : undefined}>
+            {mode === "library" && pickedArticle && (
+              updatedFor === pickedArticle.id ? (
+                <span className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#521118]">
+                  <Check size={16} aria-hidden="true" /> Score updated in your Library
+                </span>
+              ) : (
+                <button type="button" onClick={updatePickedScore} className={primaryBtn}>
+                  <Check size={16} aria-hidden="true" /> Use this score on the article
                 </button>
-              </div>
+              )
             )}
-            
-            <p className="text-xs text-stone-500 text-center pt-4 italic">
-              AI analysis is based on verifiable metadata. Always verify with official databases.
-            </p>
-          </div>
+            {mode !== "library" && (
+              <>
+                <label className="flex min-w-0 flex-1 basis-64 flex-col gap-1 text-xs font-semibold text-stone-600">
+                  Title in your Library
+                  <input
+                    value={saveTitle}
+                    onChange={(e) => setSaveTitle(e.target.value)}
+                    placeholder="Give this source a title"
+                    className="min-h-11 rounded-xl border border-[#2b090d]/15 bg-white px-3 font-serif text-sm font-normal text-[#2b090d] outline-none focus:border-[#521118]"
+                  />
+                </label>
+                <button type="button" onClick={() => setShowFolderPicker(true)} disabled={!saveTitle.trim()} className={primaryBtn}>
+                  <BookmarkPlus size={16} aria-hidden="true" /> {savedFolderIds.length ? "Save to another folder" : "Save to Library"}
+                </button>
+              </>
+            )}
+            <button type="button" onClick={resetMode} className={secondaryBtn}>
+              <RotateCcw size={16} aria-hidden="true" /> Check another
+            </button>
+            {mode !== "library" && savedFolderIds.length > 0 && (
+              <p className="w-full text-xs text-stone-600">
+                Already in: {folders.filter((f) => savedFolderIds.includes(f.id)).map((f) => f.name).join(", ")}
+              </p>
+            )}
+          </ResultCard>
         )}
 
         {showFolderPicker && result && (
           <FolderPickerPopup
-            articleTitle={result.metadata?.title || "Untitled Article"}
-            savedFolderIds={[]}
+            articleTitle={saveTitle.trim() || result.metadata.title || "Untitled source"}
+            savedFolderIds={savedFolderIds}
             onPick={handleConfirmSave}
             onClose={() => setShowFolderPicker(false)}
           />
         )}
-        </div>
-      </motion.div>
-    </motion.main>
+      </div>
+      <UndoToast toast={toast} onDismiss={dismissToast} />
+    </main>
   );
 }
