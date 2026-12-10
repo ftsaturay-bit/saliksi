@@ -45,6 +45,8 @@ Identify:
 3. What evidence is missing from these sources to fully evaluate the thesis
 4. What position the student should take based on the actual evidence
 
+CITATIONS: After every claim, cite the article(s) it comes from using their bracketed ARTICLE number, e.g. [1] or [2, 3]. Use only numbers 1 to ${articles.length}. Do not cite anything else.
+
 Return ONLY valid JSON, no markdown, no backticks:
 {
   "commonFindings": "2-3 sentences on what the sources support or agree with, based strictly on their content",
@@ -58,6 +60,8 @@ ARTICLES TO SYNTHESIZE:
 ${articleList}
 
 Produce a structured cross-paper synthesis based STRICTLY on the content above. Every claim must be traceable to one of the provided articles.
+
+CITATIONS: After every claim, cite the article(s) it comes from using their bracketed ARTICLE number, e.g. [1] or [2, 3]. Use only numbers 1 to ${articles.length}. Do not cite anything else.
 
 Return ONLY valid JSON, no markdown, no backticks:
 {

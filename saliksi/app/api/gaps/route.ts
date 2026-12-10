@@ -37,6 +37,7 @@ INSTRUCTIONS:
 3. The gaps must be grounded in the actual subject matter of the papers (e.g. if papers are about WSSV in shrimp, gaps should be about WSSV research, shrimp aquaculture, PCR methodology limitations, etc.)
 4. Do NOT hallucinate topics that are not in the papers
 5. The topSuggestion must be a specific research direction that directly extends the findings of these papers
+6. For each gap, list in "sources" the ARTICLE numbers (1 to ${articles.length}) whose content shows the gap. In descriptions and the topSuggestion, cite articles inline with their bracketed number, e.g. [1] or [2, 3].
 
 Return ONLY valid JSON, no markdown, no backticks:
 {
@@ -44,15 +45,16 @@ Return ONLY valid JSON, no markdown, no backticks:
     {
       "title": "Short gap title directly related to paper content",
       "severity": "CRITICAL or SIGNIFICANT",
-      "description": "2-3 sentences explaining this specific gap based on what the papers actually say"
+      "description": "2-3 sentences explaining this specific gap based on what the papers actually say, with [n] citations",
+      "sources": [1, 2]
     }
   ],
-  "topSuggestion": "One specific research direction that directly extends these papers"
+  "topSuggestion": "One specific research direction that directly extends these papers, with [n] citations"
 }`;
 
   try {
     const result = await askGroqJSON<{
-      gaps: { title: string; severity: string; description: string }[];
+      gaps: { title: string; severity: string; description: string; sources?: number[] }[];
       topSuggestion: string;
     }>(prompt, 1200);
 
