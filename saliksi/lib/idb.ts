@@ -1,6 +1,6 @@
 export function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open('dunong_files_db', 1);
+    const req = indexedDB.open('dunong_files_db', 1); // original name kept so saved files stay readable
     req.onupgradeneeded = (e) => {
       const db = (e.target as IDBOpenDBRequest).result;
       if (!db.objectStoreNames.contains('files')) {

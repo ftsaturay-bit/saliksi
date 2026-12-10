@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Layers, Bookmark, FileText, Lock, Settings, History, CheckCircle, Zap, Search, ChevronLeft, ChevronRight, Lightbulb, User, Code, Terminal, Menu, X } from 'lucide-react';
+import { Layers, FileText, Search, ChevronLeft, ChevronRight, Lightbulb, Code, Terminal, Menu, X } from 'lucide-react';
 import { RiGeminiLine } from 'react-icons/ri';
 import { FaCheck } from 'react-icons/fa6';
 import { TfiQuoteLeft } from 'react-icons/tfi';
@@ -116,8 +116,6 @@ export default function Sidebar() {
       </nav>
 
       <div className="p-4 border-t border-[#2b090d]/10 space-y-1 bg-[#e8e4df] shrink-0">
-        <NavItem href="#" icon={<User size={18} />} label="Profile" active={false} isCollapsed={isCollapsed} />
-        <NavItem href="#" icon={<Settings size={18} />} label="Settings" active={false} isCollapsed={isCollapsed} />
         <button
           onClick={() => {
             if (isDevModeEnabled) {

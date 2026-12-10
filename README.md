@@ -99,6 +99,8 @@ GROQ_API_KEY=your_groq_api_key_here
 
 `.env.local` is ignored by git, so your key won't be committed.
 
+Optionally, add `CONTACT_EMAIL=you@example.com`. saLiksi sends it to OpenAlex and CrossRef with each request, and they give faster, more reliable service to requests that include an email. Search works without it.
+
 ### Run it
 
 ```bash

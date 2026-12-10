@@ -37,6 +37,7 @@ export default function CitationsPanel({
   useEffect(() => {
     if (!notebookId) return;
     try {
+      // The "dunong_" prefix is kept on purpose so existing citation lists still load.
       const raw = localStorage.getItem(`dunong_cited_${notebookId}`);
       if (raw) setCitedIds(JSON.parse(raw));
     } catch { /* ignore */ }

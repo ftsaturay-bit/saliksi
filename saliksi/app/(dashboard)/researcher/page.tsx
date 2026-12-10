@@ -14,6 +14,9 @@ import { useDevMode } from "@/lib/devModeContext";
 import FolderPickerPopup from "@/components/FolderPickerPopup";
 import { useEscapeKey } from "@/lib/useEscapeKey";
 
+// Remembers the current search while this tab is open (cleared when the tab closes).
+const SEARCH_SESSION_KEY = "saliksi_search";
+
 interface Article {
   id: string;
   title: string;
@@ -47,7 +50,7 @@ type FilterOption = "all" | "local" | "open_access";
 
 function saveSession(data: object) {
   if (typeof window === "undefined") return;
-  sessionStorage.setItem("dunong_search", JSON.stringify(data));
+  sessionStorage.setItem(SEARCH_SESSION_KEY, JSON.stringify(data));
 }
 
 
@@ -72,7 +75,7 @@ export default function ResearchDashboard() {
   const [query, setQuery] = useState(() => {
     if (typeof window === "undefined") return "";
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).query || "" : "";
     } catch { return ""; }
   });
@@ -84,35 +87,35 @@ export default function ResearchDashboard() {
   const [resultsMode, setResultsMode] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? !!JSON.parse(raw).resultsMode : false;
     } catch { return false; }
   });
   const [localOnly, setLocalOnly] = useState(() => {
     if (typeof window === "undefined") return true;
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).localOnly !== false : true;
     } catch { return true; }
   });
   const [articles, setArticles] = useState<Article[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).articles || [] : [];
     } catch { return []; }
   });
   const [page, setPage] = useState(() => {
     if (typeof window === "undefined") return 1;
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).page || 1 : 1;
     } catch { return 1; }
   });
   const [hasMore, setHasMore] = useState(() => {
     if (typeof window === "undefined") return true;
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).hasMore !== false : true;
     } catch { return true; }
   });
@@ -127,7 +130,7 @@ export default function ResearchDashboard() {
   const [domainFilter, setDomainFilter] = useState<string>(() => {
     if (typeof window === "undefined") return "all";
     try {
-      const raw = sessionStorage.getItem("dunong_search");
+      const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
       return raw ? JSON.parse(raw).domainFilter || "all" : "all";
     } catch { return "all"; }
   });
@@ -278,7 +281,7 @@ export default function ResearchDashboard() {
     setFilterBy("all");
     setSortBy("credibility");
     setDomainFilter("all");
-    sessionStorage.removeItem("dunong_search");
+    sessionStorage.removeItem(SEARCH_SESSION_KEY);
   };
 
   const toggleCard = async (article: Article) => {
@@ -762,11 +765,11 @@ export default function ResearchDashboard() {
                               setDomainFilter(opt.value); 
                               setShowFilterMenu(false); 
                               try {
-                                const raw = sessionStorage.getItem("dunong_search");
+                                const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
                                 if (raw) {
                                   const data = JSON.parse(raw);
                                   data.domainFilter = opt.value;
-                                  sessionStorage.setItem("dunong_search", JSON.stringify(data));
+                                  sessionStorage.setItem(SEARCH_SESSION_KEY, JSON.stringify(data));
                                 }
                               } catch {}
                             }}
@@ -1032,8 +1035,8 @@ export default function ResearchDashboard() {
                       setFilterBy("all");
                       setDomainFilter("all");
                       try {
-                        const raw = sessionStorage.getItem("dunong_search");
-                        if (raw) sessionStorage.setItem("dunong_search", JSON.stringify({ ...JSON.parse(raw), domainFilter: "all" }));
+                        const raw = sessionStorage.getItem(SEARCH_SESSION_KEY);
+                        if (raw) sessionStorage.setItem(SEARCH_SESSION_KEY, JSON.stringify({ ...JSON.parse(raw), domainFilter: "all" }));
                       } catch {}
                     }}
                     className="mt-3 text-sm text-[#521118] font-bold hover:underline"

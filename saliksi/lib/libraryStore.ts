@@ -63,6 +63,7 @@ export type Folder = {
   createdAt: number;
 };
 
+// Keeps its original "dunong" name on purpose: renaming it would hide data students already saved.
 const STORAGE_KEY = 'dunong_library_v2';
 
 export function getStoredFolders(): Folder[] {

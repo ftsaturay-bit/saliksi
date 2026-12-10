@@ -604,7 +604,7 @@ export default function CredibilityPage() {
             <div className="flex items-start gap-4 px-7 py-5 bg-white border-2 border-stone-200 rounded-[2rem] shadow-sm">
               <ShieldCheck size={20} className="text-rose-800 shrink-0 mt-0.5" />
               <div>
-                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">Dunong Recommendation</p>
+                <p className="text-[11px] uppercase tracking-widest font-black text-stone-500 mb-1">saLiksi Recommendation</p>
                 <p className="text-base font-bold text-stone-800">{result.recommendation}</p>
               </div>
             </div>

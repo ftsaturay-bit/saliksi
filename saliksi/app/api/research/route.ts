@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { scoreCredibility } from "@/lib/credibility";
+import { USER_AGENT, OPENALEX_MAILTO } from "@/lib/userAgent";
 
 // Reconstruct abstract from OpenAlex inverted index format
 function reconstructAbstract(invertedIndex: Record<string, number[]> | null): string {
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
 
     // --- OpenAlex (Primary) ---
     try {
-      let openAlexUrl = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=15&page=${page}&mailto=dunong@up.edu.ph`;
+      let openAlexUrl = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=15&page=${page}${OPENALEX_MAILTO}`;
       if (localSourcesOnly) openAlexUrl += `&filter=institutions.country_code:PH`;
 
       const oaRes = await fetch(openAlexUrl);
@@ -90,7 +91,7 @@ export async function POST(req: Request) {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
         const philjolRes = await fetch(philjolUrl, {
-          headers: { "User-Agent": "Dunong/1.0 (dunong@up.edu.ph)" },
+          headers: { "User-Agent": USER_AGENT },
           signal: controller.signal,
         }).finally(() => clearTimeout(timeout));
 
@@ -154,7 +155,7 @@ export async function POST(req: Request) {
       try {
         const ssUrl = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=10&offset=${(page - 1) * 10}&fields=title,authors,year,abstract,venue,externalIds,citationCount,isOpenAccess`;
         const ssRes = await fetch(ssUrl, {
-          headers: { "User-Agent": "Dunong/1.0 (dunong@up.edu.ph)" },
+          headers: { "User-Agent": USER_AGENT },
         });
 
         if (ssRes.ok) {

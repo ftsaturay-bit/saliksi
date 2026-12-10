@@ -5,6 +5,7 @@
 import type { Folder, Notebook, getStoredFolders, saveStoredFolders } from './libraryStore';
 import type { VaultSource, CitationFormat, Author } from './writer.types';
 
+// Keeps its original "dunong" name on purpose: renaming it would hide data students already saved.
 const STORAGE_KEY = 'dunong_library_v2';
 
 // ─── Low-level helpers ────────────────────────────────────────────────────────

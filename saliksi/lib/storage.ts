@@ -26,14 +26,15 @@ export type Folder = {
   articles: Article[]; // Vault sources
 };
 
+// Keeps its original "dunong" name on purpose: renaming it would hide data students already saved.
 const STORAGE_KEY = 'dunong_data';
 
-type DunongData = {
+type SaliksiData = {
   folders: Folder[];
   notebooks: Notebook[];
 };
 
-const defaultData: DunongData = {
+const defaultData: SaliksiData = {
   folders: [
     {
       id: 'thesis-ch-2',
@@ -58,7 +59,7 @@ const defaultData: DunongData = {
   notebooks: []
 };
 
-function getRawData(): DunongData {
+function getRawData(): SaliksiData {
   if (typeof window === 'undefined') return defaultData;
   const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) {
@@ -68,7 +69,7 @@ function getRawData(): DunongData {
   return JSON.parse(raw);
 }
 
-function saveRawData(data: DunongData) {
+function saveRawData(data: SaliksiData) {
   if (typeof window === 'undefined') return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }

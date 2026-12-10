@@ -154,13 +154,13 @@ function WriterPageInner() {
           </button>
         </div>
 
+        {/* saLiksi has no accounts, so instead of a user card, say where the writing lives. */}
         <div className="p-6 border-t border-[#2b090d]/5">
-          <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-full bg-stone-200" />
-             <div className="flex-1 overflow-hidden">
-               <p className="text-xs font-bold truncate text-[#2b090d]">Francis</p>
-               <p className="text-[11px] font-medium text-stone-500">Standard Access</p>
-             </div>
+          <div className="flex items-start gap-3">
+             <Shield size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#521118]" />
+             <p className="text-xs leading-relaxed text-stone-600">
+               Your drafts are saved in this browser only. Export a notebook from the editor to keep a copy.
+             </p>
           </div>
         </div>
       </aside>

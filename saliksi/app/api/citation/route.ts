@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { askGroqJSON } from "@/lib/groq";
+import { USER_AGENT } from "@/lib/userAgent";
 
 // ── CrossRef: best for DOIs ─────────────────────────────────────────────────
 async function fetchCrossRef(doi: string) {
@@ -7,7 +8,7 @@ async function fetchCrossRef(doi: string) {
     const clean = doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
     const res = await fetch(
       "https://api.crossref.org/works/" + encodeURIComponent(clean),
-      { headers: { "User-Agent": "Dunong/1.0 (mailto:dunong@hackfest.ph)" } }
+      { headers: { "User-Agent": USER_AGENT } }
     );
     if (!res.ok) return null;
     const { message: w } = await res.json();
@@ -43,7 +44,7 @@ async function fetchSemanticScholar(query: string) {
       const r = await fetch(
         "https://api.semanticscholar.org/graph/v1/paper/DOI:" + encodeURIComponent(doi) +
         "?fields=title,authors,year,journal,externalIds,publicationDate,venue",
-        { headers: { "User-Agent": "Dunong/1.0" } }
+        { headers: { "User-Agent": USER_AGENT } }
       );
       if (r.ok) {
         const d = await r.json();
@@ -63,7 +64,7 @@ async function fetchSemanticScholar(query: string) {
     const r2 = await fetch(
       "https://api.semanticscholar.org/graph/v1/paper/search?query=" + encodeURIComponent(searchQuery) +
       "&limit=1&fields=title,authors,year,journal,venue,externalIds",
-      { headers: { "User-Agent": "Dunong/1.0" } }
+      { headers: { "User-Agent": USER_AGENT } }
     );
     if (!r2.ok) return null;
     const d2 = await r2.json();

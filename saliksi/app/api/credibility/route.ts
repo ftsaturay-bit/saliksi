@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { askGroqJSON } from "@/lib/groq";
 import { CREDIBILITY_QUALITATIVE_GUIDELINES, scoreCredibility } from "@/lib/credibility";
 
-const SYSTEM_PROMPT = `You are an academic credibility evaluator for Dunong, a Filipino research platform. 
+const SYSTEM_PROMPT = `You are an academic credibility evaluator for saLiksi, a Filipino research platform. 
 Your role is to analyze articles and assign credibility grades based on verifiable metadata.
 
 ${CREDIBILITY_QUALITATIVE_GUIDELINES}
