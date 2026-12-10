@@ -1,58 +1,62 @@
 'use client';
 
-import { useState, useEffect, Suspense, useMemo } from 'react';
+import { useState, useEffect, Suspense, useMemo, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import type { Folder, Notebook } from '@/lib/libraryStore';
+import type { Notebook } from '@/lib/libraryStore';
 import { useLibrary } from '@/lib/libraryContext';
-import { deleteNotebook, formatDate, countWords } from '@/lib/writerStorage';
-import { 
-  Plus, 
-  Search, 
-  Folder as FolderIcon, 
+import { formatDate } from '@/lib/writerStorage';
+import {
+  Plus,
+  Search,
+  Folder as FolderIcon,
   FolderOpen,
-  ChevronRight, 
-  FileText, 
-  Trash2, 
-  Shield, 
+  FileText,
+  Trash2,
+  Shield,
   ArrowRight,
-  PlusCircle,
   BookOpen,
-  Mic,
-  Sparkles,
-  Zap,
-  Clock,
-  ChevronDown,
-  X,
   Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import WriterEditor from './WriterEditor';
 import { useEscapeKey } from "@/lib/useEscapeKey";
+import { useDialogFocus } from "@/lib/useDialogFocus";
+import UndoToast, { useUndoToast } from "@/components/ui/UndoToast";
 
 type View = 'select' | 'editor';
 
 function WriterPageInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { folders, addNotebook, removeNotebook, addFolder, activeFolderId, setActiveFolderId } = useLibrary();
+  const { folders, addNotebook, removeNotebook, restoreNotebook, addFolder, activeFolderId, setActiveFolderId } = useLibrary();
 
-  const [view, setView] = useState<View>('select');
-  const [activeNotebookId, setActiveNotebookId] = useState<string | null>(null);
+  // Start in the editor when the link names a notebook, so the studio doesn't flash first.
+  const linked = Boolean(searchParams.get('folderId') && searchParams.get('notebookId'));
+  const [view, setView] = useState<View>(linked ? 'editor' : 'select');
+  const [activeNotebookId, setActiveNotebookId] = useState<string | null>(linked ? searchParams.get('notebookId') : null);
   const [search, setSearch] = useState('');
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  useEscapeKey(isCreateModalOpen, () => setIsCreateModalOpen(false));
-  const [newNotebookName, setNewNotebookName] = useState('New Chapter');
+  // One name dialog for both new notebooks and new collections.
+  const [dialog, setDialog] = useState<null | 'notebook' | 'collection'>(null);
+  const [nameDraft, setNameDraft] = useState('');
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEscapeKey(dialog !== null, () => setDialog(null));
+  useDialogFocus(dialogRef, dialog !== null);
+  const { toast, show: showToast, dismiss: dismissToast } = useUndoToast();
 
-  // Handle deep-link
-  useEffect(() => {
-    const fid = searchParams.get('folderId');
-    const nid = searchParams.get('notebookId');
+  // Handle deep links, including a new link while the Writer is already open.
+  const fid = searchParams.get('folderId');
+  const nid = searchParams.get('notebookId');
+  const [seenLink, setSeenLink] = useState(`${fid}|${nid}`);
+  if (seenLink !== `${fid}|${nid}`) {
+    setSeenLink(`${fid}|${nid}`);
     if (fid && nid) {
-      setActiveFolderId(fid);
       setActiveNotebookId(nid);
       setView('editor');
     }
-  }, [searchParams, setActiveFolderId]);
+  }
+  useEffect(() => {
+    if (fid && nid) setActiveFolderId(fid);
+  }, [fid, nid, setActiveFolderId]);
 
   const openNotebook = (nb: Notebook, folderId: string) => {
     setActiveNotebookId(nb.id);
@@ -60,29 +64,32 @@ function WriterPageInner() {
     setView('editor');
   };
 
-  const handleCreateNotebook = (folderId: string) => {
-    if (!folderId) return;
-    setNewNotebookName('New Chapter');
-    setIsCreateModalOpen(true);
+  const openDialog = (kind: 'notebook' | 'collection') => {
+    setNameDraft('');
+    setDialog(kind);
   };
 
-  const submitCreateNotebook = () => {
-    if (!activeFolderId || !newNotebookName.trim()) return;
-    const id = addNotebook(activeFolderId, newNotebookName.trim());
+  const submitDialog = () => {
+    const name = nameDraft.trim();
+    if (!name) return;
+    if (dialog === 'collection') {
+      const id = addFolder(name);
+      setActiveFolderId(id);
+      setDialog(null);
+      return;
+    }
+    if (!activeFolderId) return;
+    const id = addNotebook(activeFolderId, name);
     setActiveNotebookId(id);
     setView('editor');
-    setIsCreateModalOpen(false);
-    setNewNotebookName('New Chapter');
+    setDialog(null);
   };
 
-  const handleDelete = (e: React.MouseEvent, folderId: string, nbId: string) => {
-    e.stopPropagation();
-    if (!confirm("Permanently delete this notebook and everything written in it?\n\nThis can't be undone.")) return;
-    removeNotebook(folderId, nbId);
-    if (activeNotebookId === nbId) {
-      setView('select');
-      setActiveNotebookId(null);
-    }
+  const handleDelete = (folderId: string, nb: Notebook) => {
+    const folder = folders.find((f) => f.id === folderId);
+    const index = folder?.notebooks.findIndex((n) => n.id === nb.id) ?? 0;
+    removeNotebook(folderId, nb.id);
+    showToast(`Deleted “${nb.name}”`, () => restoreNotebook(folderId, nb, index));
   };
 
   const activeFolder = folders.find((f) => f.id === activeFolderId) ?? null;
@@ -100,11 +107,15 @@ function WriterPageInner() {
     return [...nbs].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   }, [activeFolder, search]);
 
+  // A deep link is still resolving its folder: show nothing for that moment rather than the studio.
+  if (view === 'editor' && !activeNotebook && linked && activeFolderId !== searchParams.get('folderId')) return null;
+
   if (view === 'editor' && activeNotebook && activeFolder) {
     return (
       <WriterEditor
-        notebook={activeNotebook as any}
-        folder={activeFolder as any}
+        key={activeNotebook.id}
+        notebook={activeNotebook}
+        folder={activeFolder}
         onBack={() => { setView('select'); setActiveNotebookId(null); router.replace('/writer'); }}
       />
     );
@@ -139,18 +150,19 @@ function WriterPageInner() {
                 </div>
                 <div className="flex-1 text-left overflow-hidden">
                   <p className="text-sm font-bold truncate">{f.name}</p>
-                  <p className={`text-[11px] font-medium opacity-60 ${activeFolderId === f.id ? 'text-white' : 'text-[#521118]'}`}>{f.notebooks.length} Notebooks</p>
+                  <p className={`text-[11px] font-medium opacity-60 ${activeFolderId === f.id ? 'text-white' : 'text-[#521118]'}`}>{f.notebooks.length} {f.notebooks.length === 1 ? "notebook" : "notebooks"}</p>
                 </div>
               </button>
             ))}
           </div>
           
-          <button 
-            onClick={() => { const n = window.prompt("Folder name:"); if(n) addFolder(n); }}
-            className="w-full flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-[#521118]/10 text-[#521118]/70 hover:border-[#521118]/30 hover:text-[#521118]/70 transition"
+          <button
+            type="button"
+            onClick={() => openDialog('collection')}
+            className="w-full flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-[#521118]/15 text-[#521118]/80 hover:border-[#521118]/35 hover:text-[#521118] transition"
           >
-            <Plus size={20} />
-            <span className="text-xs font-black uppercase tracking-widest">New Collection</span>
+            <Plus size={20} aria-hidden="true" />
+            <span className="text-sm font-bold">New collection</span>
           </button>
         </div>
 
@@ -186,44 +198,30 @@ function WriterPageInner() {
               </button>
             ))}
             <button
-              onClick={() => { const n = window.prompt("Collection name:"); if (n) addFolder(n); }}
+              onClick={() => openDialog('collection')}
               className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full text-sm font-bold border-2 border-dashed border-[#521118]/25 text-[#521118]"
             >
               <Plus size={16} aria-hidden="true" /> New collection
             </button>
           </nav>
           
-          <header className="mb-10 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
+          <header className="mb-10 md:mb-14">
             <div>
               <h1 className="page-title">
                 {activeFolder ? activeFolder.name : "Writer's Desk"}
               </h1>
               <p className="text-lg md:text-xl text-[#521118]/70 mt-3 md:mt-4 font-medium italic">
-                {activeFolder ? `Organizing thoughts for ${activeFolder.name}` : "What are we creating today?"}
+                {activeFolder
+                  ? `${currentFolderNbCount} ${currentFolderNbCount === 1 ? 'notebook' : 'notebooks'}, one for each chapter or paper`
+                  : "What are we creating today?"}
               </p>
             </div>
 
-            <div className="flex gap-4">
-               {activeFolder && (
-                 <div className="bg-white border border-[#2b090d]/5 px-6 py-4 rounded-[2rem] shadow-sm flex items-center gap-4">
-                   <div className="bg-amber-50 text-amber-600 p-2.5 rounded-xl">
-                     <Clock size={20} />
-                   </div>
-                   <div>
-                     <p className="text-2xl font-black text-[#2b090d] leading-none">{currentFolderNbCount}</p>
-                     <p className="text-[11px] font-black text-stone-500 uppercase tracking-widest mt-1">Notebooks</p>
-                   </div>
-                 </div>
-               )}
-            </div>
           </header>
 
           {!activeFolder ? (
             <div className="flex items-center justify-center min-h-[400px]">
                <div className="text-center space-y-6">
-                 <div className="w-24 h-24 bg-white rounded-[2.5rem] shadow-xl flex items-center justify-center mx-auto text-[#521118]/70 rotate-3">
-                    <BookOpen size={48} />
-                 </div>
                  <div className="space-y-2">
                    <h2 className="text-2xl font-bold text-[#2b090d] font-serif">Welcome to your studio</h2>
                    <p className="text-stone-500 max-w-xs mx-auto text-sm leading-relaxed">Pick a collection to start drafting. Collections hold your notebooks, one for each chapter or paper.</p>
@@ -240,30 +238,44 @@ function WriterPageInner() {
                      onChange={(e) => setSearch(e.target.value)}
                      placeholder="Search notebooks..."
                      aria-label="Search notebooks"
-                     className="pl-12 pr-6 py-4 bg-white border border-[#2b090d]/10 rounded-2xl w-full sm:w-64 md:w-80 outline-none focus:ring-4 focus:ring-[#521118]/5 transition-all font-bold text-sm text-[#2b090d] shadow-sm"
+                     className="pl-12 pr-6 py-4 bg-white border border-[#2b090d]/10 rounded-2xl w-full sm:w-64 md:w-80 outline-none focus:ring-4 focus:ring-[#521118]/5 transition-all font-semibold text-sm text-[#2b090d] placeholder:text-[#2b090d]/65 shadow-sm"
                    />
                 </div>
                 <button 
-                  onClick={() => handleCreateNotebook(activeFolder.id)}
-                  className="bg-[#521118] text-white px-8 py-4 rounded-3xl font-black uppercase tracking-widest text-[11px] hover:bg-[#2b090d] transition shadow-xl shadow-[#521118]/20 flex items-center justify-center gap-2 group"
+                  type="button"
+                  onClick={() => openDialog('notebook')}
+                  className="bg-[#521118] text-white px-6 py-3.5 rounded-2xl font-semibold text-sm hover:bg-[#2b090d] transition shadow-lg shadow-[#521118]/15 flex items-center justify-center gap-2"
                 >
-                  <Plus size={18} className="group-hover:rotate-90 transition-transform" /> Start New Draft
+                  <Plus size={18} aria-hidden="true" /> New notebook
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-8">
                 <AnimatePresence mode="popLayout">
                   {filteredNotebooks.map(nb => (
                     <StudioNotebookCard 
                       key={nb.id} 
                       notebook={nb} 
                       onOpen={() => openNotebook(nb, activeFolder.id)}
-                      onDelete={(e) => handleDelete(e, activeFolder.id, nb.id)}
+                      onDelete={() => handleDelete(activeFolder.id, nb)}
                     />
                   ))}
                   {filteredNotebooks.length === 0 && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full py-20 text-center rounded-[3rem] border-2 border-dashed border-[#521118]/10 bg-white/40">
-                      <p className="text-[#521118]/70 font-bold uppercase tracking-widest text-sm italic">Nothing found in this collection.</p>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full py-16 px-6 text-center rounded-[2rem] border-2 border-dashed border-[#521118]/15 bg-white/40">
+                      {search.trim() ? (
+                        <>
+                          <p className="font-serif text-xl font-bold text-[#2b090d]">No notebooks match “{search.trim()}”</p>
+                          <button type="button" onClick={() => setSearch('')} className="mt-4 text-sm font-semibold text-[#521118] underline underline-offset-4">Clear search</button>
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-serif text-xl font-bold text-[#2b090d]">No notebooks here yet</p>
+                          <p className="mt-2 text-sm text-stone-600">Start one for a chapter or paper. It&apos;s saved as you write.</p>
+                          <button type="button" onClick={() => openDialog('notebook')} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2b090d]">
+                            <Plus size={16} aria-hidden="true" /> New notebook
+                          </button>
+                        </>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -274,137 +286,123 @@ function WriterPageInner() {
         </div>
       </main>
 
-      {/* ── New Notebook Modal ── */}
+      {/* ── Name dialog (new notebook / new collection) ── */}
       <AnimatePresence>
-        {isCreateModalOpen && (
-          <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }} 
-              onClick={() => setIsCreateModalOpen(false)}
-              className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm" 
+        {dialog && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDialog(null)}
+              className="absolute inset-0 bg-stone-900/40 backdrop-blur-sm"
             />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }} 
-              animate={{ opacity: 1, scale: 1, y: 0 }} 
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative bg-[#fcfaf7] w-full max-w-md rounded-[2.5rem] shadow-2xl border border-[#2b090d]/10 overflow-hidden"
+            <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="name-dialog-title"
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-md rounded-[2rem] border border-[#2b090d]/10 bg-[#fcfaf7] p-8 shadow-2xl"
             >
-              <div className="p-10">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="bg-[#521118]/10 text-[#521118] p-3 rounded-2xl">
-                    <PlusCircle size={28} />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-black text-[#2b090d] font-serif tracking-tight">New Notebook</h3>
-                    <p className="text-stone-500 text-xs font-medium uppercase tracking-widest">Collection: {activeFolder?.name}</p>
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-[#521118]/70 ml-1">Notebook Name</label>
-                    <input 
-                      autoFocus
-                      value={newNotebookName}
-                      onChange={(e) => setNewNotebookName(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Enter' && submitCreateNotebook()}
-                      className="w-full bg-white border border-[#2b090d]/5 px-6 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-[#521118]/5 transition-all font-bold text-[#2b090d]"
-                      placeholder="e.g. Thesis Draft 01"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-10 flex gap-4">
-                  <button 
-                    onClick={() => setIsCreateModalOpen(false)}
-                    className="flex-1 py-4 text-sm font-black uppercase tracking-widest text-stone-500 hover:text-stone-600 transition"
-                  >
+              <h2 id="name-dialog-title" className="font-serif text-2xl font-bold text-[#2b090d]">
+                {dialog === 'collection' ? 'New collection' : 'New notebook'}
+              </h2>
+              <p className="mt-1 text-sm text-stone-600">
+                {dialog === 'collection' ? 'A collection holds the notebooks for one paper or thesis.' : `In ${activeFolder?.name}`}
+              </p>
+              <form onSubmit={(e) => { e.preventDefault(); submitDialog(); }} className="mt-6">
+                <label htmlFor="name-dialog-input" className="text-sm font-semibold text-[#2b090d]">Name</label>
+                <input
+                  id="name-dialog-input"
+                  data-autofocus
+                  value={nameDraft}
+                  onChange={(e) => setNameDraft(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#2b090d]/15 bg-white px-4 py-3 font-semibold text-[#2b090d] outline-none transition focus:border-[#521118]/40 focus:ring-4 focus:ring-[#521118]/5"
+                  placeholder={dialog === 'collection' ? 'e.g. Thesis: student mental health' : 'e.g. Chapter 2 draft'}
+                />
+                <div className="mt-8 flex justify-end gap-3">
+                  <button type="button" onClick={() => setDialog(null)} className="rounded-xl px-5 py-3 text-sm font-semibold text-stone-600 hover:bg-stone-100">
                     Cancel
                   </button>
-                  <button 
-                    onClick={submitCreateNotebook}
-                    className="flex-[2] bg-[#521118] text-white py-4 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-[#521118]/20 hover:bg-[#2b090d] transition flex items-center justify-center gap-2"
-                  >
-                    <Check size={16} /> Create Draft
+                  <button type="submit" disabled={!nameDraft.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#521118] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2b090d] disabled:opacity-40">
+                    <Check size={16} aria-hidden="true" /> {dialog === 'collection' ? 'Create collection' : 'Create and open'}
                   </button>
                 </div>
-              </div>
+              </form>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+      <UndoToast toast={toast} onDismiss={dismissToast} />
     </div>
   );
 }
 
-function StudioNotebookCard({ notebook, onOpen, onDelete }: { notebook: Notebook; onOpen: () => void; onDelete: (e: React.MouseEvent) => void }) {
+function StudioNotebookCard({ notebook, onOpen, onDelete }: { notebook: Notebook; onOpen: () => void; onDelete: () => void }) {
   const words = notebook.wordCount || 0;
-  
+
+  // The card is one big button to open the notebook; Delete sits beside it, not inside it.
   return (
-    <motion.button
+    <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      whileHover={{ y: -8 }}
-      onClick={onOpen}
-      className="relative flex flex-col items-start w-full group text-left outline-none"
+      whileHover={{ y: -6 }}
+      className="group relative w-full"
     >
-      {/* Physical Notebook Aesthetic */}
-      <div className="w-full aspect-[4/5] bg-white rounded-l-md rounded-r-[2.5rem] shadow-lg border border-[#2b090d]/5 overflow-hidden transition-all group-hover:shadow-2xl group-hover:border-[#521118]/20 flex flex-col relative">
-        
-        {/* Spine Detail */}
-        <div className="absolute left-0 top-0 bottom-0 w-4 bg-[#521118]/10 border-r border-black/5" />
-        <div className="absolute left-1 top-4 flex flex-col gap-4 opacity-40">
-           {[...Array(6)].map((_, i) => <div key={i} className="w-2 h-0.5 bg-[#521118] rounded-full" />)}
+      <div className="relative flex min-h-[19rem] w-full flex-col overflow-hidden rounded-l-md rounded-r-[2rem] border border-[#2b090d]/5 bg-white shadow-lg transition-all group-hover:border-[#521118]/20 group-hover:shadow-2xl group-focus-within:border-[#521118]/30">
+        {/* Spine */}
+        <div aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-4 border-r border-black/5 bg-[#521118]/10" />
+        <div aria-hidden="true" className="absolute left-1 top-4 flex flex-col gap-4 opacity-40">
+          {[...Array(6)].map((_, i) => <div key={i} className="h-0.5 w-2 rounded-full bg-[#521118]" />)}
         </div>
 
-        <div className="p-10 pl-12 flex-1 flex flex-col">
-          <div className="flex justify-between items-start mb-6">
-            <div className="w-12 h-12 bg-[#521118]/5 rounded-2xl flex items-center justify-center text-[#521118]/70 group-hover:bg-[#521118]/10 group-hover:text-[#521118] transition-colors">
+        <div className="flex flex-1 flex-col p-8 pl-11">
+          <div className="mb-5 flex h-12 items-start">
+            <div aria-hidden="true" className="flex size-12 items-center justify-center rounded-2xl bg-[#521118]/5 text-[#521118]/70 transition-colors group-hover:bg-[#521118]/10 group-hover:text-[#521118]">
               <FileText size={20} />
             </div>
-            <button 
-              onClick={(e) => { e.stopPropagation(); onDelete(e); }}
-              className="p-2 opacity-0 group-hover:opacity-100 hover:bg-rose-50 hover:text-rose-500 rounded-xl transition text-stone-500"
-            >
-              <Trash2 size={16} />
-            </button>
           </div>
 
-          <h3 className="text-2xl font-black text-[#2b090d] font-serif leading-tight mb-4 group-hover:text-[#521118] transition-colors">
-             {notebook.name}
-          </h3>
+          <h2 className="mb-4 font-serif text-2xl font-bold leading-tight text-[#2b090d] transition-colors group-hover:text-[#521118]">
+            <button type="button" onClick={onOpen} className="text-left outline-none after:absolute after:inset-0 after:rounded-l-md after:rounded-r-[2rem] after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-[#521118]/40">
+              {notebook.name}
+            </button>
+          </h2>
 
-          <div className="mt-auto space-y-4">
-             <div className="flex items-center gap-3">
-                <div className="h-1 flex-1 bg-stone-100 rounded-full overflow-hidden">
-                   <motion.div 
-                     initial={{ width: 0 }} 
-                     animate={{ width: `${Math.min(100, (words / 1000) * 100)}%` }} 
-                     className="h-full bg-emerald-500" 
-                   />
-                </div>
-                <span className="text-[11px] font-black text-stone-500 uppercase tracking-widest">{words} WDS</span>
-             </div>
-             
-             <div className="flex items-center justify-between text-[11px] font-black text-stone-500 uppercase tracking-[0.2em]">
-                <span>{formatDate(notebook.updatedAt)}</span>
-                <span className="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-lg">{notebook.citationFormat || 'APA'}</span>
-             </div>
+          <div className="mt-auto space-y-3">
+            <div className="flex items-center gap-3">
+              <div aria-hidden="true" className="h-1 flex-1 overflow-hidden rounded-full bg-stone-100">
+                <div className="h-full rounded-full bg-[#521118]/60" style={{ width: `${Math.min(100, (words / 1000) * 100)}%` }} />
+              </div>
+              <span className="text-xs font-semibold text-stone-600">{words.toLocaleString()} {words === 1 ? 'word' : 'words'}</span>
+            </div>
+            <div className="flex items-center justify-between text-xs font-semibold text-stone-600">
+              <span>Edited {formatDate(notebook.updatedAt)}</span>
+              <span className="rounded-md bg-[#521118]/[0.06] px-2 py-0.5 text-[#521118]">{notebook.citationFormat || 'APA'}</span>
+            </div>
+            <p aria-hidden="true" className="flex items-center gap-1.5 text-xs font-semibold text-[#521118] opacity-0 transition-opacity group-hover:opacity-100">
+              Continue writing <ArrowRight size={14} />
+            </p>
           </div>
         </div>
-
-        {/* Gloss Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
 
-      <div className="mt-4 ml-12 flex items-center gap-2 text-[#521118] font-black text-[11px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
-         Continue Draft <ArrowRight size={14} />
-      </div>
-    </motion.button>
+      <button
+        type="button"
+        onClick={onDelete}
+        aria-label={`Delete “${notebook.name}”`}
+        title="Delete notebook"
+        className="absolute right-5 top-7 z-10 grid size-10 place-items-center rounded-xl text-stone-500 opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+      >
+        <Trash2 size={16} aria-hidden="true" />
+      </button>
+    </motion.div>
   );
 }
 

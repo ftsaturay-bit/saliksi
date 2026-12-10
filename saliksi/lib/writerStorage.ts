@@ -2,8 +2,8 @@
 // NOTE: This now reads/writes from the SAME key as libraryStore (dunong_library_v2)
 // so Library and Writer share one unified data store.
 
-import type { Folder, Notebook, getStoredFolders, saveStoredFolders } from './libraryStore';
-import type { VaultSource, CitationFormat, Author } from './writer.types';
+import type { Folder, Notebook, SavedArticle } from './libraryStore';
+import type { VaultSource, Author } from './writer.types';
 
 // Keeps its original "dunong" name on purpose: renaming it would hide data students already saved.
 const STORAGE_KEY = 'dunong_library_v2';
@@ -98,55 +98,39 @@ function ensureAuthors(authors: any): Author[] {
   return [{ firstName: parts[0], lastName: parts.slice(1).join(" ") }];
 }
 
+function articleToSource(article: SavedArticle, addedAt?: number | string): VaultSource {
+  return {
+    id: article.id,
+    title: article.title,
+    authors: ensureAuthors(article.authors),
+    year: article.year,
+    journal: article.journal,
+    abstract: article.abstract,
+    url: article.url,
+    addedAt: new Date(addedAt ?? article.savedAt ?? Date.now()).toISOString(),
+  };
+}
+
 /**
- * Returns vault sources for a folder, resolving linked articles + notebooks
- * into a VaultSource shape that the Copilot API understands.
+ * The folder's Vault, resolved into sources the Co-pilot can cite.
+ * Only what the student ticked into the Vault counts: when it is empty the
+ * Co-pilot answers from general knowledge, as the Library tells them.
  */
 export function getVaultSources(folderId: string): VaultSource[] {
   const folder = getFolderById(folderId);
   if (!folder) return [];
 
   const sources: VaultSource[] = [];
-
-  // 1. Add all direct articles in the folder
-  for (const article of folder.articles ?? []) {
-    sources.push({
-      id: article.id,
-      title: article.title,
-      authors: ensureAuthors(article.authors),
-      year: article.year,
-      journal: article.journal,
-      abstract: article.abstract,
-      url: article.url,
-      addedAt: new Date(article.savedAt ?? Date.now()).toISOString(),
-    });
-  }
-
-  // 2. Add vault items (notebooks, uploaded files, and linked articles from OTHER folders if any)
   for (const vf of folder.vault ?? []) {
-    if (vf.type === 'article' && vf.linkedArticleId && vf.linkedFolderId && vf.linkedFolderId !== folderId) {
-      // Resolve linked article from another folder
-      const linkedFolder = getFolderById(vf.linkedFolderId);
+    const linkedFolder = vf.linkedFolderId ? getFolderById(vf.linkedFolderId) : null;
+    if (vf.type === 'article' && vf.linkedArticleId) {
       const article = linkedFolder?.articles.find((a) => a.id === vf.linkedArticleId);
-      if (article) {
-        sources.push({
-          id: article.id,
-          title: article.title,
-          authors: ensureAuthors(article.authors),
-          year: article.year,
-          journal: article.journal,
-          abstract: article.abstract,
-          url: article.url,
-          addedAt: new Date(vf.addedAt ?? Date.now()).toISOString(),
-        });
-      }
-    } else if (vf.type === 'notebook' && vf.linkedNotebookId && vf.linkedFolderId) {
-      // Resolve linked notebook
-      const linkedFolder = getFolderById(vf.linkedFolderId);
+      if (article) sources.push(articleToSource(article, vf.addedAt));
+    } else if (vf.type === 'notebook' && vf.linkedNotebookId) {
       const nb = linkedFolder?.notebooks.find((n) => n.id === vf.linkedNotebookId);
       if (nb) {
-        // Strip HTML tags for plain text content
-        const plainContent = nb.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const html = nb.pages?.length ? nb.pages.map((p) => p.content).join(' ') : nb.content ?? '';
+        const plainContent = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         sources.push({
           id: nb.id,
           title: nb.name,
@@ -157,7 +141,6 @@ export function getVaultSources(folderId: string): VaultSource[] {
         });
       }
     } else if (vf.dataUrl) {
-      // Uploaded file — use name as title, no full content extraction here
       sources.push({
         id: vf.id,
         title: vf.name,
@@ -168,8 +151,20 @@ export function getVaultSources(folderId: string): VaultSource[] {
       });
     }
   }
-
   return sources;
+}
+
+/**
+ * Everything the student can cite by hand from this folder: the Vault first,
+ * then the folder's other saved articles.
+ */
+export function getCitableSources(folderId: string): VaultSource[] {
+  const folder = getFolderById(folderId);
+  if (!folder) return [];
+  const vault = getVaultSources(folderId);
+  const seen = new Set(vault.map((s) => s.id));
+  const rest = (folder.articles ?? []).filter((a) => !seen.has(a.id)).map((a) => articleToSource(a));
+  return [...vault, ...rest];
 }
 
 // ─── Utilities ────────────────────────────────────────────────────────────────

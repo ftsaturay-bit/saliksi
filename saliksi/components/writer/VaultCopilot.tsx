@@ -2,6 +2,11 @@
 
 import { useState, useRef, useEffect } from 'react';
 import type { VaultSource, CitationFormat, CopilotMessage } from '@/lib/writer.types';
+import { parseEdit } from './editorDom';
+import { ArrowUp, Globe, Lock, RotateCcw, Check } from 'lucide-react';
+
+/** What happened when an edit was placed: where the Co-pilot asked, or at the end because its target wasn't found. */
+export type ApplyResult = 'placed' | 'appended' | 'failed';
 
 interface Props {
   vaultSources: VaultSource[];
@@ -9,14 +14,16 @@ interface Props {
   citationFormat: CitationFormat;
   selectedText: string;
   getDocumentText?: () => string;
-  onApplyEdit: (text: string) => void;
+  onApplyEdit: (text: string) => ApplyResult;
   onInsertCitation: (citation: string) => void;
 }
+
+type Message = CopilotMessage & { label?: string; applied?: ApplyResult; prompt?: string };
 
 const QUICK_ACTIONS = [
   { label: 'Find a supporting source', prompt: 'Find a vault source that supports the selected claim or sentence.' },
   { label: 'Add an inline citation', prompt: 'Add an inline citation for the selected text using the most relevant vault source.' },
-  { label: 'Rephrase this paragraph', prompt: 'Rephrase the selected paragraph to improve clarity. Preserve meaning and pin citations.' },
+  { label: 'Rephrase this paragraph', prompt: 'Rephrase the selected paragraph to improve clarity. Preserve meaning and keep its citations.' },
   { label: 'Expand this section', prompt: 'Expand the selected section using evidence from the vault sources.' },
   { label: 'Check claim for support', prompt: 'Check whether the selected claim is supported or contradicted by vault sources.' },
   { label: 'Summarize this section', prompt: 'Summarize the selected section concisely with source attribution.' },
@@ -31,29 +38,30 @@ export default function VaultCopilot({
   onApplyEdit,
   onInsertCitation,
 }: Props) {
-  const [messages, setMessages] = useState<CopilotMessage[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [useVault, setUseVault] = useState(true);
+  const [vaultOnly, setVaultOnly] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const hasVault = vaultSources.length > 0;
+  const locked = hasVault && vaultOnly;
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
 
-  const send = async (text?: string) => {
+  const send = async (text?: string, label?: string) => {
     const msg = (text ?? input).trim();
     if (!msg || loading) return;
-    setInput('');
+    if (!text) setInput('');
 
-    const userMsg: CopilotMessage = { role: 'user', content: msg, timestamp: Date.now() };
+    const userMsg: Message = { role: 'user', content: msg, label, timestamp: Date.now() };
     setMessages((p) => [...p, userMsg]);
     setLoading(true);
 
     try {
-      const history = messages.map((m) => ({ role: m.role, content: m.content }));
-
+      const history = messages.filter((m) => !m.isError).map((m) => ({ role: m.role, content: m.content }));
       const res = await fetch('/api/writer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -61,232 +69,231 @@ export default function VaultCopilot({
           message: selectedText ? `[Selected text]: "${selectedText}"\n\n${msg}` : msg,
           history,
           context: {
-            vaultSources: useVault ? vaultSources : [],
+            vaultSources: locked ? vaultSources : [],
             folderName,
             citationFormat,
-            documentContent: getDocumentText ? getDocumentText() : "",
+            documentContent: getDocumentText ? getDocumentText() : '',
           },
           action: 'chat',
         }),
       });
-
-      if (!res.ok) throw new Error(`Server error ${res.status}`);
+      if (!res.ok) throw new Error(String(res.status));
 
       const data = await res.json();
       const raw: string = data.response || '';
-
-      // Extract document edit and inline citation tags
-      const editMatch = raw.match(/<DOCUMENT_EDIT>([\s\S]*?)<\/DOCUMENT_EDIT>/);
-      const citationMatch = raw.match(/<INLINE_CITATION>([\s\S]*?)<\/INLINE_CITATION>/);
-      const documentEdit = editMatch?.[1]?.trim() ?? null;
-      const inlineCitation = citationMatch?.[1]?.trim() ?? null;
+      const documentEdit = raw.match(/<DOCUMENT_EDIT>([\s\S]*?)<\/DOCUMENT_EDIT>/)?.[1]?.trim() ?? null;
+      // A citation inside the edit travels with the edit; only a stand-alone one gets its own Insert button.
+      const outside = raw.replace(/<DOCUMENT_EDIT>[\s\S]*?<\/DOCUMENT_EDIT>/g, '');
+      const inlineCitation = outside.match(/<INLINE_CITATION>([\s\S]*?)<\/INLINE_CITATION>/)?.[1]?.trim() ?? null;
       const content = raw
         .replace(/<DOCUMENT_EDIT>[\s\S]*?<\/DOCUMENT_EDIT>/g, '')
         .replace(/<INLINE_CITATION>[\s\S]*?<\/INLINE_CITATION>/g, '')
         .trim();
 
-      setMessages((p) => [
-        ...p,
-        { role: 'assistant', content, documentEdit, inlineCitation, timestamp: Date.now() },
-      ]);
-    } catch (e: unknown) {
-      setMessages((p) => [
-        ...p,
-        {
-          role: 'assistant',
-          content: `⚠ ${e instanceof Error ? e.message : 'Unknown error'}`,
-          isError: true,
-          timestamp: Date.now(),
-        },
-      ]);
+      setMessages((p) => [...p, {
+        role: 'assistant',
+        content: content || (documentEdit ? 'Here’s a suggested edit. Review it below, then add it to your document.' : 'I don’t have anything to add for that.'),
+        documentEdit,
+        inlineCitation,
+        timestamp: Date.now(),
+      }]);
+    } catch {
+      setMessages((p) => [...p, {
+        role: 'assistant',
+        content: 'The Co-pilot couldn’t answer just now. Check your connection, then try again.',
+        isError: true,
+        prompt: msg,
+        label,
+        timestamp: Date.now(),
+      }]);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  const retry = (i: number) => {
+    const m = messages[i];
+    if (!m.prompt) return;
+    setMessages((p) => p.filter((_, j) => j !== i && j !== i - 1));
+    send(m.prompt, m.label);
   };
 
-  const timeStr = (ts: number) =>
-    new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const apply = (i: number) => {
+    const m = messages[i];
+    if (!m.documentEdit) return;
+    const result = onApplyEdit(m.documentEdit);
+    setMessages((p) => p.map((x, j) => (j === i ? { ...x, applied: result } : x)));
+  };
+
+  const timeStr = (ts: number) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
-    <div className="w-[320px] min-w-[320px] flex flex-col h-full bg-white/80 backdrop-blur-3xl border-l border-[#2b090d]/10 shadow-[-10px_0_30px_rgba(43,9,13,0.03)] overflow-hidden z-20">
-
-      {/* Header */}
-      <div className="px-5 py-5 border-b border-[#2b090d]/10 shrink-0 bg-white/50">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2">
-            <span className="text-[#521118] text-lg">✦</span>
-            <span className="text-[#2b090d] font-bold text-[16px] font-serif">
-              Vault Co-pilot
+    <div className="flex h-full flex-col">
+      {/* Mode */}
+      <div className="shrink-0 border-b border-[#2b090d]/10 px-4 py-3">
+        <div className="flex items-center gap-3">
+          <div className={`flex min-w-0 flex-1 items-center gap-2 text-[13px] font-semibold ${locked ? 'text-[#521118]' : 'text-[#2b090d]/75'}`}>
+            {locked ? <Lock size={14} aria-hidden="true" className="shrink-0" /> : <Globe size={14} aria-hidden="true" className="shrink-0" />}
+            <span className="truncate">
+              {locked ? `Cites only the ${vaultSources.length} Vault source${vaultSources.length === 1 ? '' : 's'}` : 'General knowledge'}
             </span>
           </div>
-          
-          <label className="flex items-center gap-2 cursor-pointer group" title="Toggle Vault Context" aria-label="Toggle Vault Context">
-            <div className={`relative w-[34px] h-[18px] rounded-full transition-colors ${useVault ? 'bg-[#521118]' : 'bg-[#e8e4df]'}`}>
-              <div className={`absolute top-[2px] left-[2px] w-[14px] h-[14px] bg-white rounded-full transition-transform ${useVault ? 'translate-x-[16px]' : 'translate-x-0'} shadow-sm`} />
-            </div>
-            <input
-              type="checkbox"
-              className="hidden"
-              checked={useVault}
-              onChange={(e) => setUseVault(e.target.checked)}
-            />
-          </label>
+          {hasVault && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={vaultOnly}
+              onClick={() => setVaultOnly((v) => !v)}
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg px-1.5 py-1 text-[12px] font-semibold text-[#2b090d]/75 hover:bg-[#2b090d]/5"
+            >
+              Vault only
+              <span aria-hidden="true" className={`relative h-[18px] w-[32px] rounded-full transition-colors ${vaultOnly ? 'bg-[#521118]' : 'bg-[#2b090d]/20'}`}>
+                <span className={`absolute left-[2px] top-[2px] size-[14px] rounded-full bg-white shadow-sm transition-transform ${vaultOnly ? 'translate-x-[14px]' : ''}`} />
+              </span>
+            </button>
+          )}
         </div>
-        
-        <div className={`flex items-center gap-2 rounded-xl px-3 py-2 transition-colors ${useVault ? 'bg-[#521118]/5 border border-[#521118]/10' : 'bg-gray-50 border border-gray-200'}`}>
-          <span className="text-[12px] opacity-70">{useVault ? '🔒' : '🌐'}</span>
-          <span className={`text-[12px] font-semibold leading-tight ${useVault ? 'text-[#521118]' : 'text-gray-500'}`}>
-            {useVault 
-              ? (folderName ? `Locked to "${folderName}"` : 'No folder selected')
-              : 'General AI Assistant'}
-          </span>
-        </div>
-        {useVault && vaultSources.length === 0 && (
-          <div className="mt-2 bg-[#521118]/5 border border-[#521118]/10 rounded-xl px-3 py-2 text-[11px] text-[#521118] font-medium">
-            ⚠ No vault sources. Save articles to this folder first.
-          </div>
+        {!hasVault && (
+          <p className="mt-2 text-[12px] leading-relaxed text-[#2b090d]/70">
+            This folder’s Vault is empty, so answers come from general knowledge. Add sources to the Vault in the Library to keep the Co-pilot to them.
+          </p>
         )}
         {selectedText && (
-          <div className="mt-2 bg-[#2b090d]/5 border border-[#2b090d]/10 rounded-xl px-3 py-2 text-[11px] text-[#2b090d]/70 truncate font-medium">
-            Selected: &ldquo;{selectedText.slice(0, 55)}{selectedText.length > 55 ? '…' : ''}&rdquo;
-          </div>
+          <p className="mt-2 truncate rounded-lg bg-[#2b090d]/5 px-2.5 py-1.5 text-[12px] text-[#2b090d]/75">
+            Selected: “{selectedText.slice(0, 70)}{selectedText.length > 70 ? '…' : ''}”
+          </p>
         )}
       </div>
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+      {/* Conversation */}
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
         {messages.length === 0 && (
-          <div className="py-2 px-1 text-center mt-4">
-            <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 ${useVault ? 'bg-[#521118]/5' : 'bg-[#e8e4df]/50'}`}>
-               <span className={`text-xl ${useVault ? 'text-[#521118]' : 'text-gray-500'}`}>{useVault ? '✦' : '🌐'}</span>
-            </div>
-            <p className="text-[#2b090d] font-black text-sm mb-2 font-serif">
-              Your intelligent writing partner.
+          <div className="px-1 pt-2">
+            <p className="font-serif text-[16px] font-bold text-[#2b090d]">Ask about your draft</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#2b090d]/70">
+              {locked
+                ? <>Answers and edits use only the sources in the <strong className="font-semibold text-[#521118]">{folderName}</strong> Vault. Select text in your draft first to work on just that part.</>
+                : <>Select text in your draft first to work on just that part. Edits appear in the document for you to accept or reject.</>}
             </p>
-            <p className="text-[#2b090d]/60 text-xs leading-relaxed max-w-[240px] mx-auto">
-              {useVault ? (
-                <>
-                  I am strictly locked to your Vault. I will only reference and cite sources from{' '}
-                  <strong className="text-[#521118] font-bold">&ldquo;{folderName || 'this folder'}&rdquo;</strong>.
-                </>
-              ) : (
-                <>
-                  I am acting as a <strong className="text-gray-600 font-bold">General AI Assistant</strong>. I will use my broad knowledge to help you brainstorm, edit, and write.
-                </>
-              )}
-            </p>
-            {useVault && vaultSources.length > 0 && (
-              <p className="text-[#521118]/70 text-[11px] mt-3 font-bold bg-[#521118]/5 inline-block px-3 py-1 rounded-full">
-                {vaultSources.length} source{vaultSources.length !== 1 ? 's' : ''} available
-              </p>
-            )}
-          </div>
-        )}
-
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`rounded-2xl p-4 shadow-sm ${m.role === 'user' ? 'bg-[#521118] text-white ml-6 rounded-tr-sm' : 'bg-white border border-[#2b090d]/10 mr-6 rounded-tl-sm'}`}
-          >
-            {m.role === 'assistant' && (
-              <div className="flex items-center gap-1.5 mb-2">
-                <span className="text-[#521118] text-[11px]">✦</span>
-                <span className="text-[#521118] text-[11px] font-bold uppercase tracking-widest">
-                  Co-pilot
-                </span>
-              </div>
-            )}
-            <p className={`text-[13px] leading-relaxed whitespace-pre-wrap ${m.role === 'user' ? 'text-white/95' : 'text-[#2b090d]/80'}`}>{m.content}</p>
-
-            {m.documentEdit && (
-              <button
-                onClick={() => onApplyEdit(m.documentEdit!)}
-                className="group relative w-full mt-3 py-3 bg-[#521118]/5 text-[#521118] border border-[#521118]/10 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#521118] hover:text-white transition-all duration-300 shadow-sm overflow-hidden active:scale-95"
-              >
-                <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                <span className="group-hover:-translate-y-0.5 inline-block transition-transform mr-1.5">✎</span> Apply Edit to Document
-              </button>
-            )}
-            {m.inlineCitation && (
-              <button
-                onClick={() => onInsertCitation(m.inlineCitation!)}
-                className="w-full mt-2 py-2 border border-[#2b090d]/20 text-[#2b090d]/70 text-[12px] font-bold rounded-xl hover:bg-[#2b090d]/5 hover:text-[#2b090d] transition-all"
-              >
-                ↳ Insert Citation
-              </button>
-            )}
-            <p className={`text-[11px] mt-2 text-right ${m.role === 'user' ? 'text-white/50' : 'text-[#2b090d]/65'}`}>{timeStr(m.timestamp)}</p>
-          </div>
-        ))}
-
-        {loading && (
-          <div className="bg-white border border-[#2b090d]/10 mr-6 rounded-2xl rounded-tl-sm p-4 shadow-sm">
-            <div className="flex items-center gap-1.5 mb-2.5">
-              <span className="text-[#521118] text-[11px]">✦</span>
-              <span className="text-[#521118] text-[11px] font-bold uppercase tracking-widest">Co-pilot</span>
-            </div>
-            <div className="flex gap-1.5 items-center pl-1">
-              {[0, 200, 400].map((delay) => (
-                <span
-                  key={delay}
-                  className="w-1.5 h-1.5 rounded-full bg-[#521118]/60 animate-bounce"
-                  style={{ animationDelay: `${delay}ms` }}
-                />
+            <p className="mb-2 mt-5 text-[12px] font-semibold text-[#2b090d]/65">Try</p>
+            <div className="flex flex-col gap-1.5">
+              {QUICK_ACTIONS.map((a) => (
+                <button
+                  key={a.label}
+                  type="button"
+                  onClick={() => send(a.prompt, a.label)}
+                  className="rounded-xl border border-[#2b090d]/10 bg-white px-3 py-2 text-left text-[13px] font-medium text-[#2b090d]/80 transition-colors hover:border-[#521118]/30 hover:text-[#521118]"
+                >
+                  {a.label}
+                </button>
               ))}
             </div>
           </div>
         )}
 
+        {messages.map((m, i) => {
+          const edit = m.documentEdit ? parseEdit(m.documentEdit) : null;
+          return (
+            <div
+              key={i}
+              className={`rounded-2xl p-3.5 ${m.role === 'user' ? 'ml-8 rounded-tr-sm bg-[#521118] text-white' : `mr-4 rounded-tl-sm border bg-white ${m.isError ? 'border-red-200' : 'border-[#2b090d]/10'}`}`}
+            >
+              {m.role === 'assistant' && <p className="mb-1.5 text-[12px] font-semibold text-[#521118]">Co-pilot</p>}
+              <p className={`whitespace-pre-wrap text-[13px] leading-relaxed ${m.role === 'user' ? 'text-white' : m.isError ? 'text-red-800' : 'text-[#2b090d]/85'}`}>
+                {m.role === 'user' ? (m.label ?? m.content) : m.content}
+              </p>
+
+              {m.isError && m.prompt && (
+                <button type="button" onClick={() => retry(i)} className="mt-2 inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#2b090d]/15 px-3 text-[12px] font-semibold text-[#2b090d]/80 hover:bg-[#2b090d]/5">
+                  <RotateCcw size={13} aria-hidden="true" /> Try again
+                </button>
+              )}
+
+              {edit && edit.newText && (
+                <div className="mt-3 overflow-hidden rounded-xl border border-[#2b090d]/10">
+                  {edit.replaceText && (
+                    <div className="border-b border-[#2b090d]/10 bg-[#2b090d]/[0.03] px-3 py-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#2b090d]/60">Replaces</p>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-[#2b090d]/65 line-through decoration-[#2b090d]/30">{edit.replaceText}</p>
+                    </div>
+                  )}
+                  <div className="px-3 py-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#521118]/80">{edit.replaceText ? 'With' : 'Adds'}</p>
+                    <p className="mt-0.5 whitespace-pre-wrap text-[13px] leading-relaxed text-[#2b090d]">{edit.newText}</p>
+                  </div>
+                  <div className="border-t border-[#2b090d]/10 bg-[#fdfcfa] p-2">
+                    {m.applied && m.applied !== 'failed' ? (
+                      <p className="flex items-start gap-1.5 px-1 text-[12px] leading-relaxed text-[#2b090d]/75">
+                        <Check size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[#521118]" />
+                        {m.applied === 'placed'
+                          ? 'Added to your document as a suggestion. Accept or reject it there.'
+                          : 'Couldn’t find the passage it refers to, so it was added at the end of this section as a suggestion.'}
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => apply(i)}
+                        className="h-9 w-full rounded-lg bg-[#521118] text-[13px] font-semibold text-white hover:bg-[#2b090d]"
+                      >
+                        {m.applied === 'failed' ? 'Try adding it again' : 'Add to document for review'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {m.inlineCitation && (
+                <button
+                  type="button"
+                  onClick={() => onInsertCitation(m.inlineCitation!)}
+                  className="mt-2 h-9 w-full rounded-lg border border-[#2b090d]/15 text-[13px] font-semibold text-[#2b090d]/80 hover:bg-[#2b090d]/5"
+                >
+                  Insert {m.inlineCitation} at cursor
+                </button>
+              )}
+              <p className={`mt-1.5 text-right text-[11px] ${m.role === 'user' ? 'text-white/70' : 'text-[#2b090d]/55'}`}>{timeStr(m.timestamp)}</p>
+            </div>
+          );
+        })}
+
+        {loading && (
+          <div className="mr-4 rounded-2xl rounded-tl-sm border border-[#2b090d]/10 bg-white p-3.5">
+            <p className="mb-2 text-[12px] font-semibold text-[#521118]">Co-pilot</p>
+            <div className="flex items-center gap-1.5 pl-0.5" role="status" aria-label="Co-pilot is writing">
+              {[0, 200, 400].map((delay) => (
+                <span key={delay} className="size-1.5 animate-pulse rounded-full bg-[#521118]/60" style={{ animationDelay: `${delay}ms` }} />
+              ))}
+            </div>
+          </div>
+        )}
         <div ref={bottomRef} />
       </div>
 
-      {/* Quick Actions */}
-      {messages.length === 0 && (
-        <div className="px-4 pb-2 shrink-0">
-          <p className="text-[11px] text-[#2b090d]/65 font-bold uppercase tracking-widest mb-2 px-1">Quick actions</p>
-          <div className="flex flex-col gap-1.5">
-            {QUICK_ACTIONS.map((a) => (
-              <button
-                key={a.label}
-                onClick={() => send(a.prompt)}
-                className="text-left px-3 py-2 bg-white border border-[#2b090d]/10 rounded-xl text-[#2b090d]/70 text-[12px] font-semibold hover:border-[#521118]/30 hover:text-[#521118] hover:shadow-sm transition-all"
-              >
-                {a.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Input */}
-      <div className="p-4 bg-white/50 border-t border-[#2b090d]/10 shrink-0">
-        <div className="flex gap-2 items-end bg-white border border-[#2b090d]/15 rounded-2xl p-1.5 shadow-sm focus-within:border-[#521118]/40 focus-within:shadow-md transition-all">
+      <div className="shrink-0 border-t border-[#2b090d]/10 p-3">
+        <div className="flex items-end gap-2 rounded-2xl border border-[#2b090d]/15 bg-white p-1.5 transition-colors focus-within:border-[#521118]/45">
           <textarea
-            ref={textareaRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKey}
-            placeholder="Ask Co-pilot..."
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+            placeholder="Ask the Co-pilot…"
+            aria-label="Message the Co-pilot"
             rows={1}
             disabled={loading}
-            className="flex-1 bg-transparent text-[#2b090d] text-[13px] px-2 py-1.5 resize-none outline-none placeholder:text-[#2b090d]/65 min-h-[36px] max-h-[120px]"
-            style={{ fontFamily: 'inherit' }}
+            className="max-h-[120px] min-h-[36px] flex-1 resize-none bg-transparent px-2 py-1.5 text-[14px] text-[#2b090d] outline-none placeholder:text-[#2b090d]/60"
           />
           <button
+            type="button"
             onClick={() => send()}
             disabled={loading || !input.trim()}
-            className="group relative w-10 h-10 mb-0.5 mr-0.5 shrink-0 rounded-xl flex items-center justify-center font-bold text-base transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed bg-[#521118] text-white hover:bg-[#8B1A1A] shadow-lg shadow-[#521118]/20 overflow-hidden active:scale-95"
+            aria-label="Send"
+            className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#521118] text-white transition-colors hover:bg-[#2b090d] disabled:cursor-not-allowed disabled:opacity-35"
           >
-            <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-            <span className="relative z-10 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↑</span>
+            <ArrowUp size={17} aria-hidden="true" />
           </button>
         </div>
-        <p className="text-[11px] font-semibold text-[#2b090d]/65 text-center mt-2.5">
-          Locked to vault · Shift+Enter for newline
+        <p className="mt-2 text-center text-[12px] text-[#2b090d]/65">
+          {locked ? 'Vault sources only' : 'General knowledge'} · Shift+Enter for a new line
         </p>
       </div>
     </div>

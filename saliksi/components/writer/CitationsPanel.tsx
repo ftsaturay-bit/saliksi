@@ -1,294 +1,189 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { VaultSource, CitationFormat } from '@/lib/writer.types';
-import { generateInlineCitation, generateBibliographyEntry } from '@/lib/groqService';
+import { generateInlineCitation } from '@/lib/groqService';
+import { Check, Copy, Lock, RotateCcw } from 'lucide-react';
 
 interface Props {
-  isOpen: boolean;
-  onClose: () => void;
-  vaultSources: VaultSource[];
+  /** Everything citable from this folder: Vault sources first, then other saved articles. */
+  sources: VaultSource[];
+  vaultIds: string[];
+  /** Plain text of the document, used to show which sources are already cited. */
+  documentText: string;
   citationFormat: CitationFormat;
   onFormatChange: (f: CitationFormat) => void;
-  onInsertInlineCitation: (citation: string, sourceId: string) => void;
-  onInsertBibliography: (text: string, format: CitationFormat) => void;
-  apiKey: string;
-  notebookId: string;
+  onInsertInlineCitation: (citation: string) => void;
+  onInsertBibliography: (entries: string[]) => void;
 }
 
 const FORMATS: CitationFormat[] = ['APA', 'MLA', 'Chicago'];
 
+const firstAuthor = (s: VaultSource) => {
+  const a = Array.isArray(s.authors) ? s.authors[0] : null;
+  if (!a) return 'Unknown author';
+  if (typeof a === 'object') return a.lastName || a.firstName || 'Unknown author';
+  return String(a).split(',')[0]?.trim() || 'Unknown author';
+};
+
 export default function CitationsPanel({
-  isOpen,
-  onClose,
-  vaultSources,
+  sources,
+  vaultIds,
+  documentText,
   citationFormat,
   onFormatChange,
   onInsertInlineCitation,
   onInsertBibliography,
-  apiKey,
-  notebookId,
 }: Props) {
-  const [tab, setTab] = useState<'sources' | 'bibliography'>('sources');
   const [bibliography, setBibliography] = useState<string[]>([]);
   const [generating, setGenerating] = useState(false);
-  const [citedIds, setCitedIds] = useState<string[]>([]);
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (!notebookId) return;
-    try {
-      // The "dunong_" prefix is kept on purpose so existing citation lists still load.
-      const raw = localStorage.getItem(`dunong_cited_${notebookId}`);
-      if (raw) setCitedIds(JSON.parse(raw));
-    } catch { /* ignore */ }
-  }, [notebookId]);
+  // A source counts as cited when its in-text citation is in the document, so Undo keeps this honest.
+  const text = documentText.replace(/\s+/g, ' ');
+  const isCited = (s: VaultSource) => text.includes(generateInlineCitation(s, citationFormat).replace(/\s+/g, ' '));
+  const cited = sources.filter(isCited);
 
-  useEffect(() => {
-    if (!notebookId) return;
-    localStorage.setItem(`dunong_cited_${notebookId}`, JSON.stringify(citedIds));
-  }, [citedIds, notebookId]);
-
-  if (!isOpen) return null;
-
-  const handleCite = (source: VaultSource) => {
-    const citation = generateInlineCitation(source, citationFormat);
-    const id = source.id || source.title;
-    onInsertInlineCitation(citation, id);
-    if (!citedIds.includes(id)) setCitedIds((p) => [...p, id]);
-  };
-
-  const handleGenerateBibliography = async () => {
+  const generate = async () => {
+    const list = cited.length ? cited : sources;
+    if (!list.length) return;
     setGenerating(true);
+    setError('');
     try {
-      const toProcess =
-        citedIds.length > 0
-          ? vaultSources.filter((s) => citedIds.includes(s.id || s.title))
-          : vaultSources;
-
-      if (toProcess.length === 0) {
-        alert("No sources available to generate bibliography from.");
-        return;
-      }
-
-      const res = await fetch("/api/bibliography", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sources: toProcess, format: citationFormat })
+      const res = await fetch('/api/bibliography', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sources: list, format: citationFormat }),
       });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "Failed to generate bibliography");
-      }
-
+      if (!res.ok) throw new Error();
       const data = await res.json();
-      setBibliography(data.entries.filter(Boolean));
-      setTab('bibliography');
-    } catch (e: unknown) {
-      alert('Error: ' + (e instanceof Error ? e.message : 'Unknown error'));
+      setBibliography((data.entries as string[]).filter(Boolean));
+      setCopied(false);
+    } catch {
+      setError('Couldn’t build the reference list just now. Check your connection, then try again.');
     } finally {
       setGenerating(false);
     }
   };
 
-  const handleInsertBibliography = () => {
-    if (bibliography.length === 0) return;
-    onInsertBibliography(bibliography.join('\n\n'), citationFormat);
-  };
-
-  const firstAuthor = (s: VaultSource) => {
-    const a = Array.isArray(s.authors) ? s.authors[0] : null;
-    if (!a) return 'Unknown';
-    // If it's already an Author object (has firstName/lastName)
-    if (typeof a === 'object' && ('lastName' in a || 'firstName' in a)) {
-      return a.lastName || a.firstName || 'Unknown';
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(bibliography.join('\n\n'));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setError('Couldn’t copy. Select the references and copy them by hand.');
     }
-    // Fallback for any lingering string authors (though they should be objects now)
-    return String(a).split(',')[0]?.trim() ?? 'Unknown';
   };
 
   return (
-    /* Full-height overlay panel pinned to the right side of the editor */
-    <div className="fixed inset-y-0 right-0 w-80 z-50 flex flex-col bg-[#FEFCF8] border-l border-[#E8DFD0] shadow-2xl">
-
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-[#E8DFD0] bg-white shrink-0">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">📚</span>
-          <span className="font-bold text-[#1A0A00] text-[15px] font-serif">
-            Citations
-          </span>
-        </div>
-        <button
-          onClick={onClose}
-          className="text-gray-400 hover:text-gray-600 text-sm px-1 rounded transition-colors"
-        >
-          ✕
-        </button>
-      </div>
-
-      {/* Format Selector */}
-      <div className="px-5 py-3 border-b border-[#E8DFD0] bg-white shrink-0">
-        <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Format</p>
-        <div className="flex gap-2">
-          {FORMATS.map((fmt) => (
+    <div className="flex h-full flex-col">
+      <div className="shrink-0 border-b border-[#2b090d]/10 px-4 py-3">
+        <div role="radiogroup" aria-label="Citation style" className="inline-flex rounded-lg bg-[#2b090d]/5 p-0.5">
+          {FORMATS.map((f) => (
             <button
-              key={fmt}
-              onClick={() => onFormatChange(fmt)}
-              className={`px-3 py-1 rounded-md text-xs font-bold border transition-all ${
-                citationFormat === fmt
-                  ? 'bg-[#8B1A1A] border-[#8B1A1A] text-white'
-                  : 'border-[#D0C4B8] text-gray-500 bg-transparent hover:border-[#8B1A1A]'
-              }`}
+              key={f}
+              type="button"
+              role="radio"
+              aria-checked={citationFormat === f}
+              onClick={() => { onFormatChange(f); setBibliography([]); }}
+              className={`h-8 rounded-md px-3 text-[12px] font-semibold transition-colors ${citationFormat === f ? 'bg-white text-[#521118] shadow-sm' : 'text-[#2b090d]/70 hover:text-[#2b090d]'}`}
             >
-              {fmt}
+              {f}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex border-b border-[#E8DFD0] bg-white shrink-0">
-        {(['sources', 'bibliography'] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`flex-1 py-2.5 text-xs font-semibold capitalize transition-all border-b-2 ${
-              tab === t
-                ? 'text-[#8B1A1A] border-[#8B1A1A]'
-                : 'text-gray-400 border-transparent hover:text-gray-600'
-            }`}
-          >
-            {t === 'sources' ? `Articles (${vaultSources.length})` : 'Bibliography'}
-          </button>
-        ))}
-      </div>
-
-      {/* Content */}
       <div className="flex-1 overflow-y-auto p-4">
-        {/* Sources Tab */}
-        {tab === 'sources' && (
+        {sources.length === 0 ? (
+          <div className="px-2 pt-8 text-center">
+            <p className="font-serif text-[16px] font-bold text-[#2b090d]">No sources in this folder yet</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#2b090d]/70">
+              Save articles to this folder from Search, or add them to its Vault in the Library, to cite them here.
+            </p>
+          </div>
+        ) : (
           <>
-            {vaultSources.length === 0 ? (
-              <div className="text-center pt-10 px-4">
-                <p className="text-sm font-semibold text-gray-600 mb-2">No vault sources</p>
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  Save articles to this folder&apos;s vault from the Library to cite them here.
-                </p>
-              </div>
-            ) : (
-              <>
-                <p className="text-[11px] text-gray-400 mb-3">
-                  Click <strong>Cite</strong> to insert an in-text citation at the cursor.
-                </p>
-                <div className="flex flex-col gap-2 mb-4">
-                  {vaultSources.map((source) => {
-                    const id = source.id || source.title;
-                    const isCited = citedIds.includes(id);
-                    return (
-                      <div
-                        key={id}
-                        className={`p-3 rounded-lg border transition-colors ${
-                          isCited
-                            ? 'border-[#8B1A1A] bg-[#FFF8F6]'
-                            : 'border-[#E8DFD0] bg-white'
-                        }`}
+            <p className="mb-3 text-[12px] leading-relaxed text-[#2b090d]/70">
+              Place your cursor in the draft, then choose <strong className="font-semibold">Cite</strong> to add an in-text citation there.
+            </p>
+            <ul className="flex flex-col gap-2">
+              {sources.map((s) => {
+                const done = isCited(s);
+                const inVault = vaultIds.includes(s.id);
+                return (
+                  <li key={s.id || s.title} className={`rounded-xl border bg-white p-3 ${done ? 'border-[#521118]/30' : 'border-[#2b090d]/10'}`}>
+                    <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-[#2b090d]">{s.title || 'Untitled'}</p>
+                    <p className="mt-1 text-[12px] text-[#2b090d]/70">
+                      {firstAuthor(s)} · {s.year || 'n.d.'}{s.journal ? ` · ${s.journal}` : ''}
+                    </p>
+                    <div className="mt-2 flex items-center gap-2">
+                      {inVault && (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#521118]/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-[#521118]">
+                          <Lock size={11} aria-hidden="true" /> Vault
+                        </span>
+                      )}
+                      {done && (
+                        <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#521118]">
+                          <Check size={13} aria-hidden="true" /> Cited
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onInsertInlineCitation(generateInlineCitation(s, citationFormat))}
+                        aria-label={`Cite “${s.title}”`}
+                        className="ml-auto h-8 rounded-lg bg-[#521118] px-3 text-[12px] font-semibold text-white hover:bg-[#2b090d]"
                       >
-                        <p className="text-xs font-semibold text-[#1A0A00] leading-snug mb-1 line-clamp-2">
-                          {source.title ?? 'Untitled'}
-                        </p>
-                        <p className="text-[11px] text-gray-400">
-                          {firstAuthor(source)} · {source.year ?? 'n.d.'}
-                        </p>
-                        {source.journal && (
-                          <p className="text-[11px] text-gray-300 italic mt-0.5 truncate">
-                            {source.journal}
-                          </p>
-                        )}
-                        <div className="flex items-center justify-between mt-2">
-                          {isCited && (
-                            <span className="text-[11px] text-[#8B1A1A] font-semibold">✓ Cited</span>
-                          )}
-                          <button
-                            onClick={() => handleCite(source)}
-                            className="ml-auto px-2.5 py-1 bg-[#8B1A1A] text-white text-[11px] font-semibold rounded-md hover:bg-[#6B1212] transition-colors"
-                          >
-                            Cite
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-                <button
-                  onClick={handleGenerateBibliography}
-                  disabled={generating}
-                  className="group relative w-full py-3.5 bg-[#1A0A00] text-[#e8e4df] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#2D1500] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-stone-900/10 overflow-hidden active:scale-95"
-                >
-                  <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                  {generating ? '⏳ Generating…' : `📄 Generate ${citationFormat} Bibliography`}
-                </button>
-              </>
-            )}
-          </>
-        )}
-
-        {/* Bibliography Tab */}
-        {tab === 'bibliography' && (
-          <>
-            {bibliography.length === 0 ? (
-              <div className="text-center pt-10 px-4">
-                <p className="text-sm font-semibold text-gray-600 mb-2">No bibliography yet</p>
-                <p className="text-xs text-gray-400 leading-relaxed mb-4">
-                  Cite sources then generate your bibliography from the Sources tab.
-                </p>
-                <button
-                  onClick={handleGenerateBibliography}
-                  disabled={generating || vaultSources.length === 0}
-                  className="w-full py-2.5 bg-[#1A0A00] text-white text-sm font-semibold rounded-lg hover:bg-[#2D1500] transition-colors disabled:opacity-50"
-                >
-                  {generating ? '⏳ Generating…' : 'Generate Bibliography'}
-                </button>
-              </div>
-            ) : (
-              <>
-                <p className="text-[11px] text-gray-400 mb-3">
-                  {bibliography.length} reference{bibliography.length !== 1 ? 's' : ''} · {citationFormat}
-                </p>
-                <div className="flex flex-col gap-2 mb-4">
-                  {bibliography.map((entry, i) => (
-                    <div key={i} className="p-3 bg-white border border-[#E8DFD0] rounded-lg">
-                      <p className="text-xs text-gray-700 leading-relaxed">{entry}</p>
+                        Cite
+                      </button>
                     </div>
-                  ))}
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={handleInsertBibliography}
-                    className="group relative flex-1 py-3 bg-[#8B1A1A] text-[#e8e4df] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#6B1212] transition-all duration-300 shadow-xl shadow-rose-900/10 overflow-hidden active:scale-95"
-                  >
-                    <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-[-20deg] group-hover:translate-x-[200%] transition-transform duration-700" />
-                    ↳ Insert
-                  </button>
-                  <button
-                    onClick={() => {
-                      navigator.clipboard.writeText(bibliography.join('\n\n'));
-                      alert('Bibliography copied to clipboard!');
-                    }}
-                    className="flex-1 py-2.5 bg-stone-100 text-[#1A0A00] border border-stone-200 text-xs font-semibold rounded-lg hover:bg-stone-200 transition-colors"
-                  >
-                    ⎘ Copy
-                  </button>
-                  <button
-                    onClick={handleGenerateBibliography}
-                    disabled={generating}
-                    className="px-3 py-2.5 border border-[#D0C4B8] text-gray-500 text-xs font-semibold rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
-                  >
-                    {generating ? '⏳' : '↻'}
-                  </button>
-                </div>
-              </>
-            )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <section aria-labelledby="refs-heading" className="mt-6 border-t border-[#2b090d]/10 pt-4">
+              <h3 id="refs-heading" className="font-serif text-[15px] font-bold text-[#2b090d]">Reference list</h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#2b090d]/70">
+                {cited.length
+                  ? `Built from the ${cited.length} source${cited.length === 1 ? '' : 's'} cited in your draft, in ${citationFormat}.`
+                  : `Nothing cited yet, so it will list every source above, in ${citationFormat}.`}
+              </p>
+
+              {error && <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-[12px] text-red-800">{error}</p>}
+
+              {bibliography.length === 0 ? (
+                <button
+                  type="button"
+                  onClick={generate}
+                  disabled={generating}
+                  className="mt-3 h-10 w-full rounded-xl border border-[#521118]/25 text-[13px] font-semibold text-[#521118] hover:bg-[#521118]/5 disabled:opacity-50"
+                >
+                  {generating ? 'Building reference list…' : 'Build reference list'}
+                </button>
+              ) : (
+                <>
+                  <ol className="mt-3 flex flex-col gap-2">
+                    {bibliography.map((entry, i) => (
+                      <li key={i} className="rounded-lg bg-white px-3 py-2 pl-7 -indent-4 text-[12px] leading-relaxed text-[#2b090d]/85 ring-1 ring-[#2b090d]/10">{entry}</li>
+                    ))}
+                  </ol>
+                  <div className="mt-3 flex gap-2">
+                    <button type="button" onClick={() => onInsertBibliography(bibliography)} className="h-9 flex-1 rounded-lg bg-[#521118] text-[13px] font-semibold text-white hover:bg-[#2b090d]">
+                      Insert at cursor
+                    </button>
+                    <button type="button" onClick={copy} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2b090d]/15 px-3 text-[13px] font-semibold text-[#2b090d]/80 hover:bg-[#2b090d]/5">
+                      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />} {copied ? 'Copied' : 'Copy'}
+                    </button>
+                    <button type="button" onClick={generate} disabled={generating} aria-label="Rebuild reference list" title="Rebuild" className="grid size-9 place-items-center rounded-lg border border-[#2b090d]/15 text-[#2b090d]/75 hover:bg-[#2b090d]/5 disabled:opacity-50">
+                      <RotateCcw size={14} aria-hidden="true" />
+                    </button>
+                  </div>
+                </>
+              )}
+            </section>
           </>
         )}
       </div>

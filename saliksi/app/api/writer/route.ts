@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
   const citationRules = citationRulesMap[citationFormat] || "Format: (Author, Year).";
 
   const systemPrompt = vaultSources.length === 0
-    ? `You are DUNONG, a world-class AI research assistant. You are currently in GENERAL RESEARCH MODE.
+    ? `You are the saLiksi Co-pilot, an AI research assistant. You are currently in GENERAL RESEARCH MODE.
     
 Even without specific Vault context, your responses must remain academic and objective. You should reference established theories, major studies, and credible academic concepts.
 ${docContext}
@@ -65,7 +65,7 @@ OUTPUT RULES:
   <NEW_TEXT>the new text or paragraph you generated containing the correct inline citations</NEW_TEXT>
   </DOCUMENT_EDIT>
 - Be direct, helpful, and highly academic.`
-    : `You are the Vault Co-pilot for DUNONG, an AI research workspace for Filipino students.
+    : `You are the Vault Co-pilot for saLiksi, an AI research workspace for Filipino students.
 
 STRICT VAULT LOCK: You are ONLY permitted to reference the sources listed below confirmed in the "${folderName}" vault. 
 

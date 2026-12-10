@@ -40,6 +40,10 @@ export type Notebook = {
   wordCount?: number;
   citationFormat?: 'APA' | 'MLA' | 'Chicago';
   citedSourceIds?: string[];
+  // Writer page setup, saved with the notebook.
+  paperSize?: 'Letter' | 'Legal' | 'A4';
+  header?: string;
+  footer?: string;
 };
 
 export type VaultFile = {
