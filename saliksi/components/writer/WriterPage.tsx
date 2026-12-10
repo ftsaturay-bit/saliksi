@@ -75,7 +75,7 @@ function WriterPageInner() {
 
   const handleDelete = (e: React.MouseEvent, folderId: string, nbId: string) => {
     e.stopPropagation();
-    if (!confirm('Archive this notebook?')) return;
+    if (!confirm("Permanently delete this notebook and everything written in it?\n\nThis can't be undone.")) return;
     removeNotebook(folderId, nbId);
     if (activeNotebookId === nbId) {
       setView('select');

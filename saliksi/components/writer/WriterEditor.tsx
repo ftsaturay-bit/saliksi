@@ -858,8 +858,11 @@ export default function WriterEditor({ notebook, folder, onBack }: Props) {
                   {docName}
                 </span>
               )}
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#2b090d]/40">
-                {formatLastSaved(savedTs)}
+              <span
+                className="text-[10px] font-bold uppercase tracking-widest text-[#2b090d]/60"
+                title="Your writing is saved in this browser only. Clearing your browser data or switching devices loses it. Use Export to keep a copy."
+              >
+                {formatLastSaved(savedTs)} · This device only
               </span>
             </div>
           </div>

@@ -66,6 +66,9 @@ export default function DefendersPage() {
   const [pdfText, setPdfText] = useState("");
   const [pdfName, setPdfName] = useState("");
   const [isExtracting, setIsExtracting] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  // Set when a question or a grade fails, so the battle never freezes silently.
+  const [battleError, setBattleError] = useState<{ kind: "question" | "answer"; message: string } | null>(null);
 
   const [sizzle, setSizzle] = useState(0);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -82,17 +85,28 @@ export default function DefendersPage() {
 
   /* ── file handling (unchanged) ── */
   const handleFileExtraction = async (file: File) => {
-    if (file.type !== "application/pdf") return;
-    setPdfName(file.name); setIsExtracting(true);
+    setUploadError(null);
+    if (file.type !== "application/pdf") { setUploadError(`"${file.name}" isn't a PDF. Save your paper as a PDF and upload that.`); return; }
+    if (file.size > 10 * 1024 * 1024) { setUploadError(`"${file.name}" is over 10 MB. Try a smaller PDF, or pick a notebook instead.`); return; }
+    setPdfName(file.name); setPdfText(""); setIsExtracting(true);
     setSelectedNotebook({ folderId: "", notebookId: "" });
     const fd = new FormData(); fd.append("file", file);
-    try { const r = await fetch("/api/extract-pdf", { method: "POST", body: fd }); const d = await r.json(); if (d.text) setPdfText(d.text); } catch (e) { console.error(e); } finally { setIsExtracting(false); }
+    try {
+      const r = await fetch("/api/extract-pdf", { method: "POST", body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.text) setPdfText(d.text);
+      else { setPdfName(""); setUploadError("We couldn't read any text from that PDF. If it's a scanned document, try a PDF with selectable text."); }
+    } catch (e) {
+      console.error(e); setPdfName("");
+      setUploadError("Uploading failed. Check your internet connection and try again.");
+    } finally { setIsExtracting(false); }
   };
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; if (f) handleFileExtraction(f); };
 
   /* ── AI: ask & evaluate (unchanged logic) ── */
   const askNextQuestion = async (paperText?: string, currentMessages?: Message[]) => {
     setIsTyping(true);
+    setBattleError(null);
     const text = paperText || pdfText || "";
     const hist = currentMessages || messages;
     const keys = Object.keys(PANELISTS) as PanelistId[];
@@ -102,21 +116,28 @@ export default function DefendersPage() {
     try {
       const histStr = hist.map(m => m.role === "system" ? `[System]: ${m.content}` : m.role === "panelist" ? `[${PANELISTS[m.panelistId!]?.role}]: ${m.content}` : `[Student]: ${m.content}`).join("\n\n");
       const res = await fetch("/api/defenders/question", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, panelistRole: roleName, history: histStr }) });
-      const data = await res.json();
-      if (data.question) { setCurrentQuestion(data.question); setMessages(prev => [...prev, { id: `q-${Date.now()}`, role: "panelist", panelistId: rp, content: data.question }]); }
-    } catch { setMessages(prev => [...prev, { id: `err-${Date.now()}`, role: "panelist", panelistId: rp, content: "Connection lost… but defend yourself!" }]); } finally { setIsTyping(false); }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.question) throw new Error(data.error || "No question returned");
+      setCurrentQuestion(data.question); setMessages(prev => [...prev, { id: `q-${Date.now()}`, role: "panelist", panelistId: rp, content: data.question }]);
+    } catch (e) {
+      console.error(e);
+      setBattleError({ kind: "question", message: "The panel couldn't come up with the next question." });
+    } finally { setIsTyping(false); }
   };
 
   const handleSendAnswer = async () => {
     if (!inputValue.trim() || isTyping || gameState !== "playing") return;
     const ans = inputValue.trim(); setInputValue("");
-    setMessages(prev => [...prev, { id: `u-${Date.now()}`, role: "user", content: ans }]);
+    const pendingId = `u-${Date.now()}`;
+    setMessages(prev => [...prev, { id: pendingId, role: "user", content: ans }]);
+    setBattleError(null);
     setIsTyping(true);
     const last = messages[messages.length - 1];
     const pId = last.role === "panelist" ? last.panelistId! : "statistician";
     try {
       const res = await fetch("/api/defenders/evaluate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: pdfText, panelistRole: PANELISTS[pId].role, question: currentQuestion, answer: ans }) });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || "Grading failed");
       const heat = data.heatIncrease || 15;
       setSizzle(prev => Math.min(100, prev + heat));
       const reaction: Message = { id: `a-${Date.now()}`, role: "panelist", panelistId: pId, content: data.reaction || "…" };
@@ -126,7 +147,13 @@ export default function DefendersPage() {
       if (sizzle + heat >= 100) setGameState("gameover");
       else if (nq >= 5) setGameState("victory");
       else setTimeout(() => askNextQuestion(pdfText, newMsgs), 1500);
-    } catch { } finally { setIsTyping(false); }
+    } catch (e) {
+      // Take the answer back off the board and put it back in the box, so nothing is lost and it doesn't count.
+      console.error(e);
+      setMessages(prev => prev.filter(m => m.id !== pendingId));
+      setInputValue(ans);
+      setBattleError({ kind: "answer", message: "Your answer couldn't be graded, so it didn't count. It's back in the box. Press FIGHT to send it again." });
+    } finally { setIsTyping(false); }
   };
 
   const [showWeaponModal, setShowWeaponModal] = useState(false);
@@ -224,6 +251,9 @@ export default function DefendersPage() {
                   <p className="text-[10px] text-[#2b090d]/40 font-bold uppercase">Max 10 MB</p>
                 </div>
               </button>
+              {uploadError && (
+                <p role="alert" className="text-sm font-bold text-rose-700 border-[3px] border-rose-700 bg-rose-50 p-3">{uploadError}</p>
+              )}
 
               <button
                 onClick={startGame}
@@ -362,6 +392,19 @@ export default function DefendersPage() {
                   )}
                 </motion.div>
               ))}
+              {battleError && !isTyping && (
+                <div role="alert" className="bg-rose-50 border-[3px] border-rose-700 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <p className="flex-1 text-sm font-bold text-rose-900">{battleError.message}</p>
+                  {battleError.kind === "question" && (
+                    <button
+                      onClick={() => askNextQuestion(pdfText, messages)}
+                      className="bg-[#2b090d] text-white font-black uppercase tracking-widest px-4 py-2 border-[2px] border-black text-xs active:translate-y-1 transition"
+                    >
+                      Ask again
+                    </button>
+                  )}
+                </div>
+              )}
               {isTyping && (
                 <div className="bg-white border-[3px] border-[#2b090d] p-4 inline-flex gap-2 items-center">
                   {[0, 1, 2].map(i => <motion.div key={i} className="w-3 h-3 bg-[#2b090d]" animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: i * 0.15 }} />)}

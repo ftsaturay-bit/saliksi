@@ -3,7 +3,8 @@
 import {
   Search, Sparkles, Filter, ArrowRight, ArrowLeft, Globe,
   Eye, EyeOff, BookOpen, Quote, ExternalLink,
-  ChevronDown, ChevronUp, Bookmark, BookmarkCheck, X, FolderOpen, Check, Unlock, RefreshCw
+  ChevronDown, ChevronUp, Bookmark, BookmarkCheck, X, FolderOpen, Check, Unlock, RefreshCw,
+  AlertTriangle, SearchX
 } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -75,6 +76,9 @@ export default function ResearchDashboard() {
     } catch { return ""; }
   });
   const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  // The last search we ran, so "Try again" repeats exactly that request.
+  const lastSearchRef = useRef<{ query: string; local: boolean; page: number; current: Article[] } | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [resultsMode, setResultsMode] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -179,6 +183,8 @@ export default function ResearchDashboard() {
 
   const runSearch = useCallback(async (searchQuery: string, local: boolean, fetchPage = 1, currentArticles: Article[] = []) => { 
     if (!searchQuery.trim()) return;
+    lastSearchRef.current = { query: searchQuery, local, page: fetchPage, current: currentArticles };
+    setSearchError(null);
     
     if (fetchPage === 1) setIsSearching(true);
     else setLoadingMore(true);
@@ -207,7 +213,10 @@ export default function ResearchDashboard() {
         body: JSON.stringify({ query: searchQuery, localSourcesOnly: local, page: fetchPage }), 
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `Search failed (HTTP ${res.status})`);
+      }
       if (data.articles) {
         const hasNext = data.articles.length >= 10;
         setHasMore(hasNext);
@@ -222,6 +231,13 @@ export default function ResearchDashboard() {
     } catch (err) {
       console.error(err);
       addLog("⟩ Network error. Please try again.", groupId);
+      if (fetchPage === 1) {
+        setArticles([]);
+        setHasMore(false);
+        setSearchError("We couldn't reach the research databases. Check your internet connection, then try again.");
+      } else {
+        setSearchError("We couldn't load more results. Your current results are still here.");
+      }
     } finally {
       if (fetchPage === 1) {
         setTimeout(() => { setIsSearching(false); }, 1500);
@@ -254,6 +270,7 @@ export default function ResearchDashboard() {
     setResultsMode(false);
     setIsSearching(false);
     setArticles([]);
+    setSearchError(null);
     setQuery("");
     setExpandedCards({});
     setFilterBy("all");
@@ -799,7 +816,9 @@ export default function ResearchDashboard() {
                   </div>
                 </h2>
                 {isSearching && (
-                  <span className="text-sm font-bold text-[#521118]/40 animate-pulse pb-1">Re-searching...</span>
+                  <span role="status" className="text-sm font-bold text-[#521118]/70 animate-pulse pb-1">
+                    {articles.length > 0 ? "Updating results…" : `Searching ${localOnly ? "Philippine sources" : "OpenAlex, Semantic Scholar and PHILJOL"}…`}
+                  </span>
                 )}
               </div>
 
@@ -955,11 +974,52 @@ export default function ResearchDashboard() {
                 </div>
               )}
 
+              {searchError && !isSearching && !loadingMore && (
+                <div role="alert" className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-6 py-5 text-rose-900">
+                  <AlertTriangle size={22} className="shrink-0 text-rose-700" aria-hidden="true" />
+                  <p className="flex-1 text-sm font-semibold">{searchError}</p>
+                  <button
+                    onClick={() => {
+                      const last = lastSearchRef.current;
+                      if (last) runSearch(last.query, last.local, last.page, last.current);
+                    }}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#521118] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#2b090d] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#521118]"
+                  >
+                    <RefreshCw size={15} aria-hidden="true" /> Try again
+                  </button>
+                </div>
+              )}
+
+              {articles.length === 0 && !isSearching && !searchError && (
+                <div role="status" className="text-center py-16 text-[#521118]/70">
+                  <SearchX size={32} className="mx-auto mb-3 opacity-50" aria-hidden="true" />
+                  <p className="font-semibold text-[#2b090d]">No papers found for “{lastSearchRef.current?.query ?? query}”.</p>
+                  <p className="mt-1 text-sm">Try fewer or broader words, or check the spelling.</p>
+                  {localOnly && (
+                    <button onClick={handleLocalToggle} className="mt-4 text-sm text-[#521118] font-bold hover:underline">
+                      Search all sources, not just Philippine ones
+                    </button>
+                  )}
+                </div>
+              )}
+
               {displayedArticles.length === 0 && articles.length > 0 && (
-                <div className="text-center py-16 text-[#521118]/40">
-                  <Filter size={32} className="mx-auto mb-3 opacity-30" />
+                <div className="text-center py-16 text-[#521118]/70">
+                  <Filter size={32} className="mx-auto mb-3 opacity-50" aria-hidden="true" />
                   <p className="font-semibold">No results match your filter.</p>
-                  <button onClick={() => setFilterBy("all")} className="mt-3 text-sm text-[#521118] font-bold hover:underline">Clear filter</button>
+                  <button
+                    onClick={() => {
+                      setFilterBy("all");
+                      setDomainFilter("all");
+                      try {
+                        const raw = sessionStorage.getItem("dunong_search");
+                        if (raw) sessionStorage.setItem("dunong_search", JSON.stringify({ ...JSON.parse(raw), domainFilter: "all" }));
+                      } catch {}
+                    }}
+                    className="mt-3 text-sm text-[#521118] font-bold hover:underline"
+                  >
+                    Clear all filters
+                  </button>
                 </div>
               )}
             </motion.div>

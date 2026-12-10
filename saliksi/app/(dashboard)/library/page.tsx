@@ -645,6 +645,22 @@ export default function LibraryPage() {
     removeFromVault,
   } = useLibrary();
 
+  // Deleting a folder erases everything inside it, so say exactly what will be lost first.
+  const confirmDeleteFolder = (folder: { id: string; name: string; articles?: unknown[]; notebooks?: unknown[] }) => {
+    const a = folder.articles?.length ?? 0;
+    const n = folder.notebooks?.length ?? 0;
+    const contents = [
+      a > 0 ? `${a} saved article${a === 1 ? "" : "s"}` : null,
+      n > 0 ? `${n} notebook${n === 1 ? "" : "s"}` : null,
+    ].filter(Boolean).join(" and ");
+    const message = contents
+      ? `Delete the folder "${folder.name}"?
+
+This also deletes its ${contents}. This can't be undone.`
+      : `Delete the empty folder "${folder.name}"?`;
+    if (confirm(message)) deleteAFolder(folder.id);
+  };
+
   const [showNewFolderModal, setShowNewFolderModal] = useState(false);
   const [showNotebookModal, setShowNotebookModal] = useState(false);
   const [editingArticle, setEditingArticle] = useState<SavedArticle | null>(null);
@@ -956,7 +972,7 @@ export default function LibraryPage() {
                       <button onClick={() => { setRenamingFolderId(folder.id); setRenameValue(folder.name); setFolderMenuId(null); }} className="w-full text-left text-sm font-bold px-3 py-2.5 rounded-xl hover:bg-[#521118]/5 flex items-center gap-2.5 text-[#2b090d]/70 hover:text-[#521118] transition">
                         <Edit3 size={14} /> Rename
                       </button>
-                      <button onClick={() => { deleteAFolder(folder.id); setFolderMenuId(null); }} className="w-full text-left text-sm font-bold px-3 py-2.5 rounded-xl hover:bg-rose-50 flex items-center gap-2.5 text-rose-700/70 hover:text-rose-700 transition">
+                      <button onClick={() => { setFolderMenuId(null); confirmDeleteFolder(folder); }} className="w-full text-left text-sm font-bold px-3 py-2.5 rounded-xl hover:bg-rose-50 flex items-center gap-2.5 text-rose-700/70 hover:text-rose-700 transition">
                         <Trash2 size={14} /> Delete
                       </button>
                     </div>
@@ -1094,7 +1110,11 @@ export default function LibraryPage() {
                         openAccess={article.openAccess}
                         url={article.url}
                         hideActions={true}
-                        onDelete={() => removeArticle(activeFolder.id, article.id)}
+                        onDelete={() => {
+                          if (confirm(`Delete "${article.title}" from this folder?
+
+This can't be undone.`)) removeArticle(activeFolder.id, article.id);
+                        }}
                       />
                     </motion.div>
                     ))}
@@ -1147,7 +1167,11 @@ export default function LibraryPage() {
                             key={nb.id}
                             notebook={nb}
                             onOpen={() => handleOpenNotebook(nb)}
-                            onDelete={() => removeNotebook(activeFolder.id, nb.id)}
+                            onDelete={() => {
+                              if (confirm(`Permanently delete the notebook "${nb.name}" and everything written in it?
+
+This can't be undone.`)) removeNotebook(activeFolder.id, nb.id);
+                            }}
                           />
                         </motion.div>
                       ))}

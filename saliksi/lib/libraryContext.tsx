@@ -32,6 +32,9 @@ const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
 export function LibraryProvider({ children }: { children: React.ReactNode }) {
   const [folders, setFolders] = useState<Folder[]>([]);
   const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
+  // True once the saved library has been read. Until then, never save, or the empty
+  // starting list would overwrite the student's real data.
+  const [loaded, setLoaded] = useState(false);
 
   // Initial load
   useEffect(() => {
@@ -40,14 +43,15 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
       setFolders(stored);
       setActiveFolderId(stored[0].id);
     }
+    setLoaded(true);
   }, []);
 
-  // Save on change
+  // Save on change, including an empty list after the last folder is deleted.
   useEffect(() => {
-    if (folders.length > 0) {
+    if (loaded) {
       saveStoredFolders(folders);
     }
-  }, [folders]);
+  }, [folders, loaded]);
 
   const addFolder = (name: string) => {
     const newFolder: Folder = {
