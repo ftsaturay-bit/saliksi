@@ -1433,7 +1433,7 @@ export default function LibraryPage() {
                                 options={[
                                   { value: "savedAt", label: "Recently saved" },
                                   { value: "title", label: "Title A–Z" },
-                                  { value: "credibility", label: "Source strength" },
+                                  { value: "credibility", label: "Credibility" },
                                 ]}
                                 icon={<SortAsc size={13} aria-hidden="true" className="text-[#521118]/70" />}
                                 size="sm"

@@ -122,7 +122,7 @@ export default function ArticleCard({
         {!selectMode && (
           <span
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#521118]/[0.06] px-2.5 py-1 text-xs font-semibold text-[#521118]"
-            title={rated ? `Source strength ${credibility}/100: an AI estimate from the paper's details` : "Not rated: there wasn't enough information to estimate source strength"}
+            title={rated ? `Credibility ${credibility}/100: an AI estimate from the paper's details` : "Not rated: there wasn't enough information to estimate credibility"}
           >
             <span aria-hidden="true" className="flex gap-[3px]">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -130,7 +130,7 @@ export default function ArticleCard({
               ))}
             </span>
             <span className="tabular-nums">
-              <span className="sr-only">Source strength: </span>
+              <span className="sr-only">Credibility: </span>
               {rated ? credibility : "Not rated"}
               {rated && <span className="sr-only">, {strengthLabel(credibility).toLowerCase()} (AI estimate)</span>}
             </span>

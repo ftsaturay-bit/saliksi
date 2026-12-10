@@ -379,10 +379,10 @@ export default function CredibilityPage() {
     setResultFor(m, undefined);
     setUpdatedFor(null);
 
-    const groupId = startLogGroup("/credibility", payload.doi ? `Checking DOI: ${payload.doi}` : payload.url ? `Checking link: ${payload.url}` : "Checking text", "Source strength");
+    const groupId = startLogGroup("/credibility", payload.doi ? `Checking DOI: ${payload.doi}` : payload.url ? `Checking link: ${payload.url}` : "Checking text", "Credibility Checker");
     streamAITrace(
       groupId,
-      "Source strength check",
+      "Credibility check",
       "Looks the DOI (or a DOI found on the page or in the text) up in Crossref and OpenAlex, then asks the AI to score peer review, indexing and publisher using those facts. The overall score is the weighted mean of the three (40/30/30); a retraction caps it."
     );
     try {
@@ -494,9 +494,9 @@ export default function CredibilityPage() {
     <main className="min-h-screen w-full overflow-x-hidden pb-24 font-sans">
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-16 sm:px-8">
         <header className="mb-10 pr-12 text-center md:pr-0">
-          <h1 className="page-title">Source Strength</h1>
+          <h1 className="page-title">Credibility Checker</h1>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#521118]/75 md:text-lg">
-            Check how strong a source is before you cite it. We look the paper up in Crossref and OpenAlex, then the AI estimates its strength from those facts.
+            Check how strong a source is before you cite it. We look the paper up in Crossref and OpenAlex, then the AI estimates its credibility from those facts.
           </p>
         </header>
 

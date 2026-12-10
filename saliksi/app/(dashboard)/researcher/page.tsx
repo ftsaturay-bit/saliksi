@@ -59,7 +59,7 @@ type SortOption = "relevance" | "strength" | "year_desc" | "citations";
 
 const SORT_LABELS: Record<SortOption, string> = {
   relevance: "Most relevant",
-  strength: "Source strength",
+  strength: "Credibility",
   year_desc: "Newest",
   citations: "Most cited",
 };
@@ -122,7 +122,7 @@ function StrengthBadge({ article }: { article: Article }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={popId}
-        aria-label={score === null ? "Source strength: not rated. What does this mean?" : `Source strength ${score} out of 100, ${strengthLabel(score).toLowerCase()}. What does this mean?`}
+        aria-label={score === null ? "Credibility: not rated. What does this mean?" : `Credibility ${score} out of 100, ${strengthLabel(score).toLowerCase()}. What does this mean?`}
         className="inline-flex items-center gap-2 min-h-8 rounded-full pl-2.5 pr-2 text-xs font-semibold text-[#521118] bg-[#521118]/[0.06] hover:bg-[#521118]/10 transition-colors"
       >
         <span aria-hidden="true" className="flex gap-[3px]">
@@ -139,7 +139,7 @@ function StrengthBadge({ article }: { article: Article }) {
           <motion.div
             id={popId}
             role="dialog"
-            aria-label="About source strength"
+            aria-label="About credibility scores"
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
@@ -147,7 +147,7 @@ function StrengthBadge({ article }: { article: Article }) {
             className="absolute left-0 top-full mt-2 z-40 w-[min(20rem,calc(100vw-3rem))] rounded-2xl border border-[#2b090d]/10 bg-[#FAF8F5] p-4 text-left shadow-[0_12px_32px_-12px_rgba(43,9,13,0.35)]"
           >
             <p className="text-sm font-semibold text-[#2b090d]">
-              Source strength: {score === null ? "not rated" : `${score}/100 · ${strengthLabel(score)}`}
+              Credibility: {score === null ? "not rated" : `${score}/100 · ${strengthLabel(score)}`}
             </p>
             {article.credibilityReason ? (
               <p className="mt-2 text-sm leading-relaxed text-[#2b090d]/80">{article.credibilityReason}</p>
@@ -308,7 +308,7 @@ export default function ResearchDashboard() {
     streamAITrace(
       groupId,
       fetchPage === 1 ? "Academic paper search" : `Pagination (page ${fetchPage})`,
-      `User query: "${searchQuery}". Local sources only: ${local}. Page: ${fetchPage}. The system searches OpenAlex${local ? ' (filtered to Philippine institutions)' : ', Semantic Scholar'}, and PHILJOL. It deduplicates by DOI, rates source strength from peer review, indexing and publisher reputation, and keeps each database's relevance order with Philippine sources first.`
+      `User query: "${searchQuery}". Local sources only: ${local}. Page: ${fetchPage}. The system searches OpenAlex${local ? ' (filtered to Philippine institutions)' : ', Semantic Scholar'}, and PHILJOL. It deduplicates by DOI, rates credibility from peer review, indexing and publisher reputation, and keeps each database's relevance order with Philippine sources first.`
     );
 
     try {
