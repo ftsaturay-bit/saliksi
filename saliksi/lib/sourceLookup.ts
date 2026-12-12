@@ -129,7 +129,7 @@ function isPrivateAddress(ip: string) {
 }
 
 /** Only public http(s) addresses may be fetched, so a pasted link can't reach this server's own network. */
-async function isSafeUrl(raw: string): Promise<URL | null> {
+export async function isSafeUrl(raw: string): Promise<URL | null> {
   let url: URL;
   try { url = new URL(raw); } catch { return null; }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;

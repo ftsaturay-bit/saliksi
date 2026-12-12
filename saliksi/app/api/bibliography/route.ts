@@ -28,6 +28,7 @@ DOI/URL: ${source.doi ? `https://doi.org/${source.doi}` : source.url ?? ''}`;
 
     return NextResponse.json({ entries });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Bibliography route error:", error);
+    return NextResponse.json({ error: "Couldn't format the reference list right now. Try again in a minute." }, { status: 500 });
   }
 }

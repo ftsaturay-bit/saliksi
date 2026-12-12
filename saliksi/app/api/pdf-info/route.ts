@@ -69,9 +69,6 @@ ${sampleText}
     return NextResponse.json({ metadata });
   } catch (error: any) {
     console.error("PDF info extraction error:", error);
-    return NextResponse.json({ 
-      error: "Failed to extract PDF info", 
-      details: error.message 
-    }, { status: 500 });
+    return NextResponse.json({ error: "Failed to extract PDF info" }, { status: 500 });
   }
 }

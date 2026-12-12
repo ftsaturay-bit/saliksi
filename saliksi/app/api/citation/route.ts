@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { askGroqJSON } from "@/lib/groq";
 import { USER_AGENT } from "@/lib/userAgent";
+import { isSafeUrl } from "@/lib/sourceLookup";
 import { formatReference, type CiteSource } from "@/lib/citeFormat";
 
 /**
@@ -127,12 +128,27 @@ async function fetchSemanticScholar(query: string): Promise<CiteSource | null> {
 // ── The page's own citation meta tags (best effort, static pages) ───────────
 async function fetchHtmlMeta(url: string): Promise<CiteSource | null> {
   try {
-    const res = await fetch(url, {
-      headers: { "User-Agent": USER_AGENT, Accept: "text/html" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    const html = await res.text();
+    // Only public addresses, checked again on every redirect, so a pasted link can't reach this server's own network.
+    let current = url;
+    let res: Response | null = null;
+    for (let hop = 0; hop < 4; hop++) {
+      const safe = await isSafeUrl(current);
+      if (!safe) return null;
+      const r = await fetch(safe, {
+        headers: { "User-Agent": USER_AGENT, Accept: "text/html" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(8000),
+      });
+      const location = r.headers.get("location");
+      if (r.status >= 300 && r.status < 400 && location) {
+        current = new URL(location, safe).toString();
+        continue;
+      }
+      res = r;
+      break;
+    }
+    if (!res || !res.ok) return null;
+    const html = (await res.text()).slice(0, 400_000);
 
     const esc = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     function all(name: string): string[] {
@@ -276,6 +292,6 @@ export async function POST(req: NextRequest) {
     const message = /rate|429|limit/i.test(raw)
       ? "The AI service is busy right now. Wait a minute and try again, or fill in the details yourself."
       : "Couldn't look up this source right now. Try again, or fill in the details yourself.";
-    return NextResponse.json({ error: message, detail: raw }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

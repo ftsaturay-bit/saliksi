@@ -141,9 +141,11 @@ Generate the trace NOW. ${detailed ? 'Be VERY detailed and thorough. 8-14 steps.
             if (err.message?.includes("rate_limit_exceeded") || err.message?.includes("decommissioned")) {
                 continue;
             }
-            return new Response(JSON.stringify({ error: err.message }), { status: 500 });
+            console.error("Dev trace error:", err);
+            return new Response(JSON.stringify({ error: "AI trace unavailable right now. Try again in a minute." }), { status: 500 });
         }
     }
 
-    return new Response(JSON.stringify({ error: `AI trace unavailable. Last error: ${lastError?.message || "Unknown"}` }), { status: 500 });
+    console.error("Dev trace: all models failed. Last error:", lastError);
+    return new Response(JSON.stringify({ error: "AI trace unavailable right now. Try again in a minute." }), { status: 500 });
 }

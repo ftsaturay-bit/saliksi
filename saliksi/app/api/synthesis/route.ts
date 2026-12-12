@@ -82,7 +82,6 @@ Return ONLY valid JSON, no markdown, no backticks:
     return NextResponse.json(result);
   } catch (error: any) {
     console.error("Synthesis route error:", error);
-    const message = error instanceof Error ? error.message : "Failed to synthesize articles";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: "Couldn't synthesize these articles right now. Try again in a minute." }, { status: 500 });
   }
 }
