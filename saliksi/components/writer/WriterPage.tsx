@@ -18,7 +18,11 @@ import {
   Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import WriterEditor from './WriterEditor';
+import dynamic from 'next/dynamic';
+
+// The editor (Tiptap plus Word/PDF export) is only needed once a notebook is opened,
+// so it loads then instead of with the notebook list.
+const WriterEditor = dynamic(() => import('./WriterEditor'), { ssr: false });
 import { useEscapeKey } from "@/lib/useEscapeKey";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import UndoToast, { useUndoToast } from "@/components/ui/UndoToast";
@@ -391,9 +395,27 @@ function StudioNotebookCard({ notebook, onOpen, onDelete }: { notebook: Notebook
   );
 }
 
+/** What the server sends while the page waits for the link's query string: the same frame and title, so the page shows at once. */
+function WriterShell() {
+  return (
+    <div className="flex h-screen w-full bg-[#fcfaf7] overflow-hidden font-sans text-[#1a1a1a]">
+      <aside aria-hidden="true" className="relative hidden md:flex flex-col bg-white border-r border-[#2b090d]/5 w-80 shrink-0 z-20" />
+      <main className="flex-1 overflow-y-auto relative bg-[#fcfaf7]">
+        <div className="page-container-wide relative z-10 pb-12 md:pb-16">
+          <PageHeader
+            icon={<FileText />}
+            title="Writer"
+            description="Draft your chapters and papers, one notebook each."
+          />
+        </div>
+      </main>
+    </div>
+  );
+}
+
 export default function WriterPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<WriterShell />}>
       <WriterPageInner />
     </Suspense>
   );

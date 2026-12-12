@@ -185,7 +185,7 @@ export default function DefendersPage() {
 
       {/* ── TITLE SCREEN ── */}
       {gameState === "setup" && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full max-w-3xl p-6 md:p-10 flex flex-col items-center justify-center gap-10 min-h-[calc(100vh-4rem)]">
+        <motion.div initial={false} className="w-full max-w-3xl p-6 md:p-10 flex flex-col items-center justify-center gap-10 min-h-[calc(100vh-4rem)]">
 
           {/* Title */}
           <div className="text-center space-y-6">

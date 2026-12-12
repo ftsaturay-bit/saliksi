@@ -1,7 +1,7 @@
 "use client";
 
 import PageHeader from "@/components/PageHeader";
-import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo, Fragment } from "react";
 import Link from "next/link";
 import {
     Zap, AlertTriangle, GitGraph, Upload, X,
@@ -1126,8 +1126,9 @@ export default function AIToolsPage() {
     const [activeTool, setActiveTool] = useState<Tool | null>(null);
     const [showSelector, setShowSelector] = useState(false);
 
-    // Restore the selection so a refresh doesn't throw away the student's picks.
-    useEffect(() => {
+    // Restore the selection so a refresh doesn't throw away the student's picks. The page itself
+    // renders on the server (so it shows before any JavaScript runs); this runs before the hydrated paint.
+    useLayoutEffect(() => {
         try {
             const saved = JSON.parse(localStorage.getItem(SELECTION_KEY) || "null");
             if (saved && Array.isArray(saved.selected)) {
@@ -1168,7 +1169,6 @@ export default function AIToolsPage() {
     const count = selectedSources.length;
     const canUseTool = count >= 2;
 
-    if (!mounted) return null;
 
     return (
         <main className="min-h-screen w-full pb-20 font-sans">

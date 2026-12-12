@@ -1085,9 +1085,8 @@ export default function LibraryPage() {
 
   return (
     <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      // No fade-in on load: content that starts invisible isn't counted as painted until JavaScript runs.
+      initial={false}
       className="relative flex min-h-screen w-full shrink-0 flex-col items-center bg-[#e8e4df]/30 pb-24 font-sans"
     >
       <div className="page-container-wide relative">

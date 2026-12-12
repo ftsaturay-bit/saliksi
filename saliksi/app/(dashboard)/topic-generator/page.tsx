@@ -751,8 +751,9 @@ export default function TopicGenerator() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      // Slides in but is never invisible, so it counts as painted as soon as the HTML arrives.
+      initial={{ y: 16 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="flex-1 w-full text-stone-800 flex flex-col"
     >

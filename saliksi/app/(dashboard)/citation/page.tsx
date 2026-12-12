@@ -6,7 +6,7 @@ import {
   FolderOpen, ChevronDown, ChevronRight, Plus, Trash2, Info, Pencil, BookOpen, Quote,
 } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { useLibrary } from "@/lib/libraryContext";
 import { useDevMode } from "@/lib/devModeContext";
 import type { SavedArticle } from "@/lib/libraryStore";
@@ -235,7 +235,9 @@ export default function CitationPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  // The page renders with defaults on the server so it shows before any JavaScript runs;
+  // the saved style and list are restored here, before the browser paints the hydrated page.
+  useLayoutEffect(() => {
     try {
       const savedStyle = localStorage.getItem(STYLE_KEY);
       if (savedStyle === "APA" || savedStyle === "MLA" || savedStyle === "Chicago") setStyle(savedStyle);
@@ -374,7 +376,6 @@ export default function CitationPage() {
     };
   };
 
-  if (!mounted) return null;
 
   const missing = draft ? missingDetails(draft) : [];
   const draftReady = !!draft && draft.title.trim().length > 0;

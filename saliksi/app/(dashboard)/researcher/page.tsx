@@ -6,7 +6,7 @@ import {
   ChevronDown, ChevronUp, Bookmark, BookmarkCheck, X, Check, Unlock, RefreshCw,
   AlertTriangle, SearchX, Library
 } from "lucide-react";
-import { useState, useEffect, useRef, useCallback, useId } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -113,9 +113,9 @@ export default function ResearchDashboard() {
   const { saveArticle, folders, addFolder } = useLibrary();
   const { addLog, startLogGroup, streamAITrace } = useDevMode();
   const [mounted, setMounted] = useState(false);
-  const [query, setQuery] = useState(() => readSession("query", ""));
+  const [query, setQuery] = useState("");
   // The query the current results belong to (can differ from the text in the box while typing).
-  const [resultsQuery, setResultsQuery] = useState(() => readSession("resultsQuery", readSession("query", "")));
+  const [resultsQuery, setResultsQuery] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   // The last search we ran, so "Try again" repeats exactly that request.
@@ -123,19 +123,19 @@ export default function ResearchDashboard() {
   // Lets a new search cancel one that is still running.
   const searchAbortRef = useRef<AbortController | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [resultsMode, setResultsMode] = useState(() => !!readSession<boolean>("resultsMode", false));
-  const [localOnly, setLocalOnly] = useState(() => readSession<boolean>("localOnly", true) !== false);
-  const [articles, setArticles] = useState<Article[]>(() => readSession<Article[]>("articles", []));
-  const [page, setPage] = useState(() => readSession("page", 1));
-  const [hasMore, setHasMore] = useState(() => readSession<boolean>("hasMore", true) !== false);
+  const [resultsMode, setResultsMode] = useState(false);
+  const [localOnly, setLocalOnly] = useState(true);
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
   const [expandedCards, setExpandedCards] = useState<ExpandedCardState>({});
   const [bookmarkPopupArticle, setBookmarkPopupArticle] = useState<Article | null>(null);
   const [recentlySaved, setRecentlySaved] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<{ article: Article; folderName: string } | null>(null);
   const toastTimer = useRef<NodeJS.Timeout | null>(null);
 
-  const [sortBy, setSortBy] = useState<SortOption>(() => readSession<SortOption>("sortBy", "relevance"));
-  const [openAccessOnly, setOpenAccessOnly] = useState(() => !!readSession<boolean>("openAccessOnly", false));
+  const [sortBy, setSortBy] = useState<SortOption>("relevance");
+  const [openAccessOnly, setOpenAccessOnly] = useState(false);
 
   const [inputFocused, setInputFocused] = useState(false);
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
@@ -146,7 +146,18 @@ export default function ResearchDashboard() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxId = useId();
 
-  useEffect(() => {
+  // The page renders its empty start screen on the server, so it shows before any JavaScript runs.
+  // A search saved in this tab is restored here, before the browser paints the hydrated page.
+  useLayoutEffect(() => {
+    setQuery(readSession("query", ""));
+    setResultsQuery(readSession("resultsQuery", readSession("query", "")));
+    setResultsMode(!!readSession<boolean>("resultsMode", false));
+    setLocalOnly(readSession<boolean>("localOnly", true) !== false);
+    setArticles(readSession<Article[]>("articles", []));
+    setPage(readSession("page", 1));
+    setHasMore(readSession<boolean>("hasMore", true) !== false);
+    setSortBy(readSession<SortOption>("sortBy", "relevance"));
+    setOpenAccessOnly(!!readSession<boolean>("openAccessOnly", false));
     setMounted(true);
   }, []);
 
@@ -529,7 +540,6 @@ export default function ResearchDashboard() {
 
   const showingStale = isSearching && articles.length > 0;
 
-  if (!mounted) return null;
 
   return (
     <main className="min-h-screen w-full pb-24 relative flex font-sans">
@@ -587,8 +597,9 @@ export default function ResearchDashboard() {
         {!resultsMode && (
           <motion.div
             key="hero"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            // Slides in but is never invisible, so it counts as painted as soon as the HTML arrives.
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between mb-8 md:mb-14 gap-6 md:gap-12"
           >
