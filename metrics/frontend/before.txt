@@ -1,0 +1,26 @@
+
+desktop
+| Page | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | JS KB | Fonts KB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| aitools | 97 | 100 | 100 | 100 | 0.4 s | 1.2 s | 5 ms | 0.000 | 486 | 330 |
+| citation | 97 | 100 | 100 | 100 | 0.4 s | 1.2 s | 11 ms | 0.000 | 486 | 330 |
+| credibility | 99 | 100 | 100 | 100 | 0.4 s | 0.9 s | 3 ms | 0.000 | 486 | 330 |
+| defenders | 95 | 100 | 100 | 100 | 0.4 s | 1.6 s | 0 ms | 0.000 | 486 | 330 |
+| library | 94 | 100 | 100 | 100 | 0.4 s | 1.6 s | 6 ms | 0.000 | 486 | 330 |
+| researcher | 93 | 100 | 100 | 100 | 0.5 s | 1.7 s | 16 ms | 0.003 | 486 | 361 |
+| topic-generator | 99 | 100 | 100 | 100 | 0.4 s | 1.0 s | 7 ms | 0.000 | 486 | 330 |
+| writer | 94 | 100 | 100 | 100 | 0.4 s | 1.6 s | 12 ms | 0.000 | 486 | 330 |
+median perf across pages: 96, median LCP: 1.4 s, median JS: 486 KB
+
+mobile
+| Page | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | JS KB | Fonts KB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| aitools | 68 | 100 | 100 | 100 | 1.7 s | 7.7 s | 293 ms | 0.000 | 486 | 330 |
+| citation | 71 | 100 | 100 | 100 | 1.7 s | 6.3 s | 292 ms | 0.000 | 486 | 330 |
+| credibility | 75 | 100 | 100 | 100 | 1.7 s | 6.9 s | 116 ms | 0.008 | 486 | 330 |
+| defenders | 61 (1/3 runs) | 100 | 100 | 100 | 1.7 s | 7.8 s | 557 ms | 0.000 | 486 | 330 |
+| library | n/a (0/3 runs) | 100 | 100 | 100 | 1.7 s | n/a | n/a ms | 0.000 | 486 | 330 |
+| researcher | 49 | 100 | 100 | 100 | 2.0 s | 8.1 s | 1346 ms | 0.000 | 486 | 361 |
+| topic-generator | n/a (0/3 runs) | 100 | 100 | 100 | 1.7 s | n/a | n/a ms | 0.000 | 486 | 330 |
+| writer | 66 | 100 | 100 | 100 | 1.7 s | 7.6 s | 378 ms | 0.000 | 486 | 330 |
+median perf across pages: 67, median LCP: 7.7 s, median JS: 486 KB

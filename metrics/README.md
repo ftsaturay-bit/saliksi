@@ -26,6 +26,22 @@ These are **"before" numbers**: measure again after fixes to get resume-ready be
 | Reliability | Bad inputs handled gracefully | 41% (57/140, 21 routes) | [reliability](reliability/results.md) |
 | Reliability | 500 errors / hangs / leaked internals | 79 / 0 / 8 | reliability |
 | Reliability | 5 concurrent searches: latency change / missing scores | +23% / 56% | reliability |
+| Frontend | Lighthouse Performance, desktop / mobile (median of 8 pages) | 96 / 67 | [frontend](frontend/results.md) |
+| Frontend | LCP, desktop / mobile | 1.4 s / 7.7 s | frontend |
+| Frontend | CLS (all pages) | ≤ 0.008 | frontend |
+| Frontend | Lighthouse Accessibility, Best Practices, SEO | 100 / 100 / 100 on all 8 pages | frontend |
+| Frontend | axe WCAG 2.2 AA violations | 0 on all 8 pages | frontend |
+| Frontend | JS transferred during load (incl. prefetch of other pages) | 486 KB | frontend |
+
+### After the mobile-speed fix ([before-after](frontend/before-after.md))
+| Metric | Before | After |
+|---|---|---|
+| Mobile Lighthouse Performance (median) | 67 | 83 |
+| Mobile LCP (median) | 7.7 s | 4.1 s |
+| Desktop Lighthouse Performance (median) | 96 | 100 |
+| Desktop LCP (median) | 1.4 s | 0.8 s |
+| Fonts per page | 330 KB | 191 KB |
+| JS transferred during load | 486 KB | 366 KB |
 
 ## Fix first (security)
 1. **SSRF in `/api/citation`**: fetches any URL, including localhost. `isSafeUrl` exists in `lib/sourceLookup.ts` but isn't used there.

@@ -1,0 +1,117 @@
+{
+  "researcher_desktop": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ],
+    "passes": 32
+  },
+  "topic-generator_desktop": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 38
+      }
+    ],
+    "passes": 27
+  },
+  "credibility_desktop": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 29
+  },
+  "aitools_desktop": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 26
+  },
+  "writer_desktop": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 4
+      }
+    ],
+    "passes": 25
+  },
+  "citation_desktop": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 27
+  },
+  "defenders_desktop": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 1
+      }
+    ],
+    "passes": 26
+  },
+  "library_desktop": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 25
+  },
+  "researcher_mobile": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 29
+  },
+  "topic-generator_mobile": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 65
+      }
+    ],
+    "passes": 25
+  },
+  "credibility_mobile": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 25
+  },
+  "aitools_mobile": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 22
+  },
+  "writer_mobile": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passes": 20
+  },
+  "citation_mobile": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 23
+  },
+  "defenders_mobile": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 1
+      }
+    ],
+    "passes": 22
+  },
+  "library_mobile": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 21
+  }
+}

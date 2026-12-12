@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+# Raw Lighthouse reports are ~26 MB per run set (embedded screenshots); summaries are committed instead.
+lighthouse/
+lighthouse-before/
+*.log
