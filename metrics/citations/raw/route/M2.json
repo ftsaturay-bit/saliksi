@@ -1,0 +1,144 @@
+{
+ "id": "M2",
+ "request": {
+  "doi": "10.1056/NEJMoa2034577"
+ },
+ "status": 200,
+ "ms": 859,
+ "response": {
+  "source": {
+   "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+   "authors": [
+    {
+     "firstName": "Fernando P.",
+     "lastName": "Polack"
+    },
+    {
+     "firstName": "Stephen J.",
+     "lastName": "Thomas"
+    },
+    {
+     "firstName": "Nicholas",
+     "lastName": "Kitchin"
+    },
+    {
+     "firstName": "Judith",
+     "lastName": "Absalon"
+    },
+    {
+     "firstName": "Alejandra",
+     "lastName": "Gurtman"
+    },
+    {
+     "firstName": "Stephen",
+     "lastName": "Lockhart"
+    },
+    {
+     "firstName": "John L.",
+     "lastName": "Perez"
+    },
+    {
+     "firstName": "Gonzalo",
+     "lastName": "Pérez Marc"
+    },
+    {
+     "firstName": "Edson D.",
+     "lastName": "Moreira"
+    },
+    {
+     "firstName": "Cristiano",
+     "lastName": "Zerbini"
+    },
+    {
+     "firstName": "Ruth",
+     "lastName": "Bailey"
+    },
+    {
+     "firstName": "Kena A.",
+     "lastName": "Swanson"
+    },
+    {
+     "firstName": "Satrajit",
+     "lastName": "Roychoudhury"
+    },
+    {
+     "firstName": "Kenneth",
+     "lastName": "Koury"
+    },
+    {
+     "firstName": "Ping",
+     "lastName": "Li"
+    },
+    {
+     "firstName": "Warren V.",
+     "lastName": "Kalina"
+    },
+    {
+     "firstName": "David",
+     "lastName": "Cooper"
+    },
+    {
+     "firstName": "Robert W.",
+     "lastName": "Frenck"
+    },
+    {
+     "firstName": "Laura L.",
+     "lastName": "Hammitt"
+    },
+    {
+     "firstName": "Özlem",
+     "lastName": "Türeci"
+    },
+    {
+     "firstName": "Haylene",
+     "lastName": "Nell"
+    },
+    {
+     "firstName": "Axel",
+     "lastName": "Schaefer"
+    },
+    {
+     "firstName": "Serhat",
+     "lastName": "Ünal"
+    },
+    {
+     "firstName": "Dina B.",
+     "lastName": "Tresnan"
+    },
+    {
+     "firstName": "Susan",
+     "lastName": "Mather"
+    },
+    {
+     "firstName": "Philip R.",
+     "lastName": "Dormitzer"
+    },
+    {
+     "firstName": "Uğur",
+     "lastName": "Şahin"
+    },
+    {
+     "firstName": "Kathrin U.",
+     "lastName": "Jansen"
+    },
+    {
+     "firstName": "William C.",
+     "lastName": "Gruber"
+    }
+   ],
+   "year": "2020",
+   "journal": "New England Journal of Medicine",
+   "volume": "383",
+   "issue": "27",
+   "pages": "2603-2615",
+   "doi": "10.1056/NEJMoa2034577",
+   "url": "https://doi.org/10.1056/NEJMoa2034577",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Polack, F. P., Thomas, S. J., Kitchin, N., Absalon, J., Gurtman, A., Lockhart, S., Perez, J. L., Pérez Marc, G., Moreira, E. D., Zerbini, C., Bailey, R., Swanson, K. A., Roychoudhury, S., Koury, K., Li, P., Kalina, W. V., Cooper, D., Frenck, R. W., Hammitt, L. L., . . . Gruber, W. C. (2020). Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine. New England Journal of Medicine, 383(27), 2603–2615. https://doi.org/10.1056/NEJMoa2034577",
+  "mla": "Polack, Fernando P., et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” New England Journal of Medicine, vol. 383, no. 27, 2020, pp. 2603-2615, https://doi.org/10.1056/NEJMoa2034577.",
+  "chicago": "Polack, Fernando P., Stephen J. Thomas, Nicholas Kitchin, Judith Absalon, Alejandra Gurtman, Stephen Lockhart, John L. Perez, et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” New England Journal of Medicine 383, no. 27 (2020): 2603–2615. https://doi.org/10.1056/NEJMoa2034577."
+ }
+}

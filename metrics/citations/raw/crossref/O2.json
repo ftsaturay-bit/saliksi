@@ -1,0 +1,222 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     10
+    ]
+   ],
+   "date-time": "2026-12-10T08:49:16Z",
+   "timestamp": 1796892556633,
+   "version": "4.11.3"
+  },
+  "reference-count": 0,
+  "publisher": "Wiley",
+  "issue": "6",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2015,
+       9,
+       1
+      ]
+     ],
+     "date-time": "2015-09-01T00:00:00Z",
+     "timestamp": 1441065600000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 9131,
+    "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "J. Am. Soc. Inf. Sci."
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     1990,
+     9
+    ]
+   ]
+  },
+  "DOI": "10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2004,
+     11,
+     23
+    ]
+   ],
+   "date-time": "2004-11-23T10:21:26Z",
+   "timestamp": 1101205286000
+  },
+  "page": "391-407",
+  "source": "Crossref",
+  "is-referenced-by-count": 13,
+  "title": [
+   "Indexing by latent semantic analysis"
+  ],
+  "prefix": "10.1002",
+  "volume": "41",
+  "author": [
+   {
+    "given": "Scott",
+    "family": "Deerwester",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Susan T.",
+    "family": "Dumais",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "George W.",
+    "family": "Furnas",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Thomas K.",
+    "family": "Landauer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Richard",
+    "family": "Harshman",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "311",
+  "container-title": [
+   "Journal of the American Society for Information Science"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2F(SICI)1097-4571(199009)41:6%3C391::AID-ASI1%3E3.0.CO;2-9",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://onlinelibrary.wiley.com/doi/full/10.1002/(SICI)1097-4571(199009)41:6%3C391::AID-ASI1%3E3.0.CO;2-9",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2021,
+     7,
+     1
+    ]
+   ],
+   "date-time": "2021-07-01T06:23:40Z",
+   "timestamp": 1625120620000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     1990,
+     9
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "6",
+   "published-print": {
+    "date-parts": [
+     [
+      1990,
+      9
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+  "relation": {},
+  "ISSN": [
+   "0002-8231",
+   "1097-4571"
+  ],
+  "issn-type": [
+   {
+    "value": "0002-8231",
+    "type": "print"
+   },
+   {
+    "value": "1097-4571",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     1990,
+     9
+    ]
+   ]
+  }
+ }
+}

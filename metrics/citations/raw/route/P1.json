@@ -1,0 +1,42 @@
+{
+ "id": "P1",
+ "request": {
+  "doi": "10.1109/CVPR.2016.90"
+ },
+ "status": 200,
+ "ms": 302,
+ "response": {
+  "source": {
+   "title": "Deep Residual Learning for Image Recognition",
+   "authors": [
+    {
+     "firstName": "Kaiming",
+     "lastName": "He"
+    },
+    {
+     "firstName": "Xiangyu",
+     "lastName": "Zhang"
+    },
+    {
+     "firstName": "Shaoqing",
+     "lastName": "Ren"
+    },
+    {
+     "firstName": "Jian",
+     "lastName": "Sun"
+    }
+   ],
+   "year": "2016",
+   "journal": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "pages": "770-778",
+   "doi": "10.1109/CVPR.2016.90",
+   "url": "https://doi.org/10.1109/CVPR.2016.90",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. https://doi.org/10.1109/CVPR.2016.90",
+  "mla": "He, Kaiming, et al. “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, pp. 770-778, https://doi.org/10.1109/CVPR.2016.90.",
+  "chicago": "He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (2016): 770–778. https://doi.org/10.1109/CVPR.2016.90."
+ }
+}

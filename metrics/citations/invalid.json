@@ -1,0 +1,8 @@
+[
+ {"id":"X1","label":"garbage DOI","body":{"doi":"10.99999/this-doi-does-not-exist.2024.xyz"}},
+ {"id":"X2","label":"empty input","body":{}},
+ {"id":"X3","label":"empty strings","body":{"url":"","doi":"","text":""}},
+ {"id":"X4","label":"non-academic URL","body":{"url":"https://www.example.com/"}},
+ {"id":"X5","label":"non-academic URL (news/home page)","body":{"url":"https://www.gmanetwork.com/news/"}},
+ {"id":"X6","label":"malformed JSON body","raw":"{not json"}
+]

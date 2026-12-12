@@ -1,0 +1,22 @@
+[
+ {"id":"PH1","doi":"10.56899/151.05.32","category":"philippine","note":"Philippine Journal of Science; 8 authors; no pages in CrossRef"},
+ {"id":"PH2","doi":"10.1353/phs.2015.0007","category":"philippine","note":"Philippine Studies: Historical and Ethnographic Viewpoints; colon subtitle in title"},
+ {"id":"PH3","doi":"10.59588/2243-786x.1678","category":"philippine","note":"DLSU Business & Economics Review; container title has HTML entity &amp; in CrossRef"},
+ {"id":"PH4","doi":"10.31710/pjp/0052.01.06","category":"philippine","note":"Philippine Journal of Psychology; 8 authors"},
+ {"id":"PH5","doi":"10.62550/hj22098019","category":"philippine","note":"Philippine Agricultural Scientist; scientific names and parentheses in title"},
+ {"id":"PH6","doi":"10.13185/kk2022.003926","category":"philippine","note":"Kritika Kultura (Ateneo); CrossRef volume is '0'"},
+ {"id":"J1","doi":"10.1038/nature14539","category":"journal","note":"Nature, 3 authors"},
+ {"id":"J2","doi":"10.1037/0003-066X.55.1.68","category":"journal","note":"American Psychologist, 2 authors, long sentence-case title"},
+ {"id":"J3","doi":"10.1371/journal.pmed.0020124","category":"journal","note":"PLoS Medicine, single author, e-number pages"},
+ {"id":"J4","doi":"10.1080/2159676X.2019.1628806","category":"journal","note":"2 authors, online year 2019 vs print 2019"},
+ {"id":"M1","doi":"10.1016/S0140-6736(20)30183-5","category":"many-authors","note":"The Lancet, 29 authors; parentheses in DOI"},
+ {"id":"M2","doi":"10.1056/NEJMoa2034577","category":"many-authors","note":"NEJM, 29 authors (incl. possible group author)"},
+ {"id":"M3","doi":"10.1038/s41586-021-03819-2","category":"many-authors","note":"Nature, 34 authors, diacritics in names"},
+ {"id":"C1","doi":"10.1007/978-3-319-24574-4_28","category":"book-chapter","note":"Springer LNCS chapter (MICCAI 2015)"},
+ {"id":"C2","doi":"10.1037/13620-004","category":"book-chapter","note":"APA Handbook chapter (Braun & Clarke)"},
+ {"id":"P1","doi":"10.1109/CVPR.2016.90","category":"conference","note":"CVPR 2016 proceedings"},
+ {"id":"P2","doi":"10.18653/v1/N19-1423","category":"conference","note":"NAACL 2019 proceedings, colon in title"},
+ {"id":"P3","doi":"10.1145/2939672.2939785","category":"conference","note":"KDD 2016; subtitle stored in CrossRef 'subtitle' field"},
+ {"id":"O1","doi":"10.1111/j.2041-210x.2012.00261.x","category":"odd-title","note":"Title contains <i>R</i><sup>2</sup> markup and newlines"},
+ {"id":"O2","doi":"10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9","category":"odd-title","note":"SICI DOI with < > ; ( ) characters, 5 authors"}
+]

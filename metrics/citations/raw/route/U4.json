@@ -1,0 +1,21 @@
+{
+ "id": "U4",
+ "request": {
+  "url": "https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines"
+ },
+ "status": 200,
+ "ms": 246,
+ "response": {
+  "source": {
+   "title": "",
+   "authors": [],
+   "url": "https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines",
+   "kind": "webpage"
+  },
+  "origin": "none",
+  "note": "This page doesn't publish citation details. Fill them in from the page itself.",
+  "apa": ". (n.d.). https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines",
+  "mla": ". philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines.",
+  "chicago": "“.” n.d. https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines."
+ }
+}

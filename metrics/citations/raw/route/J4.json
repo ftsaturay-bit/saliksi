@@ -1,0 +1,36 @@
+{
+ "id": "J4",
+ "request": {
+  "doi": "10.1080/2159676X.2019.1628806"
+ },
+ "status": 200,
+ "ms": 278,
+ "response": {
+  "source": {
+   "title": "Reflecting on reflexive thematic analysis",
+   "authors": [
+    {
+     "firstName": "Virginia",
+     "lastName": "Braun"
+    },
+    {
+     "firstName": "Victoria",
+     "lastName": "Clarke"
+    }
+   ],
+   "year": "2019",
+   "journal": "Qualitative Research in Sport, Exercise and Health",
+   "volume": "11",
+   "issue": "4",
+   "pages": "589-597",
+   "doi": "10.1080/2159676X.2019.1628806",
+   "url": "https://doi.org/10.1080/2159676X.2019.1628806",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806",
+  "mla": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” Qualitative Research in Sport, Exercise and Health, vol. 11, no. 4, 2019, pp. 589-597, https://doi.org/10.1080/2159676X.2019.1628806.",
+  "chicago": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” Qualitative Research in Sport, Exercise and Health 11, no. 4 (2019): 589–597. https://doi.org/10.1080/2159676X.2019.1628806."
+ }
+}

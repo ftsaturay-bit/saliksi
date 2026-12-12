@@ -1,0 +1,32 @@
+{
+ "id": "J3",
+ "request": {
+  "doi": "10.1371/journal.pmed.0020124"
+ },
+ "status": 200,
+ "ms": 274,
+ "response": {
+  "source": {
+   "title": "Why Most Published Research Findings Are False",
+   "authors": [
+    {
+     "firstName": "John P. A.",
+     "lastName": "Ioannidis"
+    }
+   ],
+   "year": "2005",
+   "journal": "PLoS Medicine",
+   "volume": "2",
+   "issue": "8",
+   "pages": "e124",
+   "doi": "10.1371/journal.pmed.0020124",
+   "url": "https://doi.org/10.1371/journal.pmed.0020124",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Ioannidis, J. P. A. (2005). Why Most Published Research Findings Are False. PLoS Medicine, 2(8), e124. https://doi.org/10.1371/journal.pmed.0020124",
+  "mla": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” PLoS Medicine, vol. 2, no. 8, 2005, p. e124, https://doi.org/10.1371/journal.pmed.0020124.",
+  "chicago": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” PLoS Medicine 2, no. 8 (2005): e124. https://doi.org/10.1371/journal.pmed.0020124."
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "M1",
+ "request": {
+  "doi": "10.1016/S0140-6736(20)30183-5"
+ },
+ "status": 200,
+ "ms": 283,
+ "response": {
+  "source": {
+   "title": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+   "authors": [
+    {
+     "firstName": "Chaolin",
+     "lastName": "Huang"
+    },
+    {
+     "firstName": "Yeming",
+     "lastName": "Wang"
+    },
+    {
+     "firstName": "Xingwang",
+     "lastName": "Li"
+    },
+    {
+     "firstName": "Lili",
+     "lastName": "Ren"
+    },
+    {
+     "firstName": "Jianping",
+     "lastName": "Zhao"
+    },
+    {
+     "firstName": "Yi",
+     "lastName": "Hu"
+    },
+    {
+     "firstName": "Li",
+     "lastName": "Zhang"
+    },
+    {
+     "firstName": "Guohui",
+     "lastName": "Fan"
+    },
+    {
+     "firstName": "Jiuyang",
+     "lastName": "Xu"
+    },
+    {
+     "firstName": "Xiaoying",
+     "lastName": "Gu"
+    },
+    {
+     "firstName": "Zhenshun",
+     "lastName": "Cheng"
+    },
+    {
+     "firstName": "Ting",
+     "lastName": "Yu"
+    },
+    {
+     "firstName": "Jiaan",
+     "lastName": "Xia"
+    },
+    {
+     "firstName": "Yuan",
+     "lastName": "Wei"
+    },
+    {
+     "firstName": "Wenjuan",
+     "lastName": "Wu"
+    },
+    {
+     "firstName": "Xuelei",
+     "lastName": "Xie"
+    },
+    {
+     "firstName": "Wen",
+     "lastName": "Yin"
+    },
+    {
+     "firstName": "Hui",
+     "lastName": "Li"
+    },
+    {
+     "firstName": "Min",
+     "lastName": "Liu"
+    },
+    {
+     "firstName": "Yan",
+     "lastName": "Xiao"
+    },
+    {
+     "firstName": "Hong",
+     "lastName": "Gao"
+    },
+    {
+     "firstName": "Li",
+     "lastName": "Guo"
+    },
+    {
+     "firstName": "Jungang",
+     "lastName": "Xie"
+    },
+    {
+     "firstName": "Guangfa",
+     "lastName": "Wang"
+    },
+    {
+     "firstName": "Rongmeng",
+     "lastName": "Jiang"
+    },
+    {
+     "firstName": "Zhancheng",
+     "lastName": "Gao"
+    },
+    {
+     "firstName": "Qi",
+     "lastName": "Jin"
+    },
+    {
+     "firstName": "Jianwei",
+     "lastName": "Wang"
+    },
+    {
+     "firstName": "Bin",
+     "lastName": "Cao"
+    }
+   ],
+   "year": "2020",
+   "journal": "The Lancet",
+   "volume": "395",
+   "issue": "10223",
+   "pages": "497-506",
+   "doi": "10.1016/S0140-6736(20)30183-5",
+   "url": "https://doi.org/10.1016/S0140-6736(20)30183-5",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Huang, C., Wang, Y., Li, X., Ren, L., Zhao, J., Hu, Y., Zhang, L., Fan, G., Xu, J., Gu, X., Cheng, Z., Yu, T., Xia, J., Wei, Y., Wu, W., Xie, X., Yin, W., Li, H., Liu, M., . . . Cao, B. (2020). Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China. The Lancet, 395(10223), 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5",
+  "mla": "Huang, Chaolin, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” The Lancet, vol. 395, no. 10223, 2020, pp. 497-506, https://doi.org/10.1016/S0140-6736(20)30183-5.",
+  "chicago": "Huang, Chaolin, Yeming Wang, Xingwang Li, Lili Ren, Jianping Zhao, Yi Hu, Li Zhang, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” The Lancet 395, no. 10223 (2020): 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5."
+ }
+}

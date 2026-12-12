@@ -1,0 +1,141 @@
+  0 /api/autocomplete            empty body                                     500      99ms 5xx-unhandled-empty
+  1 /api/autocomplete            invalid JSON                                   500      25ms 5xx-unhandled-empty
+  2 /api/autocomplete            {} (no text)                                   200      18ms 2xx-ok
+  3 /api/autocomplete            text: number                                   500     204ms 5xx-unhandled-empty
+  4 /api/autocomplete            text 50k chars                                 200     618ms 2xx-ok
+  5 /api/autocomplete            text Tagalog/unicode                           200     485ms 2xx-ok
+  6 /api/bibliography            empty body                                     500     359ms 5xx-handled-message
+  7 /api/bibliography            invalid JSON                                   500      23ms 5xx-handled-message
+  8 /api/bibliography            {} (no sources)                                500      21ms 5xx-handled-message LEAK
+  9 /api/bibliography            sources: string                                500      17ms 5xx-handled-message LEAK
+ 10 /api/bibliography            sources: [null]                                500      19ms 5xx-handled-message LEAK
+ 11 /api/bibliography            sources: [] (empty list)                       200      19ms 2xx-ok
+ 12 /api/bibliography            title 50k chars                                500     728ms 5xx-rate-limit LEAK RATE
+ 13 /api/bibliography            Tagalog/unicode source                         200    1172ms 2xx-ok
+ 14 /api/citation                empty body                                     400      68ms 4xx-clear
+ 15 /api/citation                invalid JSON                                   400      15ms 4xx-clear
+ 16 /api/citation                {} (nothing)                                   400      15ms 4xx-clear
+ 17 /api/citation                url: number                                    500      98ms 5xx-unhandled-empty
+ 18 /api/citation                doi: malformed 'not-a-doi'                     400      15ms 4xx-clear
+ 19 /api/citation                doi: well-formed but nonexistent               200    1312ms 2xx-ok
+ 20 /api/citation                url: malformed 'htp:/bad url'                  200      14ms 2xx-ok
+ 21 /api/citation                url: http://127.0.0.1:3000/ (internal address) 200     233ms 2xx-accepted-bad-input
+ 22 /api/citation                text 50k chars                                 200     943ms 2xx-ok
+ 23 /api/citation                text Tagalog/unicode                           200    1070ms 2xx-ok
+ 24 /api/credibility             empty body                                     400      17ms 4xx-clear
+ 25 /api/credibility             invalid JSON                                   400      20ms 4xx-clear
+ 26 /api/credibility             {} (nothing)                                   400      17ms 4xx-clear
+ 27 /api/credibility             doi: malformed 'abc'                           400      14ms 4xx-clear
+ 28 /api/credibility             doi: bad percent-escape '10.1000/%ZZ'          500     171ms 5xx-unhandled-empty
+ 29 /api/credibility             doi: well-formed but nonexistent               404     409ms 4xx-clear
+ 30 /api/credibility             url: bad percent-escape 'http://example.com/100%' 500     111ms 5xx-unhandled-empty
+ 31 /api/credibility             url: 'not a url'                               200     860ms 2xx-accepted-bad-input
+ 32 /api/credibility             text: number                                   500      87ms 5xx-unhandled-empty
+ 33 /api/credibility             text 50k chars                                 502     674ms 5xx-handled-message
+ 34 /api/credibility             text Tagalog/unicode                           500     166ms 5xx-unhandled-empty
+ 35 /api/defenders/question      empty body                                     500     363ms 5xx-handled-message
+ 36 /api/defenders/question      invalid JSON                                   500      20ms 5xx-handled-message
+ 37 /api/defenders/question      {} (nothing)                                   400      23ms 4xx-clear
+ 38 /api/defenders/question      text: number                                   500     146ms 5xx-handled-message
+ 39 /api/defenders/question      text 50k chars                                 200    1066ms 2xx-ok
+ 40 /api/defenders/question      Tagalog/unicode                                200     809ms 2xx-ok
+ 41 /api/defenders/evaluate      empty body                                     200     344ms 2xx-accepted-bad-input
+ 42 /api/defenders/evaluate      invalid JSON                                   200      15ms 2xx-accepted-bad-input
+ 43 /api/defenders/evaluate      {} (nothing)                                   400      18ms 4xx-clear
+ 44 /api/defenders/evaluate      answer 50k chars                               200     841ms 2xx-ok
+ 45 /api/defenders/evaluate      Tagalog/unicode                                200     854ms 2xx-ok
+ 46 /api/export                  empty body                                     500    2491ms 5xx-handled-message
+ 47 /api/export                  invalid JSON                                   500      18ms 5xx-handled-message
+ 48 /api/export                  {} (nothing)                                   500     419ms 5xx-handled-message
+ 49 /api/export                  content: number                                500     247ms 5xx-handled-message
+ 50 /api/export                  title with emoji                               500     113ms 5xx-handled-message
+ 51 /api/export                  title with quote + CRLF                        500     109ms 5xx-handled-message
+ 52 /api/export                  title with ñ only                              200      42ms 2xx-ok
+ 53 /api/export                  content 50k chars                              200      34ms 2xx-ok
+ 54 /api/export                  content Tagalog/unicode                        200      38ms 2xx-ok
+ 55 /api/extract-pdf             empty body                                     500    1813ms 5xx-handled-message
+ 56 /api/extract-pdf             JSON instead of multipart                      500      37ms 5xx-handled-message
+ 57 /api/extract-pdf             multipart without file                         400      25ms 4xx-clear
+ 58 /api/extract-pdf             file field is a string                         500      95ms 5xx-handled-message
+ 59 /api/extract-pdf             text file named .pdf                           500     781ms 5xx-handled-message
+ 60 /api/extract-pdf             valid PDF with no text                         422      24ms 4xx-clear
+ 61 /api/pdf-info                empty body                                     500     275ms 5xx-handled-message
+ 62 /api/pdf-info                JSON instead of multipart                      500      20ms 5xx-handled-message
+ 63 /api/pdf-info                multipart without file                         400      18ms 4xx-clear
+ 64 /api/pdf-info                file field is a string                         500     109ms 5xx-handled-message LEAK
+ 65 /api/pdf-info                text file named .pdf                           500     599ms 5xx-handled-message
+ 66 /api/pdf-info                valid PDF with no text                         422      20ms 4xx-clear
+ 67 /api/gaps                    empty body                                     500     211ms 5xx-unhandled-empty
+ 68 /api/gaps                    invalid JSON                                   500      23ms 5xx-unhandled-empty
+ 69 /api/gaps                    {} (no articles)                               400      18ms 4xx-clear
+ 70 /api/gaps                    articles: string                               500     101ms 5xx-unhandled-empty
+ 71 /api/gaps                    articles: [null]                               500     116ms 5xx-unhandled-empty
+ 72 /api/gaps                    abstract 50k chars                             500     672ms 5xx-handled-message
+ 73 /api/gaps                    Tagalog/unicode                                200    1271ms 2xx-ok
+ 74 /api/generate-context        empty body                                     500      98ms 5xx-handled-message
+ 75 /api/generate-context        invalid JSON                                   500      27ms 5xx-handled-message
+ 76 /api/generate-context        {} (nothing)                                   400      19ms 4xx-clear
+ 77 /api/generate-context        fields: string                                 500      94ms 5xx-handled-message
+ 78 /api/generate-context        location 50k chars                             500    1468ms 5xx-handled-message
+ 79 /api/generate-context        Tagalog/unicode                                200    1100ms 2xx-ok
+ 80 /api/generate-gap-topics     empty body                                     500     287ms 5xx-handled-message
+ 81 /api/generate-gap-topics     invalid JSON                                   500      19ms 5xx-handled-message
+ 82 /api/generate-gap-topics     {} (no title)                                  400      17ms 4xx-clear
+ 83 /api/generate-gap-topics     title 50k chars                                500     699ms 5xx-handled-message
+ 84 /api/generate-gap-topics     Tagalog/unicode                                200    1792ms 2xx-ok
+ 85 /api/generate-problem-topics empty body                                     500      92ms 5xx-handled-message
+ 86 /api/generate-problem-topics invalid JSON                                   500      20ms 5xx-handled-message
+ 87 /api/generate-problem-topics {} (no title)                                  400      18ms 4xx-clear
+ 88 /api/generate-problem-topics title 50k chars                                500     907ms 5xx-handled-message
+ 89 /api/generate-problem-topics Tagalog/unicode                                200    1379ms 2xx-ok
+ 90 /api/generate-topics         empty body                                     500      73ms 5xx-handled-message
+ 91 /api/generate-topics         invalid JSON                                   500      14ms 5xx-handled-message
+ 92 /api/generate-topics         {} (nothing)                                   400      22ms 4xx-clear
+ 93 /api/generate-topics         fields: string                                 500     133ms 5xx-handled-message
+ 94 /api/generate-topics         problems: string                               500     101ms 5xx-handled-message
+ 95 /api/generate-topics         location 50k chars                             500    1019ms 5xx-handled-message
+ 96 /api/generate-topics         Tagalog/unicode                                200    2402ms 2xx-ok
+ 97 /api/graph                   empty body                                     500     228ms 5xx-unhandled-empty
+ 98 /api/graph                   invalid JSON                                   500      17ms 5xx-unhandled-empty
+ 99 /api/graph                   {} (no articles)                               400      18ms 4xx-clear
+100 /api/graph                   articles: string                               500      77ms 5xx-unhandled-empty
+101 /api/graph                   abstract 50k chars                             500     693ms 5xx-handled-message
+102 /api/graph                   Tagalog/unicode                                200    2663ms 2xx-ok
+103 /api/layman                  empty body                                     500      89ms 5xx-unhandled-empty
+104 /api/layman                  invalid JSON                                   500      23ms 5xx-unhandled-empty
+105 /api/layman                  {} (nothing)                                   400      22ms 4xx-clear
+106 /api/layman                  abstract 50k chars                             500     973ms 5xx-handled-message
+107 /api/layman                  Tagalog/unicode                                200     962ms 2xx-ok
+108 /api/research                empty body                                     500      19ms 5xx-handled-message
+109 /api/research                invalid JSON                                   500      19ms 5xx-handled-message
+110 /api/research                {} (no query)                                  400      18ms 4xx-clear
+111 /api/research                query: empty string                            400      18ms 4xx-clear
+112 /api/research                page: 'abc' (wrong type)                       200    1741ms 2xx-ok
+113 /api/research                query 50k chars                                200    1058ms 2xx-ok
+114 /api/research                query Tagalog/unicode                          200    1804ms 2xx-ok
+115 /api/suggestions             empty body                                     500      22ms 5xx-unhandled-empty
+116 /api/suggestions             invalid JSON                                   500      26ms 5xx-unhandled-empty
+117 /api/suggestions             query: number                                  500     192ms 5xx-unhandled-empty
+118 /api/suggestions             query 50k chars                                500     867ms 5xx-handled-message
+119 /api/suggestions             Tagalog/unicode                                200     819ms 2xx-ok
+120 /api/synthesis               empty body                                     500      75ms 5xx-unhandled-empty
+121 /api/synthesis               invalid JSON                                   500      18ms 5xx-unhandled-empty
+122 /api/synthesis               {} (no articles)                               400      18ms 4xx-clear
+123 /api/synthesis               articles: string                               500     136ms 5xx-unhandled-empty
+124 /api/synthesis               abstracts 2x25k chars                          500     891ms 5xx-rate-limit LEAK RATE
+125 /api/synthesis               Tagalog/unicode contradiction mode             200    1110ms 2xx-ok
+126 /api/writer                  empty body                                     500      98ms 5xx-unhandled-empty
+127 /api/writer                  invalid JSON                                   500      17ms 5xx-unhandled-empty
+128 /api/writer                  {} (no message)                                400      15ms 4xx-clear
+129 /api/writer                  history: string                                500      88ms 5xx-unhandled-empty
+130 /api/writer                  context.vaultSources: string                   500      83ms 5xx-unhandled-empty
+131 /api/writer                  message 50k chars                              500     921ms 5xx-handled-message
+132 /api/writer                  Tagalog/unicode                                200    1417ms 2xx-ok LEAK
+133 /api/writer/autocomplete     empty body                                     500      79ms 5xx-handled-message
+134 /api/writer/autocomplete     invalid JSON                                   500      18ms 5xx-handled-message
+135 /api/writer/autocomplete     {} (no prompt)                                 400      16ms 4xx-clear
+136 /api/writer/autocomplete     sources: string                                500     117ms 5xx-handled-message
+137 /api/writer/autocomplete     sources: [null]                                500     140ms 5xx-handled-message
+138 /api/writer/autocomplete     prompt 50k chars                               500     986ms 5xx-handled-message
+139 /api/writer/autocomplete     Tagalog/unicode                                200     704ms 2xx-ok
+done: 140 cases -> C:\Users\Francis\hackfest\metrics\reliability\raw-robustness.json

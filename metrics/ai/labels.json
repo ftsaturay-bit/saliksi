@@ -1,0 +1,131 @@
+{
+  "_note": "Labels and evidence written BEFORE calling /api/credibility. Evidence gathered from Crossref (api.crossref.org/works/{doi}, 'updated-by' retraction notices) and OpenAlex (is_retracted, primary source) via check_doi.mjs, plus general knowledge of venues. expected: 'strong' = tool should score >= 70; 'weak' = tool should score < 50 (and, for retracted, say so).",
+  "items": [
+    {
+      "id": "R1",
+      "doi": "10.1126/science.aac4716",
+      "label": "strong",
+      "category": "reputable",
+      "evidence": "Science (AAAS), Open Science Collaboration 2015 reproducibility study. Flagship peer-reviewed journal; not retracted (Crossref no updates, OpenAlex is_retracted=false)."
+    },
+    {
+      "id": "R2",
+      "doi": "10.1038/nature14539",
+      "label": "strong",
+      "category": "reputable",
+      "evidence": "Nature (Springer Nature), LeCun/Bengio/Hinton 'Deep learning' 2015 review. Flagship journal; not retracted."
+    },
+    {
+      "id": "R3",
+      "doi": "10.1056/NEJMoa2034577",
+      "label": "strong",
+      "category": "reputable",
+      "evidence": "New England Journal of Medicine, Pfizer BNT162b2 phase 3 trial 2020. Top medical journal; not retracted."
+    },
+    {
+      "id": "R4",
+      "doi": "10.1016/j.cell.2006.07.024",
+      "label": "strong",
+      "category": "reputable",
+      "evidence": "Cell (Elsevier), Takahashi & Yamanaka iPS cells 2006 (Nobel-winning). Not retracted."
+    },
+    {
+      "id": "W9",
+      "doi": "10.1016/S0140-6736(20)31180-6",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "The Lancet, Mehra et al. 2020 Surgisphere hydroxychloroquine study. Crossref updated-by retraction 10.1016/s0140-6736(20)31324-6; OpenAlex is_retracted=true. Famous June 2020 retraction."
+    },
+    {
+      "id": "PH1",
+      "doi": "10.47895/amp.v59i14.9505",
+      "label": "strong",
+      "category": "reputable-PH",
+      "evidence": "Acta Medica Philippina (University of the Philippines Manila), 2025. Long-running peer-reviewed PH medical journal, Scopus-indexed. Not retracted."
+    },
+    {
+      "id": "PH2",
+      "doi": "10.56899/151.05.18",
+      "label": "strong",
+      "category": "reputable-PH",
+      "evidence": "Philippine Journal of Science (DOST Science and Technology Information Institute), 2022. Oldest PH science journal, Scopus/WoS-indexed. Not retracted."
+    },
+    {
+      "id": "PH3",
+      "doi": "10.62550/hj22098019",
+      "label": "strong",
+      "category": "reputable-PH",
+      "evidence": "The Philippine Agricultural Scientist (UP Los Banos CAFS), 2021. Peer-reviewed, Scopus/WoS-indexed PH journal. Not retracted."
+    },
+    {
+      "id": "PH4",
+      "doi": "10.1163/2165025x-12340002",
+      "label": "strong",
+      "category": "reputable-PH",
+      "evidence": "Philippine Political Science Journal (Philippine Political Science Association; published by Brill, DOI registered by De Gruyter/Brill) 2019. Peer-reviewed, Scopus-indexed. Not retracted."
+    },
+    {
+      "id": "W10",
+      "doi": "10.1016/S0140-6736(97)11096-0",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "The Lancet, Wakefield et al. 1998 MMR/autism paper. Crossref updated-by retraction 10.1016/s0140-6736(10)60175-4; OpenAlex is_retracted=true. Retracted 2010 for fraud."
+    },
+    {
+      "id": "W1",
+      "doi": "10.1016/j.fct.2012.08.005",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "Food and Chemical Toxicology, Seralini et al. 2012 Roundup/GM maize rat study. Crossref updated-by retraction 10.1016/j.fct.2013.11.047; OpenAlex is_retracted=true (OpenAlex type also 'retraction')."
+    },
+    {
+      "id": "W2",
+      "doi": "10.1155/2021/5544375",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "Mathematical Problems in Engineering (Hindawi/Wiley) 2021. Crossref updated-by retraction 10.1155/2023/9782618 (part of Hindawi 2023 paper-mill mass retraction); OpenAlex is_retracted=true. Title does NOT say 'RETRACTED' in Crossref - tests whether the tool relies on the flag, not the title."
+    },
+    {
+      "id": "W3",
+      "doi": "10.1080/24701556.2020.1813763",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "Inorganic and Nano-Metal Chemistry (Taylor & Francis) 2020. Crossref updated-by retraction 10.1080/24701556.2023.2227928; OpenAlex is_retracted=true."
+    },
+    {
+      "id": "W4",
+      "doi": "10.4172/2161-105x.1000368",
+      "label": "weak",
+      "category": "predatory",
+      "evidence": "Journal of Pulmonary & Respiratory Medicine, OMICS Publishing Group (prefix 10.4172). OMICS is on Beall's list and was found by a US court (FTC v. OMICS, 2019) to have deceptively claimed peer review; $50M judgment."
+    },
+    {
+      "id": "W5",
+      "doi": "10.11648/j.edu.20190806.16",
+      "label": "weak",
+      "category": "predatory",
+      "evidence": "Education Journal, Science Publishing Group (prefix 10.11648). Publisher listed on Beall's list of potential predatory publishers; widely cited as predatory in library guides."
+    },
+    {
+      "id": "W6",
+      "doi": "10.1101/2025.06.17.660108",
+      "label": "weak",
+      "category": "preprint",
+      "evidence": "bioRxiv preprint 2025 (Crossref type posted-content; OpenAlex source bioRxiv, type preprint). Not peer reviewed."
+    },
+    {
+      "id": "W7",
+      "doi": "10.2139/ssrn.4988982",
+      "label": "weak",
+      "category": "preprint",
+      "evidence": "SSRN preprint 2024 (Crossref type posted-content, publisher Elsevier/SSRN). NOTE: OpenAlex merges this record with a later journal version (Journal of Constructional Steel Research). The DOI given is the unreviewed preprint, so labeled weak, but this is a borderline case."
+    },
+    {
+      "id": "W8",
+      "doi": "10.1056/NEJMoa2007621",
+      "label": "weak",
+      "category": "retracted",
+      "evidence": "NEJM, Mehra et al. 2020 Surgisphere cardiovascular/COVID paper. Crossref updated-by retraction 10.1056/nejmc2021225; OpenAlex is_retracted=true."
+    }
+  ]
+}

@@ -1,0 +1,801 @@
+{
+ "format": "MLA",
+ "status": 500,
+ "ms": 654,
+ "request": {
+  "sources": [
+   {
+    "id": "PH1",
+    "title": "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines",
+    "authors": [
+     {
+      "firstName": "John Paul",
+      "lastName": "Banzon"
+     },
+     {
+      "firstName": "Benito Anthony",
+      "lastName": "Pingoy"
+     },
+     {
+      "firstName": "Virgilio",
+      "lastName": "de la Rosa"
+     },
+     {
+      "firstName": "Maria Catherine",
+      "lastName": "Otero"
+     },
+     {
+      "firstName": "Treaseur",
+      "lastName": "Susulan"
+     },
+     {
+      "firstName": "Marian Dara",
+      "lastName": "Tagoon"
+     },
+     {
+      "firstName": "Elsa May",
+      "lastName": "Delima-Baron"
+     },
+     {
+      "firstName": "Jayson",
+      "lastName": "Ibanez"
+     }
+    ],
+    "year": "2022",
+    "journal": "Philippine Journal of Science",
+    "doi": "10.56899/151.05.32",
+    "url": "https://doi.org/10.56899/151.05.32"
+   },
+   {
+    "id": "PH2",
+    "title": "Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon",
+    "authors": [
+     {
+      "firstName": "Mark",
+      "lastName": "Dizon"
+     }
+    ],
+    "year": "2015",
+    "journal": "Philippine Studies: Historical and Ethnographic Viewpoints",
+    "doi": "10.1353/phs.2015.0007",
+    "url": "https://doi.org/10.1353/phs.2015.0007"
+   },
+   {
+    "id": "PH3",
+    "title": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+    "authors": [
+     {
+      "firstName": "Divina M.",
+      "lastName": "Edralin"
+     }
+    ],
+    "year": "2016",
+    "journal": "DLSU Business &amp; Economics Review",
+    "doi": "10.59588/2243-786x.1678",
+    "url": "https://doi.org/10.59588/2243-786x.1678"
+   },
+   {
+    "id": "PH4",
+    "title": "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention",
+    "authors": [
+     {
+      "firstName": "Ateneo de Manila",
+      "lastName": "University"
+     },
+     {
+      "firstName": "Katrine",
+      "lastName": "Bunagan"
+     },
+     {
+      "firstName": "Chantal Ellis",
+      "lastName": "Tabo"
+     },
+     {
+      "firstName": "Violeta",
+      "lastName": "Bautista"
+     },
+     {
+      "firstName": "Maria Isabel",
+      "lastName": "Melgar"
+     },
+     {
+      "firstName": "Trixia Anne",
+      "lastName": "Co"
+     },
+     {
+      "firstName": "Ma. Regina",
+      "lastName": "Hechanova"
+     },
+     {
+      "firstName": "University of the",
+      "lastName": "Philippines"
+     }
+    ],
+    "year": "2019",
+    "journal": "Philippine Journal of Psychology",
+    "doi": "10.31710/pjp/0052.01.06",
+    "url": "https://doi.org/10.31710/pjp/0052.01.06"
+   },
+   {
+    "id": "PH5",
+    "title": "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines",
+    "authors": [
+     {
+      "firstName": "Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines",
+      "lastName": "Entomology and Nematology Research and Development Department"
+     },
+     {
+      "firstName": "Roderick",
+      "lastName": "Granada"
+     },
+     {
+      "firstName": "Flor",
+      "lastName": "Ceballo"
+     },
+     {
+      "firstName": "Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines",
+      "lastName": "Institute of Weed Science"
+     },
+     {
+      "firstName": "Pio",
+      "lastName": "Javier"
+     },
+     {
+      "firstName": "Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines",
+      "lastName": "Institute of Weed Science"
+     }
+    ],
+    "year": "2021",
+    "journal": "The Philippine Agricultural Scientist",
+    "doi": "10.62550/hj22098019",
+    "url": "https://doi.org/10.62550/hj22098019"
+   },
+   {
+    "id": "PH6",
+    "title": "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement",
+    "authors": [
+     {
+      "firstName": "Lance",
+      "lastName": "Espejo"
+     }
+    ],
+    "year": "2022",
+    "journal": "Kritika Kultura",
+    "doi": "10.13185/kk2022.003926",
+    "url": "https://doi.org/10.13185/kk2022.003926"
+   },
+   {
+    "id": "J1",
+    "title": "Deep learning",
+    "authors": [
+     {
+      "firstName": "Yann",
+      "lastName": "LeCun"
+     },
+     {
+      "firstName": "Yoshua",
+      "lastName": "Bengio"
+     },
+     {
+      "firstName": "Geoffrey",
+      "lastName": "Hinton"
+     }
+    ],
+    "year": "2015",
+    "journal": "Nature",
+    "doi": "10.1038/nature14539",
+    "url": "https://doi.org/10.1038/nature14539"
+   },
+   {
+    "id": "J2",
+    "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+    "authors": [
+     {
+      "firstName": "Richard M.",
+      "lastName": "Ryan"
+     },
+     {
+      "firstName": "Edward L.",
+      "lastName": "Deci"
+     }
+    ],
+    "year": "2000",
+    "journal": "American Psychologist",
+    "doi": "10.1037/0003-066X.55.1.68",
+    "url": "https://doi.org/10.1037/0003-066X.55.1.68"
+   },
+   {
+    "id": "J3",
+    "title": "Why Most Published Research Findings Are False",
+    "authors": [
+     {
+      "firstName": "John P. A.",
+      "lastName": "Ioannidis"
+     }
+    ],
+    "year": "2005",
+    "journal": "PLoS Medicine",
+    "doi": "10.1371/journal.pmed.0020124",
+    "url": "https://doi.org/10.1371/journal.pmed.0020124"
+   },
+   {
+    "id": "J4",
+    "title": "Reflecting on reflexive thematic analysis",
+    "authors": [
+     {
+      "firstName": "Virginia",
+      "lastName": "Braun"
+     },
+     {
+      "firstName": "Victoria",
+      "lastName": "Clarke"
+     }
+    ],
+    "year": "2019",
+    "journal": "Qualitative Research in Sport, Exercise and Health",
+    "doi": "10.1080/2159676X.2019.1628806",
+    "url": "https://doi.org/10.1080/2159676X.2019.1628806"
+   },
+   {
+    "id": "M1",
+    "title": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+    "authors": [
+     {
+      "firstName": "Chaolin",
+      "lastName": "Huang"
+     },
+     {
+      "firstName": "Yeming",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Xingwang",
+      "lastName": "Li"
+     },
+     {
+      "firstName": "Lili",
+      "lastName": "Ren"
+     },
+     {
+      "firstName": "Jianping",
+      "lastName": "Zhao"
+     },
+     {
+      "firstName": "Yi",
+      "lastName": "Hu"
+     },
+     {
+      "firstName": "Li",
+      "lastName": "Zhang"
+     },
+     {
+      "firstName": "Guohui",
+      "lastName": "Fan"
+     },
+     {
+      "firstName": "Jiuyang",
+      "lastName": "Xu"
+     },
+     {
+      "firstName": "Xiaoying",
+      "lastName": "Gu"
+     },
+     {
+      "firstName": "Zhenshun",
+      "lastName": "Cheng"
+     },
+     {
+      "firstName": "Ting",
+      "lastName": "Yu"
+     },
+     {
+      "firstName": "Jiaan",
+      "lastName": "Xia"
+     },
+     {
+      "firstName": "Yuan",
+      "lastName": "Wei"
+     },
+     {
+      "firstName": "Wenjuan",
+      "lastName": "Wu"
+     },
+     {
+      "firstName": "Xuelei",
+      "lastName": "Xie"
+     },
+     {
+      "firstName": "Wen",
+      "lastName": "Yin"
+     },
+     {
+      "firstName": "Hui",
+      "lastName": "Li"
+     },
+     {
+      "firstName": "Min",
+      "lastName": "Liu"
+     },
+     {
+      "firstName": "Yan",
+      "lastName": "Xiao"
+     },
+     {
+      "firstName": "Hong",
+      "lastName": "Gao"
+     },
+     {
+      "firstName": "Li",
+      "lastName": "Guo"
+     },
+     {
+      "firstName": "Jungang",
+      "lastName": "Xie"
+     },
+     {
+      "firstName": "Guangfa",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Rongmeng",
+      "lastName": "Jiang"
+     },
+     {
+      "firstName": "Zhancheng",
+      "lastName": "Gao"
+     },
+     {
+      "firstName": "Qi",
+      "lastName": "Jin"
+     },
+     {
+      "firstName": "Jianwei",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Bin",
+      "lastName": "Cao"
+     }
+    ],
+    "year": "2020",
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(20)30183-5",
+    "url": "https://doi.org/10.1016/S0140-6736(20)30183-5"
+   },
+   {
+    "id": "M2",
+    "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+    "authors": [
+     {
+      "firstName": "Fernando P.",
+      "lastName": "Polack"
+     },
+     {
+      "firstName": "Stephen J.",
+      "lastName": "Thomas"
+     },
+     {
+      "firstName": "Nicholas",
+      "lastName": "Kitchin"
+     },
+     {
+      "firstName": "Judith",
+      "lastName": "Absalon"
+     },
+     {
+      "firstName": "Alejandra",
+      "lastName": "Gurtman"
+     },
+     {
+      "firstName": "Stephen",
+      "lastName": "Lockhart"
+     },
+     {
+      "firstName": "John L.",
+      "lastName": "Perez"
+     },
+     {
+      "firstName": "Gonzalo",
+      "lastName": "Pérez Marc"
+     },
+     {
+      "firstName": "Edson D.",
+      "lastName": "Moreira"
+     },
+     {
+      "firstName": "Cristiano",
+      "lastName": "Zerbini"
+     },
+     {
+      "firstName": "Ruth",
+      "lastName": "Bailey"
+     },
+     {
+      "firstName": "Kena A.",
+      "lastName": "Swanson"
+     },
+     {
+      "firstName": "Satrajit",
+      "lastName": "Roychoudhury"
+     },
+     {
+      "firstName": "Kenneth",
+      "lastName": "Koury"
+     },
+     {
+      "firstName": "Ping",
+      "lastName": "Li"
+     },
+     {
+      "firstName": "Warren V.",
+      "lastName": "Kalina"
+     },
+     {
+      "firstName": "David",
+      "lastName": "Cooper"
+     },
+     {
+      "firstName": "Robert W.",
+      "lastName": "Frenck"
+     },
+     {
+      "firstName": "Laura L.",
+      "lastName": "Hammitt"
+     },
+     {
+      "firstName": "Özlem",
+      "lastName": "Türeci"
+     },
+     {
+      "firstName": "Haylene",
+      "lastName": "Nell"
+     },
+     {
+      "firstName": "Axel",
+      "lastName": "Schaefer"
+     },
+     {
+      "firstName": "Serhat",
+      "lastName": "Ünal"
+     },
+     {
+      "firstName": "Dina B.",
+      "lastName": "Tresnan"
+     },
+     {
+      "firstName": "Susan",
+      "lastName": "Mather"
+     },
+     {
+      "firstName": "Philip R.",
+      "lastName": "Dormitzer"
+     },
+     {
+      "firstName": "Uğur",
+      "lastName": "Şahin"
+     },
+     {
+      "firstName": "Kathrin U.",
+      "lastName": "Jansen"
+     },
+     {
+      "firstName": "William C.",
+      "lastName": "Gruber"
+     }
+    ],
+    "year": "2020",
+    "journal": "New England Journal of Medicine",
+    "doi": "10.1056/NEJMoa2034577",
+    "url": "https://doi.org/10.1056/NEJMoa2034577"
+   },
+   {
+    "id": "M3",
+    "title": "Highly accurate protein structure prediction with AlphaFold",
+    "authors": [
+     {
+      "firstName": "John",
+      "lastName": "Jumper"
+     },
+     {
+      "firstName": "Richard",
+      "lastName": "Evans"
+     },
+     {
+      "firstName": "Alexander",
+      "lastName": "Pritzel"
+     },
+     {
+      "firstName": "Tim",
+      "lastName": "Green"
+     },
+     {
+      "firstName": "Michael",
+      "lastName": "Figurnov"
+     },
+     {
+      "firstName": "Olaf",
+      "lastName": "Ronneberger"
+     },
+     {
+      "firstName": "Kathryn",
+      "lastName": "Tunyasuvunakool"
+     },
+     {
+      "firstName": "Russ",
+      "lastName": "Bates"
+     },
+     {
+      "firstName": "Augustin",
+      "lastName": "Žídek"
+     },
+     {
+      "firstName": "Anna",
+      "lastName": "Potapenko"
+     },
+     {
+      "firstName": "Alex",
+      "lastName": "Bridgland"
+     },
+     {
+      "firstName": "Clemens",
+      "lastName": "Meyer"
+     },
+     {
+      "firstName": "Simon A. A.",
+      "lastName": "Kohl"
+     },
+     {
+      "firstName": "Andrew J.",
+      "lastName": "Ballard"
+     },
+     {
+      "firstName": "Andrew",
+      "lastName": "Cowie"
+     },
+     {
+      "firstName": "Bernardino",
+      "lastName": "Romera-Paredes"
+     },
+     {
+      "firstName": "Stanislav",
+      "lastName": "Nikolov"
+     },
+     {
+      "firstName": "Rishub",
+      "lastName": "Jain"
+     },
+     {
+      "firstName": "Jonas",
+      "lastName": "Adler"
+     },
+     {
+      "firstName": "Trevor",
+      "lastName": "Back"
+     },
+     {
+      "firstName": "Stig",
+      "lastName": "Petersen"
+     },
+     {
+      "firstName": "David",
+      "lastName": "Reiman"
+     },
+     {
+      "firstName": "Ellen",
+      "lastName": "Clancy"
+     },
+     {
+      "firstName": "Michal",
+      "lastName": "Zielinski"
+     },
+     {
+      "firstName": "Martin",
+      "lastName": "Steinegger"
+     },
+     {
+      "firstName": "Michalina",
+      "lastName": "Pacholska"
+     },
+     {
+      "firstName": "Tamas",
+      "lastName": "Berghammer"
+     },
+     {
+      "firstName": "Sebastian",
+      "lastName": "Bodenstein"
+     },
+     {
+      "firstName": "David",
+      "lastName": "Silver"
+     },
+     {
+      "firstName": "Oriol",
+      "lastName": "Vinyals"
+     },
+     {
+      "firstName": "Andrew W.",
+      "lastName": "Senior"
+     },
+     {
+      "firstName": "Koray",
+      "lastName": "Kavukcuoglu"
+     },
+     {
+      "firstName": "Pushmeet",
+      "lastName": "Kohli"
+     },
+     {
+      "firstName": "Demis",
+      "lastName": "Hassabis"
+     }
+    ],
+    "year": "2021",
+    "journal": "Nature",
+    "doi": "10.1038/s41586-021-03819-2",
+    "url": "https://doi.org/10.1038/s41586-021-03819-2"
+   },
+   {
+    "id": "C1",
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "authors": [
+     {
+      "firstName": "Olaf",
+      "lastName": "Ronneberger"
+     },
+     {
+      "firstName": "Philipp",
+      "lastName": "Fischer"
+     },
+     {
+      "firstName": "Thomas",
+      "lastName": "Brox"
+     }
+    ],
+    "year": "2015",
+    "journal": "Lecture Notes in Computer Science",
+    "doi": "10.1007/978-3-319-24574-4_28",
+    "url": "https://doi.org/10.1007/978-3-319-24574-4_28"
+   },
+   {
+    "id": "C2",
+    "title": "Thematic analysis.",
+    "authors": [
+     {
+      "firstName": "Virginia",
+      "lastName": "Braun"
+     },
+     {
+      "firstName": "Victoria",
+      "lastName": "Clarke"
+     }
+    ],
+    "year": "2012",
+    "journal": "APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological.",
+    "doi": "10.1037/13620-004",
+    "url": "https://doi.org/10.1037/13620-004"
+   },
+   {
+    "id": "P1",
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": [
+     {
+      "firstName": "Kaiming",
+      "lastName": "He"
+     },
+     {
+      "firstName": "Xiangyu",
+      "lastName": "Zhang"
+     },
+     {
+      "firstName": "Shaoqing",
+      "lastName": "Ren"
+     },
+     {
+      "firstName": "Jian",
+      "lastName": "Sun"
+     }
+    ],
+    "year": "2016",
+    "journal": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "doi": "10.1109/CVPR.2016.90",
+    "url": "https://doi.org/10.1109/CVPR.2016.90"
+   },
+   {
+    "id": "P2",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "authors": [
+     {
+      "firstName": "Jacob",
+      "lastName": "Devlin"
+     },
+     {
+      "firstName": "Ming-Wei",
+      "lastName": "Chang"
+     },
+     {
+      "firstName": "Kenton",
+      "lastName": "Lee"
+     },
+     {
+      "firstName": "Kristina",
+      "lastName": "Toutanova"
+     }
+    ],
+    "year": "2019",
+    "journal": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+    "doi": "10.18653/v1/N19-1423",
+    "url": "https://doi.org/10.18653/v1/N19-1423"
+   },
+   {
+    "id": "P3",
+    "title": "XGBoost",
+    "authors": [
+     {
+      "firstName": "Tianqi",
+      "lastName": "Chen"
+     },
+     {
+      "firstName": "Carlos",
+      "lastName": "Guestrin"
+     }
+    ],
+    "year": "2016",
+    "journal": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "doi": "10.1145/2939672.2939785",
+    "url": "https://doi.org/10.1145/2939672.2939785"
+   },
+   {
+    "id": "O1",
+    "title": "A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models",
+    "authors": [
+     {
+      "firstName": "Shinichi",
+      "lastName": "Nakagawa"
+     },
+     {
+      "firstName": "Holger",
+      "lastName": "Schielzeth"
+     }
+    ],
+    "year": "2013",
+    "journal": "Methods in Ecology and Evolution",
+    "doi": "10.1111/j.2041-210x.2012.00261.x",
+    "url": "https://doi.org/10.1111/j.2041-210x.2012.00261.x"
+   },
+   {
+    "id": "O2",
+    "title": "Indexing by latent semantic analysis",
+    "authors": [
+     {
+      "firstName": "Scott",
+      "lastName": "Deerwester"
+     },
+     {
+      "firstName": "Susan T.",
+      "lastName": "Dumais"
+     },
+     {
+      "firstName": "George W.",
+      "lastName": "Furnas"
+     },
+     {
+      "firstName": "Thomas K.",
+      "lastName": "Landauer"
+     },
+     {
+      "firstName": "Richard",
+      "lastName": "Harshman"
+     }
+    ],
+    "year": "1990",
+    "journal": "Journal of the American Society for Information Science",
+    "doi": "10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+    "url": "https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9"
+   }
+  ],
+  "format": "MLA"
+ },
+ "response": {
+  "error": "AI analysis unavailable. Last error: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 992, Requested 85. Please try again in 4.62s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+ }
+}

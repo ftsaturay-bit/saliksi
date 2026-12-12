@@ -1,0 +1,31 @@
+{
+ "id": "PH3",
+ "request": {
+  "doi": "10.59588/2243-786x.1678"
+ },
+ "status": 200,
+ "ms": 287,
+ "response": {
+  "source": {
+   "title": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+   "authors": [
+    {
+     "firstName": "Divina M.",
+     "lastName": "Edralin"
+    }
+   ],
+   "year": "2016",
+   "journal": "DLSU Business &amp; Economics Review",
+   "volume": "26",
+   "issue": "1",
+   "doi": "10.59588/2243-786x.1678",
+   "url": "https://doi.org/10.59588/2243-786x.1678",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Edralin, D. M. (2016). Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines. DLSU Business &amp; Economics Review, 26(1). https://doi.org/10.59588/2243-786x.1678",
+  "mla": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” DLSU Business &amp; Economics Review, vol. 26, no. 1, 2016, https://doi.org/10.59588/2243-786x.1678.",
+  "chicago": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” DLSU Business &amp; Economics Review 26, no. 1 (2016). https://doi.org/10.59588/2243-786x.1678."
+ }
+}

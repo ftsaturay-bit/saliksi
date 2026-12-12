@@ -1,0 +1,2817 @@
+{
+ "summary": {
+  "n": 20,
+  "styles": {
+   "APA": {
+    "fullyCorrect": 6,
+    "fullyCorrectPct": 30,
+    "fullyCorrectJournalArticles": "6/15",
+    "fullyCorrectExcludingCrossrefDataErrors": "6/17",
+    "fieldAccuracyPct": 85.5,
+    "fieldChecks": "141/165",
+    "perField": {
+     "authors": "17/20 (85%)",
+     "year": "20/20 (100%)",
+     "title": "7/20 (35%)",
+     "container": "18/20 (90%)",
+     "volume": "19/20 (95%)",
+     "issue": "20/20 (100%)",
+     "pages": "20/20 (100%)",
+     "doi": "20/20 (100%)",
+     "type": "0/5 (0%)"
+    },
+    "fullyCorrectIgnoringTitleCase": "9/20",
+    "italicsOk": "20/20"
+   },
+   "MLA": {
+    "fullyCorrect": 4,
+    "fullyCorrectPct": 20,
+    "fullyCorrectJournalArticles": "4/15",
+    "fullyCorrectExcludingCrossrefDataErrors": "4/17",
+    "fieldAccuracyPct": 87.9,
+    "fieldChecks": "145/165",
+    "perField": {
+     "authors": "18/20 (90%)",
+     "year": "20/20 (100%)",
+     "title": "10/20 (50%)",
+     "container": "18/20 (90%)",
+     "volume": "19/20 (95%)",
+     "issue": "20/20 (100%)",
+     "pages": "20/20 (100%)",
+     "doi": "20/20 (100%)",
+     "type": "0/5 (0%)"
+    },
+    "fullyCorrectIgnoringTitleCase": "10/20",
+    "italicsOk": "20/20"
+   },
+   "Chicago": {
+    "fullyCorrect": 4,
+    "fullyCorrectPct": 20,
+    "fullyCorrectJournalArticles": "4/15",
+    "fullyCorrectExcludingCrossrefDataErrors": "4/17",
+    "fieldAccuracyPct": 87.9,
+    "fieldChecks": "145/165",
+    "perField": {
+     "authors": "18/20 (90%)",
+     "year": "20/20 (100%)",
+     "title": "10/20 (50%)",
+     "container": "18/20 (90%)",
+     "volume": "19/20 (95%)",
+     "issue": "20/20 (100%)",
+     "pages": "20/20 (100%)",
+     "doi": "20/20 (100%)",
+     "type": "0/5 (0%)"
+    },
+    "fullyCorrectIgnoringTitleCase": "10/20",
+    "italicsOk": "20/20"
+   }
+  },
+  "meta": {
+   "authors": "18/20",
+   "year": "20/20",
+   "title": "19/20",
+   "container": "18/20",
+   "volume": "19/20",
+   "issue": "20/20",
+   "pages": "20/20",
+   "doi": "20/20"
+  }
+ },
+ "items": [
+  {
+   "id": "PH1",
+   "doi": "10.56899/151.05.32",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "PH1",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.56899/151.05.32",
+    "authors": [
+     {
+      "family": "Banzon",
+      "given": "John Paul"
+     },
+     {
+      "family": "Pingoy",
+      "given": "Benito Anthony"
+     },
+     {
+      "family": "de la Rosa",
+      "given": "Virgilio"
+     },
+     {
+      "family": "Otero",
+      "given": "Maria Catherine"
+     },
+     {
+      "family": "Susulan",
+      "given": "Treaseur"
+     },
+     {
+      "family": "Tagoon",
+      "given": "Marian Dara"
+     },
+     {
+      "family": "Delima-Baron",
+      "given": "Elsa May"
+     },
+     {
+      "family": "Ibanez",
+      "given": "Jayson"
+     }
+    ],
+    "year": "2022",
+    "yearAlt": "2022",
+    "fullTitle": "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines",
+    "apaTitles": [
+     "Diversity of bird species in urban green spaces of Davao City, Mindanao, Philippines"
+    ],
+    "tcTitles": [
+     "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines"
+    ],
+    "container": "Philippine Journal of Science",
+    "volume": "151",
+    "issue": "5",
+    "p1": null,
+    "p2": null,
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Banzon, J. P., Pingoy, B. A., de la Rosa, V., Otero, M. C., Susulan, T., Tagoon, M. D., Delima-Baron, E. M., & Ibanez, J. (2022). Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines. Philippine Journal of Science, 151(5). https://doi.org/10.56899/151.05.32",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"Diversity of bird species in urban green spaces of Davao City, Mindanao, Philippines\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Banzon, J. P., Pingoy, B. A., de la Rosa, V., Otero, M. C., Susulan, T., Tagoon, M. D., Delima-Baron, E. M., &amp; Ibanez, J. (2022). Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines. <i>Philippine Journal of Science</i>, <i>151</i>(5). https://doi.org/10.56899/151.05.32"
+     }
+    },
+    "MLA": {
+     "output": "Banzon, John Paul, et al. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” Philippine Journal of Science, vol. 151, no. 5, 2022, https://doi.org/10.56899/151.05.32.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Banzon, John Paul, et al. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” <i>Philippine Journal of Science</i>, vol. 151, no. 5, 2022, https://doi.org/10.56899/151.05.32."
+     }
+    },
+    "Chicago": {
+     "output": "Banzon, John Paul, Benito Anthony Pingoy, Virgilio de la Rosa, Maria Catherine Otero, Treaseur Susulan, Marian Dara Tagoon, Elsa May Delima-Baron, and Jayson Ibanez. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” Philippine Journal of Science 151, no. 5 (2022). https://doi.org/10.56899/151.05.32.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Banzon, John Paul, Benito Anthony Pingoy, Virgilio de la Rosa, Maria Catherine Otero, Treaseur Susulan, Marian Dara Tagoon, Elsa May Delima-Baron, and Jayson Ibanez. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” <i>Philippine Journal of Science</i> 151, no. 5 (2022). https://doi.org/10.56899/151.05.32."
+     }
+    }
+   }
+  },
+  {
+   "id": "PH2",
+   "doi": "10.1353/phs.2015.0007",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "PH2",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.1353/phs.2015.0007",
+    "authors": [
+     {
+      "family": "Dizon",
+      "given": "Mark"
+     }
+    ],
+    "year": "2015",
+    "yearAlt": "2015",
+    "fullTitle": "Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon",
+    "apaTitles": [
+     "Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century Aeta and Ilongot in Eastern Central Luzon",
+     "Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century Aeta and Ilongot in eastern Central Luzon"
+    ],
+    "tcTitles": [
+     "Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon"
+    ],
+    "container": "Philippine Studies: Historical and Ethnographic Viewpoints",
+    "volume": "63",
+    "issue": "1",
+    "p1": "3",
+    "p2": "38",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Dizon, M. (2015). Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon. Philippine Studies: Historical and Ethnographic Viewpoints, 63(1), 3–38. https://doi.org/10.1353/phs.2015.0007",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century Aeta and Ilongot in Eastern Central Luzon\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Dizon, M. (2015). Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon. <i>Philippine Studies: Historical and Ethnographic Viewpoints</i>, <i>63</i>(1), 3–38. https://doi.org/10.1353/phs.2015.0007"
+     }
+    },
+    "MLA": {
+     "output": "Dizon, Mark. “Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon.” Philippine Studies: Historical and Ethnographic Viewpoints, vol. 63, no. 1, 2015, pp. 3-38, https://doi.org/10.1353/phs.2015.0007.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Dizon, Mark. “Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon.” <i>Philippine Studies: Historical and Ethnographic Viewpoints</i>, vol. 63, no. 1, 2015, pp. 3-38, https://doi.org/10.1353/phs.2015.0007."
+     }
+    },
+    "Chicago": {
+     "output": "Dizon, Mark. “Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon.” Philippine Studies: Historical and Ethnographic Viewpoints 63, no. 1 (2015): 3–38. https://doi.org/10.1353/phs.2015.0007.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Dizon, Mark. “Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon.” <i>Philippine Studies: Historical and Ethnographic Viewpoints</i> 63, no. 1 (2015): 3–38. https://doi.org/10.1353/phs.2015.0007."
+     }
+    }
+   }
+  },
+  {
+   "id": "PH3",
+   "doi": "10.59588/2243-786x.1678",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "PH3",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.59588/2243-786x.1678",
+    "authors": [
+     {
+      "family": "Edralin",
+      "given": "Divina M."
+     }
+    ],
+    "year": "2016",
+    "yearAlt": "2016",
+    "fullTitle": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+    "apaTitles": [
+     "Good work through decent work: Practices of sixteen unionized firms in the Philippines"
+    ],
+    "tcTitles": [
+     "Good Work through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+     "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines"
+    ],
+    "container": "DLSU Business & Economics Review",
+    "volume": "26",
+    "issue": "1",
+    "p1": null,
+    "p2": null,
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": false,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Edralin, D. M. (2016). Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines. DLSU Business &amp; Economics Review, 26(1). https://doi.org/10.59588/2243-786x.1678",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"Good work through decent work: Practices of sixteen unionized firms in the Philippines\"",
+      "container": "expected \"DLSU Business & Economics Review\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Edralin, D. M. (2016). Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines. <i>DLSU Business &amp;amp; Economics Review</i>, <i>26</i>(1). https://doi.org/10.59588/2243-786x.1678"
+     }
+    },
+    "MLA": {
+     "output": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” DLSU Business &amp; Economics Review, vol. 26, no. 1, 2016, https://doi.org/10.59588/2243-786x.1678.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "container": "expected \"DLSU Business & Economics Review\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” <i>DLSU Business &amp;amp; Economics Review</i>, vol. 26, no. 1, 2016, https://doi.org/10.59588/2243-786x.1678."
+     }
+    },
+    "Chicago": {
+     "output": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” DLSU Business &amp; Economics Review 26, no. 1 (2016). https://doi.org/10.59588/2243-786x.1678.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "container": "expected \"DLSU Business & Economics Review\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” <i>DLSU Business &amp;amp; Economics Review</i> 26, no. 1 (2016). https://doi.org/10.59588/2243-786x.1678."
+     }
+    }
+   }
+  },
+  {
+   "id": "PH4",
+   "doi": "10.31710/pjp/0052.01.06",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": "Two affiliations (Ateneo de Manila University, University of the Philippines) are deposited in CrossRef as authors.",
+   "truth": {
+    "id": "PH4",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.31710/pjp/0052.01.06",
+    "authors": [
+     {
+      "family": "Bunagan",
+      "given": "Katrine"
+     },
+     {
+      "family": "Tabo",
+      "given": "Chantal Ellis"
+     },
+     {
+      "family": "Bautista",
+      "given": "Violeta"
+     },
+     {
+      "family": "Melgar",
+      "given": "Maria Isabel"
+     },
+     {
+      "family": "Co",
+      "given": "Trixia Anne"
+     },
+     {
+      "family": "Hechanova",
+      "given": "Ma. Regina"
+     }
+    ],
+    "year": "2019",
+    "yearAlt": "2019",
+    "fullTitle": "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention",
+    "apaTitles": [
+     "Engaging the family in recovery: Outcomes of a community-based family intervention"
+    ],
+    "tcTitles": [
+     "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention"
+    ],
+    "container": "Philippine Journal of Psychology",
+    "volume": "52",
+    "issue": "1",
+    "p1": "155",
+    "p2": "183",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": "Two affiliations (Ateneo de Manila University, University of the Philippines) are deposited in CrossRef as authors."
+   },
+   "meta": {
+    "authors": false,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "University, A. D. M., Bunagan, K., Tabo, C. E., Bautista, V., Melgar, M. I., Co, T. A., Hechanova, M. R., & Philippines, U. O. T. (2019). Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention. Philippine Journal of Psychology, 52(1), 155–183. https://doi.org/10.31710/pjp/0052.01.06",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Bunagan, K., Tabo, C. E., Bautista, V., Melgar, M. I., Co, T. A., & Hechanova, M. R.\"",
+      "title": "expected sentence case \"Engaging the family in recovery: Outcomes of a community-based family intervention\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "University, A. D. M., Bunagan, K., Tabo, C. E., Bautista, V., Melgar, M. I., Co, T. A., Hechanova, M. R., &amp; Philippines, U. O. T. (2019). Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention. <i>Philippine Journal of Psychology</i>, <i>52</i>(1), 155–183. https://doi.org/10.31710/pjp/0052.01.06"
+     }
+    },
+    "MLA": {
+     "output": "University, Ateneo de Manila, et al. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” Philippine Journal of Psychology, vol. 52, no. 1, 2019, pp. 155-183, https://doi.org/10.31710/pjp/0052.01.06.",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Bunagan, Katrine, et al.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "University, Ateneo de Manila, et al. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” <i>Philippine Journal of Psychology</i>, vol. 52, no. 1, 2019, pp. 155-183, https://doi.org/10.31710/pjp/0052.01.06."
+     }
+    },
+    "Chicago": {
+     "output": "University, Ateneo de Manila, Katrine Bunagan, Chantal Ellis Tabo, Violeta Bautista, Maria Isabel Melgar, Trixia Anne Co, Ma. Regina Hechanova, and University of the Philippines. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” Philippine Journal of Psychology 52, no. 1 (2019): 155–183. https://doi.org/10.31710/pjp/0052.01.06.",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Bunagan, Katrine, Chantal Ellis Tabo, Violeta Bautista, Maria Isabel Melgar, Trixia Anne C…\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "University, Ateneo de Manila, Katrine Bunagan, Chantal Ellis Tabo, Violeta Bautista, Maria Isabel Melgar, Trixia Anne Co, Ma. Regina Hechanova, and University of the Philippines. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” <i>Philippine Journal of Psychology</i> 52, no. 1 (2019): 155–183. https://doi.org/10.31710/pjp/0052.01.06."
+     }
+    }
+   }
+  },
+  {
+   "id": "PH5",
+   "doi": "10.62550/hj22098019",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": "Three affiliation strings are deposited in CrossRef as authors ('name' entries); the real authors are Granada, Ceballo, Javier.",
+   "truth": {
+    "id": "PH5",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.62550/hj22098019",
+    "authors": [
+     {
+      "family": "Granada",
+      "given": "Roderick"
+     },
+     {
+      "family": "Ceballo",
+      "given": "Flor"
+     },
+     {
+      "family": "Javier",
+      "given": "Pio"
+     }
+    ],
+    "year": "2021",
+    "yearAlt": "2021",
+    "fullTitle": "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines",
+    "apaTitles": [
+     "Identity and population density of Thrips hawaiiensis (Insecta: Thysanoptera) in conventional “Magallanes” pummelo orchard in Carmen, Davao del Norte, Philippines",
+     "Identity and population density of Thrips hawaiiensis (Insecta: Thysanoptera) in conventional \"Magallanes\" pummelo orchard in Carmen, Davao del Norte, Philippines"
+    ],
+    "tcTitles": [
+     "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional ‘Magallanes’ Pummelo Orchard in Carmen, Davao del Norte, Philippines"
+    ],
+    "container": "The Philippine Agricultural Scientist",
+    "volume": "104",
+    "issue": "3",
+    "p1": "238",
+    "p2": "247",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": "Three affiliation strings are deposited in CrossRef as authors ('name' entries); the real authors are Granada, Ceballo, Javier."
+   },
+   "meta": {
+    "authors": false,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Entomology and Nematology Research and Development Department, R. I. A. C. D.-T. A. D. C. I. P. C. D. D. N. 8. P., Granada, R., Ceballo, F., Institute of Weed Science, E. A. P. P. C. O. A. A. F. S. U. O. T. P. L. B. C. L. 4. P., Javier, P., & Institute of Weed Science, E. A. P. P. C. O. A. A. F. S. U. O. T. P. L. B. C. L. 4. P. (2021). Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines. The Philippine Agricultural Scientist, 104(3), 238–247. https://doi.org/10.62550/hj22098019",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Granada, R., Ceballo, F., & Javier, P.\"",
+      "title": "expected sentence case \"Identity and population density of Thrips hawaiiensis (Insecta: Thysanoptera) in conventional “Magallanes” pummelo orchard in Carmen, Davao del Norte, Philippines\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Entomology and Nematology Research and Development Department, R. I. A. C. D.-T. A. D. C. I. P. C. D. D. N. 8. P., Granada, R., Ceballo, F., Institute of Weed Science, E. A. P. P. C. O. A. A. F. S. U. O. T. P. L. B. C. L. 4. P., Javier, P., &amp; Institute of Weed Science, E. A. P. P. C. O. A. A. F. S. U. O. T. P. L. B. C. L. 4. P. (2021). Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines. <i>The Philippine Agricultural Scientist</i>, <i>104</i>(3), 238–247. https://doi.org/10.62550/hj22098019"
+     }
+    },
+    "MLA": {
+     "output": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines, et al. “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines.” The Philippine Agricultural Scientist, vol. 104, no. 3, 2021, pp. 238-247, https://doi.org/10.62550/hj22098019.",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Granada, Roderick, et al.\"",
+      "title": "expected “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional ‘Magallanes’ Pummelo Orchard in Carmen, Davao del Norte, Philippines.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines, et al. “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines.” <i>The Philippine Agricultural Scientist</i>, vol. 104, no. 3, 2021, pp. 238-247, https://doi.org/10.62550/hj22098019."
+     }
+    },
+    "Chicago": {
+     "output": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines, Roderick Granada, Flor Ceballo, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines Institute of Weed Science, Pio Javier, and Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines Institute of Weed Science. “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines.” The Philippine Agricultural Scientist 104, no. 3 (2021): 238–247. https://doi.org/10.62550/hj22098019.",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Granada, Roderick, Flor Ceballo, and Pio Javier.\"",
+      "title": "expected “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional ‘Magallanes’ Pummelo Orchard in Carmen, Davao del Norte, Philippines.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines, Roderick Granada, Flor Ceballo, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines Institute of Weed Science, Pio Javier, and Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines Institute of Weed Science. “Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines.” <i>The Philippine Agricultural Scientist</i> 104, no. 3 (2021): 238–247. https://doi.org/10.62550/hj22098019."
+     }
+    }
+   }
+  },
+  {
+   "id": "PH6",
+   "doi": "10.13185/kk2022.003926",
+   "category": "philippine",
+   "origin": "crossref",
+   "crossrefDataError": "Volume is deposited as '0'; Kritika Kultura numbers issues only (issue 39).",
+   "truth": {
+    "id": "PH6",
+    "category": "philippine",
+    "type": "journal-article",
+    "doi": "10.13185/kk2022.003926",
+    "authors": [
+     {
+      "family": "Espejo",
+      "given": "Lance"
+     }
+    ],
+    "year": "2022",
+    "yearAlt": "2022",
+    "fullTitle": "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement",
+    "apaTitles": [
+     "The place of literary criticism in the Marxist-Leninist-Maoist praxis of the Philippine National Democratic Movement",
+     "The place of literary criticism in the Marxist-Leninist-Maoist praxis of the Philippine national democratic movement"
+    ],
+    "tcTitles": [
+     "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement"
+    ],
+    "container": "Kritika Kultura",
+    "volume": null,
+    "issue": "39",
+    "p1": "576",
+    "p2": "610",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": "Volume is deposited as '0'; Kritika Kultura numbers issues only (issue 39)."
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": false,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Espejo, L. (2022). The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement. Kritika Kultura, 0(39), 576–610. https://doi.org/10.13185/kk2022.003926",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": false,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"The place of literary criticism in the Marxist-Leninist-Maoist praxis of the Philippine National Democratic Movement\"",
+      "volume": "printed a volume the source does not have"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Espejo, L. (2022). The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement. <i>Kritika Kultura</i>, <i>0</i>(39), 576–610. https://doi.org/10.13185/kk2022.003926"
+     }
+    },
+    "MLA": {
+     "output": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” Kritika Kultura, vol. 0, no. 39, 2022, pp. 576-610, https://doi.org/10.13185/kk2022.003926.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": false,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "volume": "printed a volume the source does not have"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” <i>Kritika Kultura</i>, vol. 0, no. 39, 2022, pp. 576-610, https://doi.org/10.13185/kk2022.003926."
+     }
+    },
+    "Chicago": {
+     "output": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” Kritika Kultura 0, no. 39 (2022): 576–610. https://doi.org/10.13185/kk2022.003926.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": false,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "volume": "printed a volume the source does not have"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” <i>Kritika Kultura</i> 0, no. 39 (2022): 576–610. https://doi.org/10.13185/kk2022.003926."
+     }
+    }
+   }
+  },
+  {
+   "id": "J1",
+   "doi": "10.1038/nature14539",
+   "category": "journal",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "J1",
+    "category": "journal",
+    "type": "journal-article",
+    "doi": "10.1038/nature14539",
+    "authors": [
+     {
+      "family": "LeCun",
+      "given": "Yann"
+     },
+     {
+      "family": "Bengio",
+      "given": "Yoshua"
+     },
+     {
+      "family": "Hinton",
+      "given": "Geoffrey"
+     }
+    ],
+    "year": "2015",
+    "yearAlt": "2015",
+    "fullTitle": "Deep learning",
+    "apaTitles": [
+     "Deep learning"
+    ],
+    "tcTitles": [
+     "Deep Learning"
+    ],
+    "container": "Nature",
+    "volume": "521",
+    "issue": "7553",
+    "p1": "436",
+    "p2": "444",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <i>Nature</i>, <i>521</i>(7553), 436–444. https://doi.org/10.1038/nature14539"
+     }
+    },
+    "MLA": {
+     "output": "LeCun, Yann, et al. “Deep learning.” Nature, vol. 521, no. 7553, 2015, pp. 436-444, https://doi.org/10.1038/nature14539.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Deep Learning.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "LeCun, Yann, et al. “Deep learning.” <i>Nature</i>, vol. 521, no. 7553, 2015, pp. 436-444, https://doi.org/10.1038/nature14539."
+     }
+    },
+    "Chicago": {
+     "output": "LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton. “Deep learning.” Nature 521, no. 7553 (2015): 436–444. https://doi.org/10.1038/nature14539.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Deep Learning.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton. “Deep learning.” <i>Nature</i> 521, no. 7553 (2015): 436–444. https://doi.org/10.1038/nature14539."
+     }
+    }
+   }
+  },
+  {
+   "id": "J2",
+   "doi": "10.1037/0003-066X.55.1.68",
+   "category": "journal",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "J2",
+    "category": "journal",
+    "type": "journal-article",
+    "doi": "10.1037/0003-066x.55.1.68",
+    "authors": [
+     {
+      "family": "Ryan",
+      "given": "Richard M."
+     },
+     {
+      "family": "Deci",
+      "given": "Edward L."
+     }
+    ],
+    "year": "2000",
+    "yearAlt": "2000",
+    "fullTitle": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+    "apaTitles": [
+     "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being"
+    ],
+    "tcTitles": [
+     "Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being"
+    ],
+    "container": "American Psychologist",
+    "volume": "55",
+    "issue": "1",
+    "p1": "68",
+    "p2": "78",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78. https://doi.org/10.1037/0003-066X.55.1.68",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Ryan, R. M., &amp; Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <i>American Psychologist</i>, <i>55</i>(1), 68–78. https://doi.org/10.1037/0003-066X.55.1.68"
+     }
+    },
+    "MLA": {
+     "output": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” American Psychologist, vol. 55, no. 1, 2000, pp. 68-78, https://doi.org/10.1037/0003-066X.55.1.68.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” <i>American Psychologist</i>, vol. 55, no. 1, 2000, pp. 68-78, https://doi.org/10.1037/0003-066X.55.1.68."
+     }
+    },
+    "Chicago": {
+     "output": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” American Psychologist 55, no. 1 (2000): 68–78. https://doi.org/10.1037/0003-066X.55.1.68.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” <i>American Psychologist</i> 55, no. 1 (2000): 68–78. https://doi.org/10.1037/0003-066X.55.1.68."
+     }
+    }
+   }
+  },
+  {
+   "id": "J3",
+   "doi": "10.1371/journal.pmed.0020124",
+   "category": "journal",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "J3",
+    "category": "journal",
+    "type": "journal-article",
+    "doi": "10.1371/journal.pmed.0020124",
+    "authors": [
+     {
+      "family": "Ioannidis",
+      "given": "John P. A."
+     }
+    ],
+    "year": "2005",
+    "yearAlt": "2005",
+    "fullTitle": "Why Most Published Research Findings Are False",
+    "apaTitles": [
+     "Why most published research findings are false"
+    ],
+    "tcTitles": [
+     "Why Most Published Research Findings Are False"
+    ],
+    "container": "PLoS Medicine",
+    "volume": "2",
+    "issue": "8",
+    "p1": "e124",
+    "p2": null,
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Ioannidis, J. P. A. (2005). Why Most Published Research Findings Are False. PLoS Medicine, 2(8), e124. https://doi.org/10.1371/journal.pmed.0020124",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"Why most published research findings are false\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ioannidis, J. P. A. (2005). Why Most Published Research Findings Are False. <i>PLoS Medicine</i>, <i>2</i>(8), e124. https://doi.org/10.1371/journal.pmed.0020124"
+     }
+    },
+    "MLA": {
+     "output": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” PLoS Medicine, vol. 2, no. 8, 2005, p. e124, https://doi.org/10.1371/journal.pmed.0020124.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” <i>PLoS Medicine</i>, vol. 2, no. 8, 2005, p. e124, https://doi.org/10.1371/journal.pmed.0020124."
+     }
+    },
+    "Chicago": {
+     "output": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” PLoS Medicine 2, no. 8 (2005): e124. https://doi.org/10.1371/journal.pmed.0020124.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Ioannidis, John P. A. “Why Most Published Research Findings Are False.” <i>PLoS Medicine</i> 2, no. 8 (2005): e124. https://doi.org/10.1371/journal.pmed.0020124."
+     }
+    }
+   }
+  },
+  {
+   "id": "J4",
+   "doi": "10.1080/2159676X.2019.1628806",
+   "category": "journal",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "J4",
+    "category": "journal",
+    "type": "journal-article",
+    "doi": "10.1080/2159676x.2019.1628806",
+    "authors": [
+     {
+      "family": "Braun",
+      "given": "Virginia"
+     },
+     {
+      "family": "Clarke",
+      "given": "Victoria"
+     }
+    ],
+    "year": "2019",
+    "yearAlt": "2019",
+    "fullTitle": "Reflecting on reflexive thematic analysis",
+    "apaTitles": [
+     "Reflecting on reflexive thematic analysis"
+    ],
+    "tcTitles": [
+     "Reflecting on Reflexive Thematic Analysis"
+    ],
+    "container": "Qualitative Research in Sport, Exercise and Health",
+    "volume": "11",
+    "issue": "4",
+    "p1": "589",
+    "p2": "597",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Braun, V., &amp; Clarke, V. (2019). Reflecting on reflexive thematic analysis. <i>Qualitative Research in Sport, Exercise and Health</i>, <i>11</i>(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806"
+     }
+    },
+    "MLA": {
+     "output": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” Qualitative Research in Sport, Exercise and Health, vol. 11, no. 4, 2019, pp. 589-597, https://doi.org/10.1080/2159676X.2019.1628806.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Reflecting on Reflexive Thematic Analysis.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” <i>Qualitative Research in Sport, Exercise and Health</i>, vol. 11, no. 4, 2019, pp. 589-597, https://doi.org/10.1080/2159676X.2019.1628806."
+     }
+    },
+    "Chicago": {
+     "output": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” Qualitative Research in Sport, Exercise and Health 11, no. 4 (2019): 589–597. https://doi.org/10.1080/2159676X.2019.1628806.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Reflecting on Reflexive Thematic Analysis.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Braun, Virginia, and Victoria Clarke. “Reflecting on reflexive thematic analysis.” <i>Qualitative Research in Sport, Exercise and Health</i> 11, no. 4 (2019): 589–597. https://doi.org/10.1080/2159676X.2019.1628806."
+     }
+    }
+   }
+  },
+  {
+   "id": "M1",
+   "doi": "10.1016/S0140-6736(20)30183-5",
+   "category": "many-authors",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "M1",
+    "category": "many-authors",
+    "type": "journal-article",
+    "doi": "10.1016/s0140-6736(20)30183-5",
+    "authors": [
+     {
+      "family": "Huang",
+      "given": "Chaolin"
+     },
+     {
+      "family": "Wang",
+      "given": "Yeming"
+     },
+     {
+      "family": "Li",
+      "given": "Xingwang"
+     },
+     {
+      "family": "Ren",
+      "given": "Lili"
+     },
+     {
+      "family": "Zhao",
+      "given": "Jianping"
+     },
+     {
+      "family": "Hu",
+      "given": "Yi"
+     },
+     {
+      "family": "Zhang",
+      "given": "Li"
+     },
+     {
+      "family": "Fan",
+      "given": "Guohui"
+     },
+     {
+      "family": "Xu",
+      "given": "Jiuyang"
+     },
+     {
+      "family": "Gu",
+      "given": "Xiaoying"
+     },
+     {
+      "family": "Cheng",
+      "given": "Zhenshun"
+     },
+     {
+      "family": "Yu",
+      "given": "Ting"
+     },
+     {
+      "family": "Xia",
+      "given": "Jiaan"
+     },
+     {
+      "family": "Wei",
+      "given": "Yuan"
+     },
+     {
+      "family": "Wu",
+      "given": "Wenjuan"
+     },
+     {
+      "family": "Xie",
+      "given": "Xuelei"
+     },
+     {
+      "family": "Yin",
+      "given": "Wen"
+     },
+     {
+      "family": "Li",
+      "given": "Hui"
+     },
+     {
+      "family": "Liu",
+      "given": "Min"
+     },
+     {
+      "family": "Xiao",
+      "given": "Yan"
+     },
+     {
+      "family": "Gao",
+      "given": "Hong"
+     },
+     {
+      "family": "Guo",
+      "given": "Li"
+     },
+     {
+      "family": "Xie",
+      "given": "Jungang"
+     },
+     {
+      "family": "Wang",
+      "given": "Guangfa"
+     },
+     {
+      "family": "Jiang",
+      "given": "Rongmeng"
+     },
+     {
+      "family": "Gao",
+      "given": "Zhancheng"
+     },
+     {
+      "family": "Jin",
+      "given": "Qi"
+     },
+     {
+      "family": "Wang",
+      "given": "Jianwei"
+     },
+     {
+      "family": "Cao",
+      "given": "Bin"
+     }
+    ],
+    "year": "2020",
+    "yearAlt": "2020",
+    "fullTitle": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+    "apaTitles": [
+     "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China"
+    ],
+    "tcTitles": [
+     "Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China"
+    ],
+    "container": "The Lancet",
+    "volume": "395",
+    "issue": "10223",
+    "p1": "497",
+    "p2": "506",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Huang, C., Wang, Y., Li, X., Ren, L., Zhao, J., Hu, Y., Zhang, L., Fan, G., Xu, J., Gu, X., Cheng, Z., Yu, T., Xia, J., Wei, Y., Wu, W., Xie, X., Yin, W., Li, H., Liu, M., . . . Cao, B. (2020). Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China. The Lancet, 395(10223), 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Huang, C., Wang, Y., Li, X., Ren, L., Zhao, J., Hu, Y., Zhang, L., Fan, G., Xu, J., Gu, X., Cheng, Z., Yu, T., Xia, J., Wei, Y., Wu, W., Xie, X., Yin, W., Li, H., Liu, M., . . . Cao, B. (2020). Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China. <i>The Lancet</i>, <i>395</i>(10223), 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5"
+     }
+    },
+    "MLA": {
+     "output": "Huang, Chaolin, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” The Lancet, vol. 395, no. 10223, 2020, pp. 497-506, https://doi.org/10.1016/S0140-6736(20)30183-5.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Huang, Chaolin, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” <i>The Lancet</i>, vol. 395, no. 10223, 2020, pp. 497-506, https://doi.org/10.1016/S0140-6736(20)30183-5."
+     }
+    },
+    "Chicago": {
+     "output": "Huang, Chaolin, Yeming Wang, Xingwang Li, Lili Ren, Jianping Zhao, Yi Hu, Li Zhang, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” The Lancet 395, no. 10223 (2020): 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Huang, Chaolin, Yeming Wang, Xingwang Li, Lili Ren, Jianping Zhao, Yi Hu, Li Zhang, et al. “Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China.” <i>The Lancet</i> 395, no. 10223 (2020): 497–506. https://doi.org/10.1016/S0140-6736(20)30183-5."
+     }
+    }
+   }
+  },
+  {
+   "id": "M2",
+   "doi": "10.1056/NEJMoa2034577",
+   "category": "many-authors",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "M2",
+    "category": "many-authors",
+    "type": "journal-article",
+    "doi": "10.1056/nejmoa2034577",
+    "authors": [
+     {
+      "family": "Polack",
+      "given": "Fernando P."
+     },
+     {
+      "family": "Thomas",
+      "given": "Stephen J."
+     },
+     {
+      "family": "Kitchin",
+      "given": "Nicholas"
+     },
+     {
+      "family": "Absalon",
+      "given": "Judith"
+     },
+     {
+      "family": "Gurtman",
+      "given": "Alejandra"
+     },
+     {
+      "family": "Lockhart",
+      "given": "Stephen"
+     },
+     {
+      "family": "Perez",
+      "given": "John L."
+     },
+     {
+      "family": "Pérez Marc",
+      "given": "Gonzalo"
+     },
+     {
+      "family": "Moreira",
+      "given": "Edson D."
+     },
+     {
+      "family": "Zerbini",
+      "given": "Cristiano"
+     },
+     {
+      "family": "Bailey",
+      "given": "Ruth"
+     },
+     {
+      "family": "Swanson",
+      "given": "Kena A."
+     },
+     {
+      "family": "Roychoudhury",
+      "given": "Satrajit"
+     },
+     {
+      "family": "Koury",
+      "given": "Kenneth"
+     },
+     {
+      "family": "Li",
+      "given": "Ping"
+     },
+     {
+      "family": "Kalina",
+      "given": "Warren V."
+     },
+     {
+      "family": "Cooper",
+      "given": "David"
+     },
+     {
+      "family": "Frenck",
+      "given": "Robert W.",
+      "suffix": "Jr."
+     },
+     {
+      "family": "Hammitt",
+      "given": "Laura L."
+     },
+     {
+      "family": "Türeci",
+      "given": "Özlem"
+     },
+     {
+      "family": "Nell",
+      "given": "Haylene"
+     },
+     {
+      "family": "Schaefer",
+      "given": "Axel"
+     },
+     {
+      "family": "Ünal",
+      "given": "Serhat"
+     },
+     {
+      "family": "Tresnan",
+      "given": "Dina B."
+     },
+     {
+      "family": "Mather",
+      "given": "Susan"
+     },
+     {
+      "family": "Dormitzer",
+      "given": "Philip R."
+     },
+     {
+      "family": "Şahin",
+      "given": "Uğur"
+     },
+     {
+      "family": "Jansen",
+      "given": "Kathrin U."
+     },
+     {
+      "family": "Gruber",
+      "given": "William C."
+     }
+    ],
+    "year": "2020",
+    "yearAlt": "2020",
+    "fullTitle": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+    "apaTitles": [
+     "Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine",
+     "Safety and efficacy of the BNT162b2 mRNA COVID-19 vaccine"
+    ],
+    "tcTitles": [
+     "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine"
+    ],
+    "container": "New England Journal of Medicine",
+    "volume": "383",
+    "issue": "27",
+    "p1": "2603",
+    "p2": "2615",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Polack, F. P., Thomas, S. J., Kitchin, N., Absalon, J., Gurtman, A., Lockhart, S., Perez, J. L., Pérez Marc, G., Moreira, E. D., Zerbini, C., Bailey, R., Swanson, K. A., Roychoudhury, S., Koury, K., Li, P., Kalina, W. V., Cooper, D., Frenck, R. W., Hammitt, L. L., . . . Gruber, W. C. (2020). Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine. New England Journal of Medicine, 383(27), 2603–2615. https://doi.org/10.1056/NEJMoa2034577",
+     "fields": {
+      "authors": false,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "authors": "expected start \"Polack, F. P., Thomas, S. J., Kitchin, N., Absalon, J., Gurtman, A., Lockhart, S., Perez, …\"",
+      "title": "expected sentence case \"Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Polack, F. P., Thomas, S. J., Kitchin, N., Absalon, J., Gurtman, A., Lockhart, S., Perez, J. L., Pérez Marc, G., Moreira, E. D., Zerbini, C., Bailey, R., Swanson, K. A., Roychoudhury, S., Koury, K., Li, P., Kalina, W. V., Cooper, D., Frenck, R. W., Hammitt, L. L., . . . Gruber, W. C. (2020). Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine. <i>New England Journal of Medicine</i>, <i>383</i>(27), 2603–2615. https://doi.org/10.1056/NEJMoa2034577"
+     }
+    },
+    "MLA": {
+     "output": "Polack, Fernando P., et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” New England Journal of Medicine, vol. 383, no. 27, 2020, pp. 2603-2615, https://doi.org/10.1056/NEJMoa2034577.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Polack, Fernando P., et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” <i>New England Journal of Medicine</i>, vol. 383, no. 27, 2020, pp. 2603-2615, https://doi.org/10.1056/NEJMoa2034577."
+     }
+    },
+    "Chicago": {
+     "output": "Polack, Fernando P., Stephen J. Thomas, Nicholas Kitchin, Judith Absalon, Alejandra Gurtman, Stephen Lockhart, John L. Perez, et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” New England Journal of Medicine 383, no. 27 (2020): 2603–2615. https://doi.org/10.1056/NEJMoa2034577.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Polack, Fernando P., Stephen J. Thomas, Nicholas Kitchin, Judith Absalon, Alejandra Gurtman, Stephen Lockhart, John L. Perez, et al. “Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.” <i>New England Journal of Medicine</i> 383, no. 27 (2020): 2603–2615. https://doi.org/10.1056/NEJMoa2034577."
+     }
+    }
+   }
+  },
+  {
+   "id": "M3",
+   "doi": "10.1038/s41586-021-03819-2",
+   "category": "many-authors",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "M3",
+    "category": "many-authors",
+    "type": "journal-article",
+    "doi": "10.1038/s41586-021-03819-2",
+    "authors": [
+     {
+      "family": "Jumper",
+      "given": "John"
+     },
+     {
+      "family": "Evans",
+      "given": "Richard"
+     },
+     {
+      "family": "Pritzel",
+      "given": "Alexander"
+     },
+     {
+      "family": "Green",
+      "given": "Tim"
+     },
+     {
+      "family": "Figurnov",
+      "given": "Michael"
+     },
+     {
+      "family": "Ronneberger",
+      "given": "Olaf"
+     },
+     {
+      "family": "Tunyasuvunakool",
+      "given": "Kathryn"
+     },
+     {
+      "family": "Bates",
+      "given": "Russ"
+     },
+     {
+      "family": "Žídek",
+      "given": "Augustin"
+     },
+     {
+      "family": "Potapenko",
+      "given": "Anna"
+     },
+     {
+      "family": "Bridgland",
+      "given": "Alex"
+     },
+     {
+      "family": "Meyer",
+      "given": "Clemens"
+     },
+     {
+      "family": "Kohl",
+      "given": "Simon A. A."
+     },
+     {
+      "family": "Ballard",
+      "given": "Andrew J."
+     },
+     {
+      "family": "Cowie",
+      "given": "Andrew"
+     },
+     {
+      "family": "Romera-Paredes",
+      "given": "Bernardino"
+     },
+     {
+      "family": "Nikolov",
+      "given": "Stanislav"
+     },
+     {
+      "family": "Jain",
+      "given": "Rishub"
+     },
+     {
+      "family": "Adler",
+      "given": "Jonas"
+     },
+     {
+      "family": "Back",
+      "given": "Trevor"
+     },
+     {
+      "family": "Petersen",
+      "given": "Stig"
+     },
+     {
+      "family": "Reiman",
+      "given": "David"
+     },
+     {
+      "family": "Clancy",
+      "given": "Ellen"
+     },
+     {
+      "family": "Zielinski",
+      "given": "Michal"
+     },
+     {
+      "family": "Steinegger",
+      "given": "Martin"
+     },
+     {
+      "family": "Pacholska",
+      "given": "Michalina"
+     },
+     {
+      "family": "Berghammer",
+      "given": "Tamas"
+     },
+     {
+      "family": "Bodenstein",
+      "given": "Sebastian"
+     },
+     {
+      "family": "Silver",
+      "given": "David"
+     },
+     {
+      "family": "Vinyals",
+      "given": "Oriol"
+     },
+     {
+      "family": "Senior",
+      "given": "Andrew W."
+     },
+     {
+      "family": "Kavukcuoglu",
+      "given": "Koray"
+     },
+     {
+      "family": "Kohli",
+      "given": "Pushmeet"
+     },
+     {
+      "family": "Hassabis",
+      "given": "Demis"
+     }
+    ],
+    "year": "2021",
+    "yearAlt": "2021",
+    "fullTitle": "Highly accurate protein structure prediction with AlphaFold",
+    "apaTitles": [
+     "Highly accurate protein structure prediction with AlphaFold"
+    ],
+    "tcTitles": [
+     "Highly Accurate Protein Structure Prediction with AlphaFold"
+    ],
+    "container": "Nature",
+    "volume": "596",
+    "issue": "7873",
+    "p1": "583",
+    "p2": "589",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., . . . Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. Nature, 596(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., . . . Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. <i>Nature</i>, <i>596</i>(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2"
+     }
+    },
+    "MLA": {
+     "output": "Jumper, John, et al. “Highly accurate protein structure prediction with AlphaFold.” Nature, vol. 596, no. 7873, 2021, pp. 583-589, https://doi.org/10.1038/s41586-021-03819-2.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Highly Accurate Protein Structure Prediction with AlphaFold.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Jumper, John, et al. “Highly accurate protein structure prediction with AlphaFold.” <i>Nature</i>, vol. 596, no. 7873, 2021, pp. 583-589, https://doi.org/10.1038/s41586-021-03819-2."
+     }
+    },
+    "Chicago": {
+     "output": "Jumper, John, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, et al. “Highly accurate protein structure prediction with AlphaFold.” Nature 596, no. 7873 (2021): 583–589. https://doi.org/10.1038/s41586-021-03819-2.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Highly Accurate Protein Structure Prediction with AlphaFold.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Jumper, John, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, et al. “Highly accurate protein structure prediction with AlphaFold.” <i>Nature</i> 596, no. 7873 (2021): 583–589. https://doi.org/10.1038/s41586-021-03819-2."
+     }
+    }
+   }
+  },
+  {
+   "id": "C1",
+   "doi": "10.1007/978-3-319-24574-4_28",
+   "category": "book-chapter",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "C1",
+    "category": "book-chapter",
+    "type": "book-chapter",
+    "doi": "10.1007/978-3-319-24574-4_28",
+    "authors": [
+     {
+      "family": "Ronneberger",
+      "given": "Olaf"
+     },
+     {
+      "family": "Fischer",
+      "given": "Philipp"
+     },
+     {
+      "family": "Brox",
+      "given": "Thomas"
+     }
+    ],
+    "year": "2015",
+    "yearAlt": "2015",
+    "fullTitle": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "apaTitles": [
+     "U-Net: Convolutional networks for biomedical image segmentation"
+    ],
+    "tcTitles": [
+     "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+    ],
+    "container": "Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015",
+    "volume": null,
+    "issue": null,
+    "p1": "234",
+    "p2": "241",
+    "publisher": [
+     "Springer"
+    ],
+    "isJournal": false,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": false,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. Lecture Notes in Computer Science, 234–241. https://doi.org/10.1007/978-3-319-24574-4_28",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected sentence case \"U-Net: Convolutional networks for biomedical image segmentation\"",
+      "container": "expected \"Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015\"",
+      "type": "formatted as a journal article; APA wants \"In <book/proceedings title> (pp. x–y). Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. <i>Lecture Notes in Computer Science</i>, 234–241. https://doi.org/10.1007/978-3-319-24574-4_28"
+     }
+    },
+    "MLA": {
+     "output": "Ronneberger, Olaf, et al. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” Lecture Notes in Computer Science, 2015, pp. 234-241, https://doi.org/10.1007/978-3-319-24574-4_28.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "container": "expected \"Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015\"",
+      "type": "formatted as a journal article; MLA needs the publisher of the book/proceedings"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ronneberger, Olaf, et al. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” <i>Lecture Notes in Computer Science</i>, 2015, pp. 234-241, https://doi.org/10.1007/978-3-319-24574-4_28."
+     }
+    },
+    "Chicago": {
+     "output": "Ronneberger, Olaf, Philipp Fischer, and Thomas Brox. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” Lecture Notes in Computer Science (2015): 234–241. https://doi.org/10.1007/978-3-319-24574-4_28.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": false,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "container": "expected \"Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015\"",
+      "type": "formatted as a journal article; Chicago wants \"In <book title>, pages. Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Ronneberger, Olaf, Philipp Fischer, and Thomas Brox. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” <i>Lecture Notes in Computer Science</i> (2015): 234–241. https://doi.org/10.1007/978-3-319-24574-4_28."
+     }
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "doi": "10.1037/13620-004",
+   "category": "book-chapter",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "C2",
+    "category": "book-chapter",
+    "type": "book-chapter",
+    "doi": "10.1037/13620-004",
+    "authors": [
+     {
+      "family": "Braun",
+      "given": "Virginia"
+     },
+     {
+      "family": "Clarke",
+      "given": "Victoria"
+     }
+    ],
+    "year": "2012",
+    "yearAlt": "2012",
+    "fullTitle": "Thematic analysis.",
+    "apaTitles": [
+     "Thematic analysis"
+    ],
+    "tcTitles": [
+     "Thematic Analysis"
+    ],
+    "container": "APA handbook of research methods in psychology",
+    "volume": null,
+    "issue": null,
+    "p1": "57",
+    "p2": "71",
+    "publisher": [
+     "American Psychological Association"
+    ],
+    "isJournal": false,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Braun, V., & Clarke, V. (2012). Thematic analysis. APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological., 57–71. https://doi.org/10.1037/13620-004",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "type": "formatted as a journal article; APA wants \"In <book/proceedings title> (pp. x–y). Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Braun, V., &amp; Clarke, V. (2012). Thematic analysis. <i>APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological.</i>, 57–71. https://doi.org/10.1037/13620-004"
+     }
+    },
+    "MLA": {
+     "output": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological., 2012, pp. 57-71, https://doi.org/10.1037/13620-004.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected “Thematic Analysis.”",
+      "type": "formatted as a journal article; MLA needs the publisher of the book/proceedings"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” <i>APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological.</i>, 2012, pp. 57-71, https://doi.org/10.1037/13620-004."
+     }
+    },
+    "Chicago": {
+     "output": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological. (2012): 57–71. https://doi.org/10.1037/13620-004.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected “Thematic Analysis.”",
+      "type": "formatted as a journal article; Chicago wants \"In <book title>, pages. Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” <i>APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological.</i> (2012): 57–71. https://doi.org/10.1037/13620-004."
+     }
+    }
+   }
+  },
+  {
+   "id": "P1",
+   "doi": "10.1109/CVPR.2016.90",
+   "category": "conference",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "P1",
+    "category": "conference",
+    "type": "proceedings-article",
+    "doi": "10.1109/cvpr.2016.90",
+    "authors": [
+     {
+      "family": "He",
+      "given": "Kaiming"
+     },
+     {
+      "family": "Zhang",
+      "given": "Xiangyu"
+     },
+     {
+      "family": "Ren",
+      "given": "Shaoqing"
+     },
+     {
+      "family": "Sun",
+      "given": "Jian"
+     }
+    ],
+    "year": "2016",
+    "yearAlt": "2016",
+    "fullTitle": "Deep Residual Learning for Image Recognition",
+    "apaTitles": [
+     "Deep residual learning for image recognition"
+    ],
+    "tcTitles": [
+     "Deep Residual Learning for Image Recognition"
+    ],
+    "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": null,
+    "issue": null,
+    "p1": "770",
+    "p2": "778",
+    "publisher": [
+     "IEEE"
+    ],
+    "isJournal": false,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. https://doi.org/10.1109/CVPR.2016.90",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected sentence case \"Deep residual learning for image recognition\"",
+      "type": "formatted as a journal article; APA wants \"In <book/proceedings title> (pp. x–y). Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep Residual Learning for Image Recognition. <i>2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 770–778. https://doi.org/10.1109/CVPR.2016.90"
+     }
+    },
+    "MLA": {
+     "output": "He, Kaiming, et al. “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016, pp. 770-778, https://doi.org/10.1109/CVPR.2016.90.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "type": "formatted as a journal article; MLA needs the publisher of the book/proceedings"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "He, Kaiming, et al. “Deep Residual Learning for Image Recognition.” <i>2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 2016, pp. 770-778, https://doi.org/10.1109/CVPR.2016.90."
+     }
+    },
+    "Chicago": {
+     "output": "He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. “Deep Residual Learning for Image Recognition.” 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (2016): 770–778. https://doi.org/10.1109/CVPR.2016.90.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "type": "formatted as a journal article; Chicago wants \"In <book title>, pages. Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "He, Kaiming, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. “Deep Residual Learning for Image Recognition.” <i>2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i> (2016): 770–778. https://doi.org/10.1109/CVPR.2016.90."
+     }
+    }
+   }
+  },
+  {
+   "id": "P2",
+   "doi": "10.18653/v1/N19-1423",
+   "category": "conference",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "P2",
+    "category": "conference",
+    "type": "proceedings-article",
+    "doi": "10.18653/v1/n19-1423",
+    "authors": [
+     {
+      "family": "Devlin",
+      "given": "Jacob"
+     },
+     {
+      "family": "Chang",
+      "given": "Ming-Wei"
+     },
+     {
+      "family": "Lee",
+      "given": "Kenton"
+     },
+     {
+      "family": "Toutanova",
+      "given": "Kristina"
+     }
+    ],
+    "year": "2019",
+    "yearAlt": "2019",
+    "fullTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "apaTitles": [
+     "BERT: Pre-training of deep bidirectional transformers for language understanding"
+    ],
+    "tcTitles": [
+     "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+     "BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding"
+    ],
+    "container": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies",
+    "volume": null,
+    "issue": null,
+    "p1": "4171",
+    "p2": "4186",
+    "publisher": [
+     "Association for Computational Linguistics"
+    ],
+    "isJournal": false,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), 4171–4186. https://doi.org/10.18653/v1/N19-1423",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected sentence case \"BERT: Pre-training of deep bidirectional transformers for language understanding\"",
+      "type": "formatted as a journal article; APA wants \"In <book/proceedings title> (pp. x–y). Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <i>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</i>, 4171–4186. https://doi.org/10.18653/v1/N19-1423"
+     }
+    },
+    "MLA": {
+     "output": "Devlin, Jacob, et al. “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), 2019, pp. 4171-4186, https://doi.org/10.18653/v1/N19-1423.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "type": "formatted as a journal article; MLA needs the publisher of the book/proceedings"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Devlin, Jacob, et al. “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” <i>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</i>, 2019, pp. 4171-4186, https://doi.org/10.18653/v1/N19-1423."
+     }
+    },
+    "Chicago": {
+     "output": "Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers) (2019): 4171–4186. https://doi.org/10.18653/v1/N19-1423.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "type": "formatted as a journal article; Chicago wants \"In <book title>, pages. Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.” <i>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</i> (2019): 4171–4186. https://doi.org/10.18653/v1/N19-1423."
+     }
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "doi": "10.1145/2939672.2939785",
+   "category": "conference",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "P3",
+    "category": "conference",
+    "type": "proceedings-article",
+    "doi": "10.1145/2939672.2939785",
+    "authors": [
+     {
+      "family": "Chen",
+      "given": "Tianqi"
+     },
+     {
+      "family": "Guestrin",
+      "given": "Carlos"
+     }
+    ],
+    "year": "2016",
+    "yearAlt": "2016",
+    "fullTitle": "XGBoost: A Scalable Tree Boosting System",
+    "apaTitles": [
+     "XGBoost: A scalable tree boosting system"
+    ],
+    "tcTitles": [
+     "XGBoost: A Scalable Tree Boosting System"
+    ],
+    "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "volume": null,
+    "issue": null,
+    "p1": "785",
+    "p2": "794",
+    "publisher": [
+     "ACM",
+     "Association for Computing Machinery"
+    ],
+    "isJournal": false,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": false,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Chen, T., & Guestrin, C. (2016). XGBoost. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. https://doi.org/10.1145/2939672.2939785",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected sentence case \"XGBoost: A scalable tree boosting system\"",
+      "type": "formatted as a journal article; APA wants \"In <book/proceedings title> (pp. x–y). Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Chen, T., &amp; Guestrin, C. (2016). XGBoost. <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i>, 785–794. https://doi.org/10.1145/2939672.2939785"
+     }
+    },
+    "MLA": {
+     "output": "Chen, Tianqi, and Carlos Guestrin. “XGBoost.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016, pp. 785-794, https://doi.org/10.1145/2939672.2939785.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected “XGBoost: A Scalable Tree Boosting System.”",
+      "type": "formatted as a journal article; MLA needs the publisher of the book/proceedings"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Chen, Tianqi, and Carlos Guestrin. “XGBoost.” <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i>, 2016, pp. 785-794, https://doi.org/10.1145/2939672.2939785."
+     }
+    },
+    "Chicago": {
+     "output": "Chen, Tianqi, and Carlos Guestrin. “XGBoost.” Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (2016): 785–794. https://doi.org/10.1145/2939672.2939785.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true,
+      "type": false
+     },
+     "why": {
+      "title": "expected “XGBoost: A Scalable Tree Boosting System.”",
+      "type": "formatted as a journal article; Chicago wants \"In <book title>, pages. Publisher.\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Chen, Tianqi, and Carlos Guestrin. “XGBoost.” <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i> (2016): 785–794. https://doi.org/10.1145/2939672.2939785."
+     }
+    }
+   }
+  },
+  {
+   "id": "O1",
+   "doi": "10.1111/j.2041-210x.2012.00261.x",
+   "category": "odd-title",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "O1",
+    "category": "odd-title",
+    "type": "journal-article",
+    "doi": "10.1111/j.2041-210x.2012.00261.x",
+    "authors": [
+     {
+      "family": "Nakagawa",
+      "given": "Shinichi"
+     },
+     {
+      "family": "Schielzeth",
+      "given": "Holger"
+     }
+    ],
+    "year": "2013",
+    "yearAlt": "2012",
+    "fullTitle": "A general and simple method for obtaining R 2 from generalized linear mixed-effects models",
+    "apaTitles": [
+     "A general and simple method for obtaining R2 from generalized linear mixed-effects models",
+     "A general and simple method for obtaining R² from generalized linear mixed-effects models",
+     "A general and simple method for obtaining R^2 from generalized linear mixed-effects models"
+    ],
+    "tcTitles": [
+     "A General and Simple Method for Obtaining R2 from Generalized Linear Mixed-Effects Models",
+     "A General and Simple Method for Obtaining R² from Generalized Linear Mixed-Effects Models",
+     "A General and Simple Method for Obtaining R^2 from Generalized Linear Mixed-Effects Models"
+    ],
+    "container": "Methods in Ecology and Evolution",
+    "volume": "4",
+    "issue": "2",
+    "p1": "133",
+    "p2": "142",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Nakagawa, S., & Schielzeth, H. (2013). A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models. Methods in Ecology and Evolution, 4(2), 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected sentence case \"A general and simple method for obtaining R2 from generalized linear mixed-effects models\""
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Nakagawa, S., &amp; Schielzeth, H. (2013). A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models. <i>Methods in Ecology and Evolution</i>, <i>4</i>(2), 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x"
+     }
+    },
+    "MLA": {
+     "output": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” Methods in Ecology and Evolution, vol. 4, no. 2, 2013, pp. 133-142, https://doi.org/10.1111/j.2041-210x.2012.00261.x.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “A General and Simple Method for Obtaining R2 from Generalized Linear Mixed-Effects Models.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” <i>Methods in Ecology and Evolution</i>, vol. 4, no. 2, 2013, pp. 133-142, https://doi.org/10.1111/j.2041-210x.2012.00261.x."
+     }
+    },
+    "Chicago": {
+     "output": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” Methods in Ecology and Evolution 4, no. 2 (2013): 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “A General and Simple Method for Obtaining R2 from Generalized Linear Mixed-Effects Models.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” <i>Methods in Ecology and Evolution</i> 4, no. 2 (2013): 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x."
+     }
+    }
+   }
+  },
+  {
+   "id": "O2",
+   "doi": "10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+   "category": "odd-title",
+   "origin": "crossref",
+   "crossrefDataError": null,
+   "truth": {
+    "id": "O2",
+    "category": "odd-title",
+    "type": "journal-article",
+    "doi": "10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+    "authors": [
+     {
+      "family": "Deerwester",
+      "given": "Scott"
+     },
+     {
+      "family": "Dumais",
+      "given": "Susan T."
+     },
+     {
+      "family": "Furnas",
+      "given": "George W."
+     },
+     {
+      "family": "Landauer",
+      "given": "Thomas K."
+     },
+     {
+      "family": "Harshman",
+      "given": "Richard"
+     }
+    ],
+    "year": "1990",
+    "yearAlt": "1990",
+    "fullTitle": "Indexing by latent semantic analysis",
+    "apaTitles": [
+     "Indexing by latent semantic analysis"
+    ],
+    "tcTitles": [
+     "Indexing by Latent Semantic Analysis"
+    ],
+    "container": "Journal of the American Society for Information Science",
+    "volume": "41",
+    "issue": "6",
+    "p1": "391",
+    "p2": "407",
+    "publisher": null,
+    "isJournal": true,
+    "crossrefDataError": null
+   },
+   "meta": {
+    "authors": true,
+    "year": true,
+    "title": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "styles": {
+    "APA": {
+     "output": "Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., & Harshman, R. (1990). Indexing by latent semantic analysis. Journal of the American Society for Information Science, 41(6), 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": true,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {},
+     "fullyCorrect": true,
+     "italics": {
+      "ok": true,
+      "html": "Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., &amp; Harshman, R. (1990). Indexing by latent semantic analysis. <i>Journal of the American Society for Information Science</i>, <i>41</i>(6), 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6&lt;391::AID-ASI1&gt;3.0.CO;2-9"
+     }
+    },
+    "MLA": {
+     "output": "Deerwester, Scott, et al. “Indexing by latent semantic analysis.” Journal of the American Society for Information Science, vol. 41, no. 6, 1990, pp. 391-407, https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Indexing by Latent Semantic Analysis.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Deerwester, Scott, et al. “Indexing by latent semantic analysis.” <i>Journal of the American Society for Information Science</i>, vol. 41, no. 6, 1990, pp. 391-407, https://doi.org/10.1002/(SICI)1097-4571(199009)41:6&lt;391::AID-ASI1&gt;3.0.CO;2-9."
+     }
+    },
+    "Chicago": {
+     "output": "Deerwester, Scott, Susan T. Dumais, George W. Furnas, Thomas K. Landauer, and Richard Harshman. “Indexing by latent semantic analysis.” Journal of the American Society for Information Science 41, no. 6 (1990): 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9.",
+     "fields": {
+      "authors": true,
+      "year": true,
+      "title": false,
+      "container": true,
+      "volume": true,
+      "issue": true,
+      "pages": true,
+      "doi": true
+     },
+     "why": {
+      "title": "expected “Indexing by Latent Semantic Analysis.”"
+     },
+     "fullyCorrect": false,
+     "italics": {
+      "ok": true,
+      "html": "Deerwester, Scott, Susan T. Dumais, George W. Furnas, Thomas K. Landauer, and Richard Harshman. “Indexing by latent semantic analysis.” <i>Journal of the American Society for Information Science</i> 41, no. 6 (1990): 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6&lt;391::AID-ASI1&gt;3.0.CO;2-9."
+     }
+    }
+   }
+  }
+ ]
+}

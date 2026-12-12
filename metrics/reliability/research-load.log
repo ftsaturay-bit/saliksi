@@ -1,0 +1,9 @@
+upstream [[200,2297],[429,624]]
+fallback page101 {"body":{"query":"climate change","page":101},"status":200,"ms":3216,"articles":10,"sources":{"OpenAlex":10},"unrated":0,"message":null}
+single {"body":{"query":"dengue vector control Philippines"},"status":200,"ms":4668,"articles":10,"sources":{"OpenAlex (PH)":6,"OpenAlex":4},"unrated":0,"message":null}
+concurrent {"body":{"query":"mangrove reforestation Visayas"},"status":200,"ms":5642,"articles":10,"sources":{"OpenAlex (PH)":6,"OpenAlex":4},"unrated":7,"message":null}
+concurrent {"body":{"query":"rice yield climate variability Luzon"},"status":200,"ms":5715,"articles":10,"sources":{"OpenAlex (PH)":5,"OpenAlex":5},"unrated":7,"message":null}
+concurrent {"body":{"query":"senior high school mathematics anxiety"},"status":200,"ms":5716,"articles":10,"sources":{"OpenAlex (PH)":3,"OpenAlex":7},"unrated":4,"message":null}
+concurrent {"body":{"query":"coconut coir fiber composite"},"status":200,"ms":5752,"articles":10,"sources":{"OpenAlex":10},"unrated":8,"message":null}
+concurrent {"body":{"query":"typhoon disaster preparedness households"},"status":200,"ms":5663,"articles":10,"sources":{"OpenAlex (PH)":2,"OpenAlex":8},"unrated":2,"message":null}
+wall 5754

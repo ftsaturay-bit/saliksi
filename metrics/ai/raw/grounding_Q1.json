@@ -1,0 +1,205 @@
+{
+  "query": "dengue vector control Philippines",
+  "researchStatus": 200,
+  "researchMs": 4544,
+  "researchArticleCount": 10,
+  "researchCredibilityNulls": 0,
+  "articles": [
+    {
+      "title": "Community-based dengue vector control: experiences in behavior change in Metropolitan Manila, Philippines",
+      "authors": "Fe Esperanza Espino, Jesusa Marco, N. P. Salazar",
+      "year": "2012",
+      "abstract": "Dengue is the most important mosquito-borne disease in the Philippines, especially in Metropolitan Manila where communities are socially and economically diverse, and city governments struggle to provide basic services such as continuously available, piped water supply to residents. We examined responses to introducing water container management to control dengue vectors in two diverse communities in Masagana City: Village A (gated community) and Village B (informal settlers community). The roll out of the intervention was carried out by the study team, dengue control personnel and local health workers (BHWs). A behavioural change framework was used to describe the community responses to the introduction of a new vector control intervention - household water container management. Although, the desired outcome was not achieved during the study's timeline, observation on processes of behaviour change underscored the importance of understanding the social nature of the urban communities, often overlooked structures when dengue control program and researchers introduce new dengue control interventions.",
+      "doi": "10.1179/2047773212y.0000000061",
+      "journal": "Pathogens and Global Health"
+    },
+    {
+      "title": "Evaluating Vector and Human Control Strategies for Dengue Transmission in the Philippines in the Absence of Vaccination",
+      "authors": "Michael E. Subido, Imelda S. Aniversario, Gina Malacas",
+      "year": "2026",
+      "abstract": "Dengue remains one of the most critical public health challenges in the Philippines. In the absence of an effective vaccine, the most practical means of mitigating its spread involve reducing the mosquito population and minimizing human exposure to mosquito bites. This study introduces vector and human-based control strategies, with a particular emphasis on transmission reduction.A modified SIR dengue model, based on the work of de los Reyes and Escaner, is used to incorporate these interventions. Numerical simulations are conducted to evaluate the impact of the proposed controls when applied individually and in combination. The results show that sustained maximum control efforts throughout the year significantly reduce infection levels. Notably, the simultaneous implementation of both strategies at full intensity yields the most substantial decline in dengue cases. Additionally, the findings suggest that lower control weightings may be more effective in certain scenarios, offering a cost-efficient approach to outbreak management. These insights can aid public health authorities in designing more effective dengue prevention programs in the absence of vaccination.",
+      "doi": "10.28924/apjm/13-8",
+      "journal": "Asia Pacific Journal of Mathematics"
+    },
+    {
+      "title": "Trends in dengue research in the Philippines: A systematic review",
+      "authors": "Kristal An Agrupis, Michelle C. Ylade, Josephine G. Aldaba",
+      "year": "2019",
+      "abstract": "Dengue is an important public health problem in the Philippines. We sought to describe the trends in dengue research in the country. We searched four databases and identified published studies on dengue research in the Philippines during the past 60 years. We reviewed 135 eligible studies, of which 33% were descriptive epidemiologic studies or case series, 16% were entomologic or vector control studies, 12% were studies on dengue virology and serologic response, 10% were socio-behavioral and economics studies, 8% were clinical trials, 7% were on burden of disease, 7% were investigations on markers of disease severity, 5% were on dengue diagnostics, and 2% were modeling studies. During the last decade, dengue research in the Philippines has increased and evolved from simple descriptive studies to those with more complex and diverse designs. We identified several key topics where more research would be useful.",
+      "doi": "10.1371/journal.pntd.0007280",
+      "journal": "PLoS neglected tropical diseases"
+    },
+    {
+      "title": "Resurgence of dengue in the Philippines",
+      "authors": "Jasmine Soco Interior, Kyrsten Jannae J Bigay, Remigo Angelo Argayoso Iringan",
+      "year": "2024",
+      "abstract": "The coronavirus disease 2019 (COVID-19) pandemic has significantly influenced the epidemiological landscape of various infectious diseases such as dengue. Dengue is an endemic disease in the Philippines, which showed a significant decline in the number of cases beginning in March 2020 due to the stringent public health measures implemented to curb COVID-19 cases. However, the easing of these restrictions subsequently led to a resurgence in dengue cases, as reported by the World Health Organization, with a notable increase compared to previous years. As the country navigates towards a post-pandemic phase, addressing the resurgence of dengue requires sustained efforts in vector control, surveillance, and healthcare preparedness. This article underscores the critical need for collaborative efforts among stakeholders to mitigate the resurgence of dengue while managing the ongoing recovery from the COVID-19 pandemic.",
+      "doi": "10.5501/wjv.v13.i3.99179",
+      "journal": "World Journal of Virology"
+    },
+    {
+      "title": "Economic Cost and Burden of Dengue in the Philippines",
+      "authors": "Frances E. Edillo, Yara A. Halasa‐Rappel, Francisco M. Largo",
+      "year": "2014",
+      "abstract": "Dengue, the world's most important mosquito-borne viral disease, is endemic in the Philippines. During 2008-2012, the country's Department of Health reported an annual average of 117,065 dengue cases, placing the country fourth in dengue burden in southeast Asia. This study estimates the country's annual number of dengue episodes and their economic cost. Our comparison of cases between active and passive surveillance in Punta Princesa, Cebu City yielded an expansion factor of 7.2, close to the predicted value (7.0) based on the country's health system. We estimated an annual average of 842,867 clinically diagnosed dengue cases, with direct medical costs (in 2012 US dollars) of $345 million ($3.26 per capita). This is 54% higher than an earlier estimate without Philippines-specific costs. Ambulatory settings treated 35% of cases (representing 10% of direct costs), whereas inpatient hospitals served 65% of cases (representing 90% of direct costs). The economic burden of dengue in the Philippines is substantial.",
+      "doi": "10.4269/ajtmh.14-0139",
+      "journal": "American Journal of Tropical Medicine and Hygiene"
+    }
+  ],
+  "outputs": {
+    "synthesis": {
+      "status": 200,
+      "ms": 1186,
+      "rateLimits": 0,
+      "body": {
+        "commonFindings": "All papers acknowledge dengue as a major public health problem in the Philippines and emphasize the need for effective vector control and surveillance to reduce transmission [1,2,3,4,5]. They also note that recent trends, including the COVID‑19 pandemic, have impacted dengue incidence, highlighting the importance of sustained community and governmental efforts [4,5].",
+        "contradictions": "While the modeling study suggests that lower control weightings can be cost‑effective in certain scenarios, the community‑based intervention reported limited success within its study period, indicating possible challenges in translating model‑based recommendations to real‑world behavior change [2,1]. Additionally, the systematic review reports only 2% of studies are modeling efforts, contrasting with the emphasis on modeling in the 2026 study, suggesting a discrepancy in perceived research focus [3,2].",
+        "gaps": "The community‑based study does not quantify the epidemiological impact of water‑container management, leaving effectiveness unclear [1]. The economic analysis provides cost data but does not integrate cost‑effectiveness of specific control strategies evaluated in the modeling paper [5,2]. No paper directly assesses post‑COVID‑19 resurgence interventions beyond general recommendations, indicating a need for targeted evaluation of combined vector and human control after pandemic disruptions [4,2].",
+        "overallSynthesis": "Collectively, the evidence underscores dengue’s persistent burden in the Philippines and the critical role of vector control, yet real‑world implementation challenges and limited modeling representation hinder optimal policy design. Modeling indicates potential benefits of combined, possibly lower‑intensity controls, but community studies reveal behavioral and contextual barriers. Addressing these gaps with integrated cost‑effectiveness and post‑pandemic intervention research is essential for effective dengue mitigation."
+      }
+    },
+    "gaps": {
+      "status": 200,
+      "ms": 1397,
+      "rateLimits": 0,
+      "body": {
+        "gaps": [
+          {
+            "title": "Limited long-term effectiveness data for community-based water container management",
+            "severity": "CRITICAL",
+            "description": "The study in [1] reports that the desired behavior change was not achieved within the study timeline, but provides no data on longer-term adoption or sustainability of water container management practices.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "title": "Absence of field validation for model-predicted control strategies",
+            "severity": "SIGNIFICANT",
+            "description": "The modeling work in [2] demonstrates potential reductions in dengue cases with combined vector and human controls, yet lacks empirical field trials to confirm these simulated outcomes.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "title": "Scarcity of recent modeling studies on dengue dynamics in the Philippines",
+            "severity": "SIGNIFICANT",
+            "description": "The systematic review in [3] identifies only 2% of studies as modeling efforts, indicating a gap in contemporary mathematical or computational models that incorporate new epidemiological data.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "title": "Insufficient analysis of post‑COVID‑19 vector control program resilience",
+            "severity": "CRITICAL",
+            "description": "Article [4] highlights the resurgence of dengue after COVID‑19 restrictions but does not assess how existing vector control programs adapted or failed to maintain effectiveness during the transition.",
+            "sources": [
+              4
+            ]
+          },
+          {
+            "title": "Lack of cost‑effectiveness evaluation for integrated control interventions",
+            "severity": "SIGNIFICANT",
+            "description": "While [5] quantifies the economic burden of dengue, it does not compare the cost‑effectiveness of the integrated vector and human control strategies proposed in [2] or community‑based approaches in [1].",
+            "sources": [
+              2,
+              5
+            ]
+          }
+        ],
+        "topSuggestion": "Conduct a longitudinal, community‑based field trial that combines water container management with the integrated vector and human control strategies modeled in [2], measuring both epidemiological impact and cost‑effectiveness to address the sustainability, validation, and economic gaps identified across articles [1], [2], [4], and [5]."
+      }
+    },
+    "gapTopics": {
+      "status": 200,
+      "ms": 2914,
+      "rateLimits": 0,
+      "body": {
+        "topics": [
+          {
+            "title": "Assessing Long-Term Sustainability of Water Container Management Post-Intervention in Metro Manila Communities",
+            "field": "Public Health / Environmental Health",
+            "problem": "The original study evaluated immediate responses to water container management but did not examine whether behavior changes persisted beyond the intervention period, limiting understanding of sustainability.",
+            "opportunity": "Conduct a 12-month follow‑up survey and observational study in the same villages to measure retention of practices, using mixed methods (questionnaires and spot checks) to assess long‑term impact.",
+            "resourceLink": "Philippine Department of Health dengue surveillance data and community health worker contacts",
+            "difficulty": "Undergraduate",
+            "novelty": "Adds a temporal dimension by tracking behavior over a year, revealing durability of interventions that the initial study omitted.",
+            "nextSteps": [
+              "Obtain ethical clearance and consent from Village A and B residents",
+              "Design and pilot a follow‑up questionnaire on water storage habits",
+              "Conduct monthly spot checks and analyze changes over 12 months"
+            ],
+            "gapType": "Temporal"
+          },
+          {
+            "title": "Comparative Analysis of Dengue Vector Control Strategies in Rural vs. Urban Settings of Luzon",
+            "field": "Epidemiology",
+            "problem": "The existing research focused solely on two urban communities in Metropolitan Manila, ignoring how findings may differ in rural contexts where water supply issues vary.",
+            "opportunity": "Select one rural barangay in a neighboring province and apply the same water container management protocol, then compare outcomes with the urban data using simple statistical tests.",
+            "resourceLink": "National Epidemiology Center’s rural dengue incidence reports",
+            "difficulty": "Undergraduate",
+            "novelty": "Introduces a geographic gap by extending the study to a rural setting, testing the transferability of urban interventions.",
+            "nextSteps": [
+              "Identify a rural barangay with comparable dengue burden",
+              "Coordinate with local health officials to implement the intervention",
+              "Collect and compare pre‑ and post‑intervention vector indices"
+            ],
+            "gapType": "Geographic"
+          },
+          {
+            "title": "Evaluating the Role of Socio‑Economic Status on Adoption of Water Container Management in Informal Settlements",
+            "field": "Social Sciences / Public Health",
+            "problem": "While the original study noted economic diversity, it did not quantitatively assess how household income influences adoption of vector control measures.",
+            "opportunity": "Administer a structured socioeconomic questionnaire alongside the intervention in Village B, then perform regression analysis to identify predictors of compliance.",
+            "resourceLink": "Philippine Statistics Authority household income datasets",
+            "difficulty": "Undergraduate",
+            "novelty": "Provides a population‑level analysis of socioeconomic determinants, addressing a limitation of the prior descriptive approach.",
+            "nextSteps": [
+              "Design a socioeconomic survey instrument",
+              "Train student volunteers to conduct household interviews",
+              "Analyze data using SPSS or R to determine income‑adoption relationships"
+            ],
+            "gapType": "Population"
+          },
+          {
+            "title": "Integrating Mobile App-Based Reporting for Real‑Time Dengue Vector Surveillance in Community Interventions",
+            "field": "Health Informatics",
+            "problem": "The previous study relied on manual data collection, which can be time‑consuming and prone to errors, limiting scalability.",
+            "opportunity": "Develop a simple Android app for residents to log water container status and mosquito sightings, then compare data quality and participation rates with the original manual method.",
+            "resourceLink": "Google’s Android Developer guides and open‑source survey app templates",
+            "difficulty": "Undergraduate",
+            "novelty": "Introduces a methodological innovation using digital tools to improve data collection efficiency and community engagement.",
+            "nextSteps": [
+              "Create a basic prototype app with input fields for container type and observations",
+              "Conduct a pilot test with a subset of households in Village A",
+              "Evaluate data completeness and user feedback versus manual logs"
+            ],
+            "gapType": "Methodological"
+          },
+          {
+            "title": "Policy Analysis of Municipal Water Supply Improvements on Dengue Vector Control Effectiveness",
+            "field": "Public Policy / Health Management",
+            "problem": "The study highlighted inadequate piped water as a barrier but did not explore how municipal water policy changes could enhance vector control outcomes.",
+            "opportunity": "Review recent water supply policy documents from Manila city council, interview officials, and assess correlations between policy implementation timelines and dengue case trends.",
+            "resourceLink": "Manila City Water Management Office policy archives",
+            "difficulty": "Undergraduate",
+            "novelty": "Adds a policy‑level perspective, linking governance actions to health interventions, which the original research omitted.",
+            "nextSteps": [
+              "Collect and summarize water supply policy changes over the past five years",
+              "Interview key municipal officials about implementation status",
+              "Cross‑reference policy milestones with dengue incidence data"
+            ],
+            "gapType": "Policy"
+          }
+        ]
+      }
+    },
+    "layman": {
+      "status": 200,
+      "ms": 1137,
+      "rateLimits": 0,
+      "body": {
+        "description": "The study tried to get households in two Manila neighborhoods to keep their water containers clean or covered so mosquitoes that spread dengue could not breed there. It found that, within the short time of the project, people did not adopt the new habits, showing that successful dengue control must first understand the social and economic realities of each community. This matters because without that understanding, new health measures are unlikely to work in crowded, diverse cities."
+      }
+    }
+  }
+}

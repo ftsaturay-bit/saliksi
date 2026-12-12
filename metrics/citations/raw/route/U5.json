@@ -1,0 +1,56 @@
+{
+ "id": "U5",
+ "request": {
+  "url": "https://arxiv.org/abs/1706.03762"
+ },
+ "status": 200,
+ "ms": 83,
+ "response": {
+  "source": {
+   "title": "Attention Is All You Need",
+   "authors": [
+    {
+     "firstName": "Ashish",
+     "lastName": "Vaswani"
+    },
+    {
+     "firstName": "Noam",
+     "lastName": "Shazeer"
+    },
+    {
+     "firstName": "Niki",
+     "lastName": "Parmar"
+    },
+    {
+     "firstName": "Jakob",
+     "lastName": "Uszkoreit"
+    },
+    {
+     "firstName": "Llion",
+     "lastName": "Jones"
+    },
+    {
+     "firstName": "Aidan N.",
+     "lastName": "Gomez"
+    },
+    {
+     "firstName": "Lukasz",
+     "lastName": "Kaiser"
+    },
+    {
+     "firstName": "Illia",
+     "lastName": "Polosukhin"
+    }
+   ],
+   "year": "2017",
+   "journal": "arXiv.org",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "kind": "article"
+  },
+  "origin": "page",
+  "note": "",
+  "apa": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. arXiv.org. https://arxiv.org/abs/1706.03762",
+  "mla": "Vaswani, Ashish, et al. “Attention Is All You Need.” arXiv.org, 2017, arxiv.org/abs/1706.03762.",
+  "chicago": "Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. “Attention Is All You Need.” arXiv.org (2017). https://arxiv.org/abs/1706.03762."
+ }
+}

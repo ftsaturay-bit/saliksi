@@ -1,0 +1,164 @@
+{
+ "id": "M3",
+ "request": {
+  "doi": "10.1038/s41586-021-03819-2"
+ },
+ "status": 200,
+ "ms": 277,
+ "response": {
+  "source": {
+   "title": "Highly accurate protein structure prediction with AlphaFold",
+   "authors": [
+    {
+     "firstName": "John",
+     "lastName": "Jumper"
+    },
+    {
+     "firstName": "Richard",
+     "lastName": "Evans"
+    },
+    {
+     "firstName": "Alexander",
+     "lastName": "Pritzel"
+    },
+    {
+     "firstName": "Tim",
+     "lastName": "Green"
+    },
+    {
+     "firstName": "Michael",
+     "lastName": "Figurnov"
+    },
+    {
+     "firstName": "Olaf",
+     "lastName": "Ronneberger"
+    },
+    {
+     "firstName": "Kathryn",
+     "lastName": "Tunyasuvunakool"
+    },
+    {
+     "firstName": "Russ",
+     "lastName": "Bates"
+    },
+    {
+     "firstName": "Augustin",
+     "lastName": "Žídek"
+    },
+    {
+     "firstName": "Anna",
+     "lastName": "Potapenko"
+    },
+    {
+     "firstName": "Alex",
+     "lastName": "Bridgland"
+    },
+    {
+     "firstName": "Clemens",
+     "lastName": "Meyer"
+    },
+    {
+     "firstName": "Simon A. A.",
+     "lastName": "Kohl"
+    },
+    {
+     "firstName": "Andrew J.",
+     "lastName": "Ballard"
+    },
+    {
+     "firstName": "Andrew",
+     "lastName": "Cowie"
+    },
+    {
+     "firstName": "Bernardino",
+     "lastName": "Romera-Paredes"
+    },
+    {
+     "firstName": "Stanislav",
+     "lastName": "Nikolov"
+    },
+    {
+     "firstName": "Rishub",
+     "lastName": "Jain"
+    },
+    {
+     "firstName": "Jonas",
+     "lastName": "Adler"
+    },
+    {
+     "firstName": "Trevor",
+     "lastName": "Back"
+    },
+    {
+     "firstName": "Stig",
+     "lastName": "Petersen"
+    },
+    {
+     "firstName": "David",
+     "lastName": "Reiman"
+    },
+    {
+     "firstName": "Ellen",
+     "lastName": "Clancy"
+    },
+    {
+     "firstName": "Michal",
+     "lastName": "Zielinski"
+    },
+    {
+     "firstName": "Martin",
+     "lastName": "Steinegger"
+    },
+    {
+     "firstName": "Michalina",
+     "lastName": "Pacholska"
+    },
+    {
+     "firstName": "Tamas",
+     "lastName": "Berghammer"
+    },
+    {
+     "firstName": "Sebastian",
+     "lastName": "Bodenstein"
+    },
+    {
+     "firstName": "David",
+     "lastName": "Silver"
+    },
+    {
+     "firstName": "Oriol",
+     "lastName": "Vinyals"
+    },
+    {
+     "firstName": "Andrew W.",
+     "lastName": "Senior"
+    },
+    {
+     "firstName": "Koray",
+     "lastName": "Kavukcuoglu"
+    },
+    {
+     "firstName": "Pushmeet",
+     "lastName": "Kohli"
+    },
+    {
+     "firstName": "Demis",
+     "lastName": "Hassabis"
+    }
+   ],
+   "year": "2021",
+   "journal": "Nature",
+   "volume": "596",
+   "issue": "7873",
+   "pages": "583-589",
+   "doi": "10.1038/s41586-021-03819-2",
+   "url": "https://doi.org/10.1038/s41586-021-03819-2",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., . . . Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. Nature, 596(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2",
+  "mla": "Jumper, John, et al. “Highly accurate protein structure prediction with AlphaFold.” Nature, vol. 596, no. 7873, 2021, pp. 583-589, https://doi.org/10.1038/s41586-021-03819-2.",
+  "chicago": "Jumper, John, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, et al. “Highly accurate protein structure prediction with AlphaFold.” Nature 596, no. 7873 (2021): 583–589. https://doi.org/10.1038/s41586-021-03819-2."
+ }
+}

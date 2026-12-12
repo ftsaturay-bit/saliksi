@@ -1,0 +1,487 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     11
+    ]
+   ],
+   "date-time": "2026-12-11T12:49:44Z",
+   "timestamp": 1796993384705,
+   "version": "4.11.3"
+  },
+  "reference-count": 42,
+  "publisher": "Informa UK Limited",
+  "issue": "4",
+  "content-domain": {
+   "domain": [
+    "www.tandfonline.com"
+   ],
+   "crossmark-restriction": true
+  },
+  "short-container-title": [
+   "Qualitative Research in Sport, Exercise and Health"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2019,
+     8,
+     8
+    ]
+   ]
+  },
+  "DOI": "10.1080/2159676x.2019.1628806",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     13
+    ]
+   ],
+   "date-time": "2019-06-13T09:03:12Z",
+   "timestamp": 1560416592000
+  },
+  "page": "589-597",
+  "update-policy": "https://doi.org/10.1080/tandf_crossmark_01",
+  "source": "Crossref",
+  "is-referenced-by-count": 19628,
+  "title": [
+   "Reflecting on reflexive thematic analysis"
+  ],
+  "prefix": "10.1080",
+  "volume": "11",
+  "author": [
+   {
+    "given": "Virginia",
+    "family": "Braun",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "School of Psychology, The University of Auckland, Auckland, New Zealand"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Victoria",
+    "family": "Clarke",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Health and Social Sciences, University of the West of England, Bristol, UK"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "301",
+  "published-online": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     13
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "CIT0001",
+    "volume-title": "Explaining and Arguing: The Social Organisation of Accounts",
+    "author": "Antaki C.",
+    "year": "1994"
+   },
+   {
+    "key": "CIT0002",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1080/02701367.1989.10607428"
+   },
+   {
+    "key": "CIT0003",
+    "volume-title": "Arguing and Thinking: A Rhetorical Approach to Social Psychology",
+    "author": "Billig M.",
+    "year": "1987"
+   },
+   {
+    "key": "CIT0004",
+    "volume-title": "Transforming Qualitative Information: Thematic Analysis and Code Development",
+    "author": "Boyatzis R. E.",
+    "year": "1998"
+   },
+   {
+    "key": "CIT0005",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1037/13620-004"
+   },
+   {
+    "key": "CIT0006",
+    "first-page": "183",
+    "volume-title": "The Counselling & Psychotherapy Research Handbook",
+    "author": "Braun V.",
+    "year": "2014"
+   },
+   {
+    "key": "CIT0007",
+    "first-page": "95",
+    "volume-title": "Qualitative Research in Clinical and Health Psychology",
+    "author": "Braun V.",
+    "year": "2014"
+   },
+   {
+    "key": "CIT0008",
+    "first-page": "191",
+    "volume-title": "International Handbook on Qualitative Research in Sport and Exercise",
+    "author": "Braun V.",
+    "year": "2016"
+   },
+   {
+    "key": "CIT0009",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1007/978-981-10-2779-6_103-1"
+   },
+   {
+    "key": "CIT0010",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1191/1478088706qp063oa"
+   },
+   {
+    "key": "CIT0011",
+    "volume-title": "Successful Qualitative Research: A Practical Guide for Beginners",
+    "author": "Braun V.",
+    "year": "2013"
+   },
+   {
+    "key": "CIT0012",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1080/13645579.2016.1195588"
+   },
+   {
+    "key": "CIT0013",
+    "unstructured": "Braun, V., V. Clarke, and P. Weate. 2017. Using Thematic Analysis in Sport and Exercise Research. “ In \n                      Routledge Handbook of Qualitative Research in Sport and Exercise,\n                       edited by B. Smith and A. C. Sparkes, 191-205. London: Routledge."
+   },
+   {
+    "key": "CIT0014",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1177/135910530000500306"
+   },
+   {
+    "key": "CIT0015",
+    "first-page": "222",
+    "volume-title": "Qualitative Psychology: A Practical Guide to Research Methods",
+    "author": "Clarke V.",
+    "year": "2015",
+    "edition": "3"
+   },
+   {
+    "key": "CIT0016",
+    "first-page": "84",
+    "volume-title": "Analysing Qualitative Data in Psychology",
+    "author": "Clarke V.",
+    "year": "2016",
+    "edition": "2"
+   },
+   {
+    "key": "CIT0017",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1002/capr.2018.18.issue-2"
+   },
+   {
+    "key": "CIT0018",
+    "first-page": "5",
+    "author": "Connelly L. M.",
+    "year": "2016",
+    "journal-title": "Clinical Nurse Specialist"
+   },
+   {
+    "key": "CIT0019",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.21586/ross0000002"
+   },
+   {
+    "key": "CIT0020",
+    "volume-title": "Discursive Psychology",
+    "author": "Edwards D.",
+    "year": "1992"
+   },
+   {
+    "key": "CIT0021",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.12968/ijtr.2016.23.4.182"
+   },
+   {
+    "key": "CIT0022",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1037/a0029313"
+   },
+   {
+    "key": "CIT0023",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.4135/9781483384436"
+   },
+   {
+    "key": "CIT0024",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1080/2159676X.2014.949835"
+   },
+   {
+    "key": "CIT0025",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1037/spy0000041"
+   },
+   {
+    "key": "CIT0026",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/jan.13255"
+   },
+   {
+    "issue": "1",
+    "key": "CIT0027",
+    "first-page": "43",
+    "volume": "19",
+    "author": "Jankowski G.",
+    "year": "2017",
+    "journal-title": "Psychology of Women Section Review"
+   },
+   {
+    "key": "CIT0028",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1002/ev.1459"
+   },
+   {
+    "key": "CIT0029",
+    "first-page": "219",
+    "volume-title": "The Sage Handbook of Qualitative Business and Management Research Methods",
+    "author": "King N.",
+    "year": "2017"
+   },
+   {
+    "key": "CIT0030",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.4135/9781473983304"
+   },
+   {
+    "key": "CIT0031",
+    "volume-title": "The Social Construction of Lesbianism",
+    "author": "Kitzinger C.",
+    "year": "1987"
+   },
+   {
+    "key": "CIT0032",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1177/00380385030373002"
+   },
+   {
+    "key": "CIT0033",
+    "first-page": "3",
+    "volume-title": "Qualitative Nursing Research",
+    "author": "Morse J. M.",
+    "year": "1989"
+   },
+   {
+    "key": "CIT0034",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1177/1049732306294511"
+   },
+   {
+    "key": "CIT0035",
+    "volume-title": "Discourse and Social Psychology: Beyond Attitudes and Behaviour",
+    "author": "Potter J.",
+    "year": "1987"
+   },
+   {
+    "key": "CIT0036",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.4324/9780203413081_chapter_9"
+   },
+   {
+    "key": "CIT0037",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1123/jsep.11.1.65"
+   },
+   {
+    "key": "CIT0038",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1177/14614456020040040601"
+   },
+   {
+    "key": "CIT0039",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.4135/9781526405555.n2"
+   },
+   {
+    "key": "CIT0040",
+    "volume-title": "Discursive Psychology: Theory, Method and Applications",
+    "author": "Wiggins S.",
+    "year": "2016"
+   },
+   {
+    "key": "CIT0041",
+    "volume-title": "Feminism and Discourse: Psychological Perspectives",
+    "author": "Wilkinson S.",
+    "year": "1995"
+   },
+   {
+    "key": "CIT0042",
+    "volume-title": "Introducing Qualitative Research in Psychology: Adventures in Theory and Method",
+    "author": "Willig C.",
+    "year": "2008",
+    "edition": "2"
+   }
+  ],
+  "container-title": [
+   "Qualitative Research in Sport, Exercise and Health"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://www.tandfonline.com/doi/pdf/10.1080/2159676X.2019.1628806",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     20
+    ]
+   ],
+   "date-time": "2019-06-20T08:58:08Z",
+   "timestamp": 1561021088000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://www.tandfonline.com/doi/full/10.1080/2159676X.2019.1628806"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     13
+    ]
+   ]
+  },
+  "references-count": 42,
+  "journal-issue": {
+   "issue": "4",
+   "published-online": {
+    "date-parts": [
+     [
+      2018,
+      11,
+      26
+     ]
+    ]
+   },
+   "published-print": {
+    "date-parts": [
+     [
+      2019,
+      8,
+      8
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "10.1080/2159676X.2019.1628806"
+  ],
+  "URL": "https://doi.org/10.1080/2159676x.2019.1628806",
+  "relation": {},
+  "ISSN": [
+   "2159-676X",
+   "2159-6778"
+  ],
+  "issn-type": [
+   {
+    "value": "2159-676X",
+    "type": "print"
+   },
+   {
+    "value": "2159-6778",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     13
+    ]
+   ]
+  },
+  "assertion": [
+   {
+    "value": "The publishing and review policy for this title is described in its Aims & Scope.",
+    "order": 1,
+    "name": "peerreview_statement",
+    "label": "Peer Review Statement"
+   },
+   {
+    "value": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rqrs21",
+    "URL": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rqrs21",
+    "order": 2,
+    "name": "aims_and_scope_url",
+    "label": "Aim & Scope"
+   },
+   {
+    "value": "2019-05-31",
+    "order": 0,
+    "name": "received",
+    "label": "Received",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "2019-06-04",
+    "order": 2,
+    "name": "accepted",
+    "label": "Accepted",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "2019-06-13",
+    "order": 3,
+    "name": "published",
+    "label": "Published",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   }
+  ]
+ }
+}

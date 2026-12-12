@@ -1,0 +1,148 @@
+{
+  "credibility.json": {
+    "n": 18,
+    "answered": 16,
+    "errors": 2,
+    "agreementAt50": "15/16 = 93.8%",
+    "agreementStrict_ge70_lt50": "13/16 = 81.3%",
+    "confusion": {
+      "strong->strong": 4,
+      "strong->middle": 2,
+      "strong->weak": 0,
+      "weak->strong": 0,
+      "weak->middle": 1,
+      "weak->weak": 9
+    },
+    "retractionsCaught": "6/6",
+    "falseRetractionFlags": 0,
+    "scores": {
+      "R1": 94,
+      "R2": "ERR 502",
+      "R3": "ERR 502",
+      "R4": 92,
+      "W9": 10,
+      "PH1": 68,
+      "PH2": 75,
+      "PH3": 68,
+      "PH4": 78,
+      "W10": 5,
+      "W1": 5,
+      "W2": 10,
+      "W3": 5,
+      "W4": 27,
+      "W5": 56,
+      "W6": 44,
+      "W7": 41,
+      "W8": 5
+    }
+  },
+  "credibility_run2.json": {
+    "n": 18,
+    "answered": 18,
+    "errors": 0,
+    "agreementAt50": "18/18 = 100.0%",
+    "agreementStrict_ge70_lt50": "16/18 = 88.9%",
+    "confusion": {
+      "strong->strong": 6,
+      "strong->middle": 2,
+      "strong->weak": 0,
+      "weak->strong": 0,
+      "weak->middle": 0,
+      "weak->weak": 10
+    },
+    "retractionsCaught": "6/6",
+    "falseRetractionFlags": 0,
+    "scores": {
+      "R1": 89,
+      "R2": 89,
+      "R3": 87,
+      "R4": 86,
+      "W9": 5,
+      "PH1": 68,
+      "PH2": 71,
+      "PH3": 68,
+      "PH4": 81,
+      "W10": 10,
+      "W1": 10,
+      "W2": 7,
+      "W3": 10,
+      "W4": 20,
+      "W5": 19,
+      "W6": 41,
+      "W7": 44,
+      "W8": 5
+    }
+  },
+  "latency": {
+    "/api/credibility": {
+      "attempts": 36,
+      "ok": 34,
+      "rateLimited": 0,
+      "otherErrors": 2,
+      "p50_ms": 2262,
+      "p95_ms": 3359,
+      "min_ms": 1525,
+      "max_ms": 3399
+    },
+    "/api/research": {
+      "attempts": 5,
+      "ok": 5,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 4544,
+      "p95_ms": 5425,
+      "min_ms": 3018,
+      "max_ms": 5425
+    },
+    "/api/synthesis": {
+      "attempts": 7,
+      "ok": 7,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 1507,
+      "p95_ms": 2392,
+      "min_ms": 1042,
+      "max_ms": 2392
+    },
+    "/api/gaps": {
+      "attempts": 7,
+      "ok": 7,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 1617,
+      "p95_ms": 2865,
+      "min_ms": 1397,
+      "max_ms": 2865
+    },
+    "/api/generate-gap-topics": {
+      "attempts": 5,
+      "ok": 5,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 2564,
+      "p95_ms": 4070,
+      "min_ms": 1769,
+      "max_ms": 4070
+    },
+    "/api/layman": {
+      "attempts": 5,
+      "ok": 5,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 560,
+      "p95_ms": 1137,
+      "min_ms": 547,
+      "max_ms": 1137
+    },
+    "/api/generate-topics": {
+      "attempts": 3,
+      "ok": 3,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "p50_ms": 2895,
+      "p95_ms": 3492,
+      "min_ms": 2644,
+      "max_ms": 3492
+    }
+  }
+}

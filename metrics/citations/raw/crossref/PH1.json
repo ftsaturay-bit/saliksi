@@ -1,0 +1,222 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2024,
+     2,
+     26
+    ]
+   ],
+   "date-time": "2024-02-26T12:41:58Z",
+   "timestamp": 1708951318466
+  },
+  "reference-count": 0,
+  "publisher": "Science and Technology Information Institute",
+  "issue": "5",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Philipp J Sci"
+  ],
+  "abstract": "<jats:p>The value of urban green spaces as important habitats for the maintenance of diverse wildlife species is not well explored in the Philippines. Data on bird diversity in urban areas like Davao City is very scant. Thus, the study documented bird species diversity in 15 urban green spaces of Davao City. These areas were previously not surveyed based on published literature. This study is also the first attempt to determine the correlation between green space size and Shannon diversity values. Green spaces were pre-selected, and bird censuses following a zigzag walk across each green space were conducted from October–December 2019. Coordinates of surveyed areas plotted on a digital map were used to estimate green space size. Diversity values were calculated using Shannon and Simpson indices. Pearson r correlation was employed to calculate the correlation between green space size and Shannon diversity values. Fifty-three (53) species (32 families) were accounted for, with 28 species added to the current list of birds from Davao City’s urban green spaces. Endemism was relatively low across all sites (17%). Only four species were common in all sites – namely, Passer montanus, Lanius cristatus, Cinnyris jugularis, and Pycnonotus goiavier. Shannon diversity values varied across sites (highest H' = 3.128, lowest H' = 1.688) and showed a positive correlation (r = 0.54) with green space size. Despite positive correlation, larger green spaces do not necessarily have the highest Shannon diversity values, suggesting that bird diversity in urban green spaces may be influenced by other factors. This warrants verification in the future to include studies on green space vegetation and complexity, noise level, and impact of anthropogenic activities.</jats:p>",
+  "DOI": "10.56899/151.05.32",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2022,
+     10,
+     27
+    ]
+   ],
+   "date-time": "2022-10-27T05:48:57Z",
+   "timestamp": 1666849737000
+  },
+  "source": "Crossref",
+  "is-referenced-by-count": 3,
+  "title": [
+   "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines"
+  ],
+  "prefix": "10.56899",
+  "volume": "151",
+  "author": [
+   {
+    "given": "John Paul",
+    "family": "Banzon",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Benito Anthony",
+    "family": "Pingoy",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Virgilio",
+    "family": "de la Rosa",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Maria Catherine",
+    "family": "Otero",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Treaseur",
+    "family": "Susulan",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Marian Dara",
+    "family": "Tagoon",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Elsa May",
+    "family": "Delima-Baron",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Jayson",
+    "family": "Ibanez",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "member": "36184",
+  "published-online": {
+   "date-parts": [
+    [
+     2022,
+     8,
+     15
+    ]
+   ]
+  },
+  "container-title": [
+   "Philippine Journal of Science"
+  ],
+  "original-title": [],
+  "deposited": {
+   "date-parts": [
+    [
+     2022,
+     10,
+     27
+    ]
+   ],
+   "date-time": "2022-10-27T05:48:59Z",
+   "timestamp": 1666849739000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     8,
+     15
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "5",
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      10
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.56899/151.05.32",
+  "relation": {},
+  "ISSN": [
+   "0031-7683"
+  ],
+  "issn-type": [
+   {
+    "value": "0031-7683",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     8,
+     15
+    ]
+   ]
+  }
+ }
+}

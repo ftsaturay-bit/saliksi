@@ -1,0 +1,60 @@
+{
+ "id": "PH4",
+ "request": {
+  "doi": "10.31710/pjp/0052.01.06"
+ },
+ "status": 200,
+ "ms": 277,
+ "response": {
+  "source": {
+   "title": "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention",
+   "authors": [
+    {
+     "firstName": "Ateneo de Manila",
+     "lastName": "University"
+    },
+    {
+     "firstName": "Katrine",
+     "lastName": "Bunagan"
+    },
+    {
+     "firstName": "Chantal Ellis",
+     "lastName": "Tabo"
+    },
+    {
+     "firstName": "Violeta",
+     "lastName": "Bautista"
+    },
+    {
+     "firstName": "Maria Isabel",
+     "lastName": "Melgar"
+    },
+    {
+     "firstName": "Trixia Anne",
+     "lastName": "Co"
+    },
+    {
+     "firstName": "Ma. Regina",
+     "lastName": "Hechanova"
+    },
+    {
+     "firstName": "University of the",
+     "lastName": "Philippines"
+    }
+   ],
+   "year": "2019",
+   "journal": "Philippine Journal of Psychology",
+   "volume": "52",
+   "issue": "1",
+   "pages": "155-183",
+   "doi": "10.31710/pjp/0052.01.06",
+   "url": "https://doi.org/10.31710/pjp/0052.01.06",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "University, A. D. M., Bunagan, K., Tabo, C. E., Bautista, V., Melgar, M. I., Co, T. A., Hechanova, M. R., & Philippines, U. O. T. (2019). Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention. Philippine Journal of Psychology, 52(1), 155–183. https://doi.org/10.31710/pjp/0052.01.06",
+  "mla": "University, Ateneo de Manila, et al. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” Philippine Journal of Psychology, vol. 52, no. 1, 2019, pp. 155-183, https://doi.org/10.31710/pjp/0052.01.06.",
+  "chicago": "University, Ateneo de Manila, Katrine Bunagan, Chantal Ellis Tabo, Violeta Bautista, Maria Isabel Melgar, Trixia Anne Co, Ma. Regina Hechanova, and University of the Philippines. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” Philippine Journal of Psychology 52, no. 1 (2019): 155–183. https://doi.org/10.31710/pjp/0052.01.06."
+ }
+}

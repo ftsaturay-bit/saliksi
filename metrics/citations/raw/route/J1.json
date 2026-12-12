@@ -1,0 +1,40 @@
+{
+ "id": "J1",
+ "request": {
+  "doi": "10.1038/nature14539"
+ },
+ "status": 200,
+ "ms": 269,
+ "response": {
+  "source": {
+   "title": "Deep learning",
+   "authors": [
+    {
+     "firstName": "Yann",
+     "lastName": "LeCun"
+    },
+    {
+     "firstName": "Yoshua",
+     "lastName": "Bengio"
+    },
+    {
+     "firstName": "Geoffrey",
+     "lastName": "Hinton"
+    }
+   ],
+   "year": "2015",
+   "journal": "Nature",
+   "volume": "521",
+   "issue": "7553",
+   "pages": "436-444",
+   "doi": "10.1038/nature14539",
+   "url": "https://doi.org/10.1038/nature14539",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539",
+  "mla": "LeCun, Yann, et al. “Deep learning.” Nature, vol. 521, no. 7553, 2015, pp. 436-444, https://doi.org/10.1038/nature14539.",
+  "chicago": "LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton. “Deep learning.” Nature 521, no. 7553 (2015): 436–444. https://doi.org/10.1038/nature14539."
+ }
+}

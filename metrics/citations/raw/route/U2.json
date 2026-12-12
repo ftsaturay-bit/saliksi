@@ -1,0 +1,21 @@
+{
+ "id": "U2",
+ "request": {
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31986264/"
+ },
+ "status": 200,
+ "ms": 541,
+ "response": {
+  "source": {
+   "title": "pubmed.ncbi.nlm.nih.gov",
+   "authors": [],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31986264/",
+   "kind": "webpage"
+  },
+  "origin": "page",
+  "note": "",
+  "apa": "pubmed.ncbi.nlm.nih.gov. (n.d.). https://pubmed.ncbi.nlm.nih.gov/31986264/",
+  "mla": "pubmed.ncbi.nlm.nih.gov. pubmed.ncbi.nlm.nih.gov/31986264/.",
+  "chicago": "“pubmed.ncbi.nlm.nih.gov.” n.d. https://pubmed.ncbi.nlm.nih.gov/31986264/."
+ }
+}

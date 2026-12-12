@@ -1,0 +1,21 @@
+{
+ "id": "X4",
+ "request": {
+  "url": "https://www.example.com/"
+ },
+ "status": 200,
+ "ms": 180,
+ "response": {
+  "source": {
+   "title": "Example Domain",
+   "authors": [],
+   "url": "https://www.example.com/",
+   "kind": "webpage"
+  },
+  "origin": "page",
+  "note": "",
+  "apa": "Example Domain. (n.d.). https://www.example.com/",
+  "mla": "Example Domain. www.example.com/.",
+  "chicago": "“Example Domain.” n.d. https://www.example.com/."
+ }
+}

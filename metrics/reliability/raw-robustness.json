@@ -1,0 +1,2526 @@
+{
+  "base": "http://localhost:3000",
+  "ranAt": "2026-12-12T00:35:52.825Z",
+  "results": [
+    {
+      "i": 0,
+      "route": "/api/autocomplete",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 99,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 1,
+      "route": "/api/autocomplete",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 25,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 2,
+      "route": "/api/autocomplete",
+      "name": "{} (no text)",
+      "category": "missing",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 18,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"completion\":\"\"}"
+    },
+    {
+      "i": 3,
+      "route": "/api/autocomplete",
+      "name": "text: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 204,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 4,
+      "route": "/api/autocomplete",
+      "name": "text 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 618,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"completion\":\"Ang pag-aaral ay naglalayong tuklasin ang mga makabagong teknolohiya para sa pagtaas ng ani.\"}"
+    },
+    {
+      "i": 5,
+      "route": "/api/autocomplete",
+      "name": "text Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 485,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"completion\":\"Ang pagtaas ng temperatura ay nagdudulot ng pagbaba ng ani at kita.\"}"
+    },
+    {
+      "i": 6,
+      "route": "/api/bibliography",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 359,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Unexpected end of JSON input\"}"
+    },
+    {
+      "i": 7,
+      "route": "/api/bibliography",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 23,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Expected property name or '}' in JSON at position 1 (line 1 column 2)\"}"
+    },
+    {
+      "i": 8,
+      "route": "/api/bibliography",
+      "name": "{} (no sources)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 21,
+      "cls": "5xx-handled-message",
+      "leak": true,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Cannot read properties of undefined (reading 'map')\"}"
+    },
+    {
+      "i": 9,
+      "route": "/api/bibliography",
+      "name": "sources: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 17,
+      "cls": "5xx-handled-message",
+      "leak": true,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"sources.map is not a function\"}"
+    },
+    {
+      "i": 10,
+      "route": "/api/bibliography",
+      "name": "sources: [null]",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 19,
+      "cls": "5xx-handled-message",
+      "leak": true,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Cannot read properties of null (reading 'authors')\"}"
+    },
+    {
+      "i": 11,
+      "route": "/api/bibliography",
+      "name": "sources: [] (empty list)",
+      "category": "missing",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 19,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"entries\":[]}"
+    },
+    {
+      "i": 12,
+      "route": "/api/bibliography",
+      "name": "title 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 728,
+      "cls": "5xx-rate-limit",
+      "leak": true,
+      "rateLimited": true,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"AI analysis unavailable. Last error: Request too large for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 17063, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\"}"
+    },
+    {
+      "i": 13,
+      "route": "/api/bibliography",
+      "name": "Tagalog/unicode source",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1172,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"entries\":[\"Dela Cruz, J. (2021). Epekto ng pagbabago ng klima sa mga magsasaka ng palay sa Nueva Écija at Parañaque — “pag-aaral” ‘ni’ G. Dela Cruz; & ñ Ñ ✓ 🌾 “quoted” ${x} %ZZ. https://doi.org/10.1000/%ZZ\"]}"
+    },
+    {
+      "i": 14,
+      "route": "/api/citation",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 68,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"The request couldn't be read.\"}"
+    },
+    {
+      "i": 15,
+      "route": "/api/citation",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 15,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"The request couldn't be read.\"}"
+    },
+    {
+      "i": 16,
+      "route": "/api/citation",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 15,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Enter a link or DOI, choose a file, or pick an article from your Library.\"}"
+    },
+    {
+      "i": 17,
+      "route": "/api/citation",
+      "name": "url: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 98,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 18,
+      "route": "/api/citation",
+      "name": "doi: malformed 'not-a-doi'",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 15,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Enter a link or DOI, choose a file, or pick an article from your Library.\"}"
+    },
+    {
+      "i": 19,
+      "route": "/api/citation",
+      "name": "doi: well-formed but nonexistent",
+      "category": "malformed-url-doi",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 1312,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"source\":{\"title\":\"\",\"authors\":[],\"doi\":\"10.99999/saliksi-nonexistent-xyz\",\"url\":\"https://doi.org/10.99999/saliksi-nonexistent-xyz\",\"kind\":\"article\"},\"origin\":\"none\",\"note\":\"No database had details for this DOI. Check that it's typed correctly, or fill in the details yourself.\",\"apa\":\". (n.d.). https://doi.org/10.99999/saliksi-nonexistent-xyz\",\"mla\":\"“.” https://doi.org/10.99999/saliksi-nonexistent-xyz.\",\"chicago\":\"“.” n.d. https://doi.org/10.99999/saliksi-nonexistent-xyz.\"}"
+    },
+    {
+      "i": 20,
+      "route": "/api/citation",
+      "name": "url: malformed 'htp:/bad url'",
+      "category": "malformed-url-doi",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 14,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"source\":{\"title\":\"\",\"authors\":[],\"url\":\"htp:/bad url\",\"kind\":\"webpage\"},\"origin\":\"none\",\"note\":\"This page doesn't publish citation details. Fill them in from the page itself.\",\"apa\":\". (n.d.). htp:/bad url\",\"mla\":\". htp:/bad url.\",\"chicago\":\"“.” n.d. htp:/bad url.\"}"
+    },
+    {
+      "i": 21,
+      "route": "/api/citation",
+      "name": "url: http://127.0.0.1:3000/ (internal address)",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 200,
+      "ms": 233,
+      "cls": "2xx-accepted-bad-input",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"source\":{\"title\":\"saLiksi\",\"authors\":[],\"url\":\"http://127.0.0.1:3000/\",\"kind\":\"webpage\"},\"origin\":\"page\",\"note\":\"\",\"apa\":\"saLiksi. (n.d.). http://127.0.0.1:3000/\",\"mla\":\"saLiksi. 127.0.0.1:3000/.\",\"chicago\":\"“saLiksi.” n.d. http://127.0.0.1:3000/.\"}"
+    },
+    {
+      "i": 22,
+      "route": "/api/citation",
+      "name": "text 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 943,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"source\":{\"title\":\"\",\"authors\":[],\"kind\":\"article\"},\"origin\":\"none\",\"note\":\"Couldn't find citation details in this text. Fill them in yourself.\",\"apa\":\". (n.d.).\",\"mla\":\"“.”\",\"chicago\":\"“.” n.d.\"}"
+    },
+    {
+      "i": 23,
+      "route": "/api/citation",
+      "name": "text Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1070,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"source\":{\"title\":\"Pagsasaka\",\"authors\":[{\"firstName\":\"J.\",\"lastName\":\"Dela Cruz\"}],\"year\":\"2021\",\"journal\":\"Philippine Journal of Science\",\"volume\":\"150\",\"issue\":\"2\",\"pages\":\"1-10\",\"kind\":\"article\"},\"origin\":\"ai\",\"note\":\"\",\"apa\":\"Dela Cruz, J. (2021). Pagsasaka. Philippine Journal of Science, 150(2), 1–10.\",\"mla\":\"Dela Cruz, J. “Pagsasaka.” Philippine Journal of Science, vol. 150, no. 2, 2021, pp. 1-10.\",\"chicago\":\"Dela Cruz, J. “Pagsasaka.” Philippine Journal of Science 150, no. 2 (2021): 1–10.\"}"
+    },
+    {
+      "i": 24,
+      "route": "/api/credibility",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 17,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"We couldn't read that request. Please try again.\"}"
+    },
+    {
+      "i": 25,
+      "route": "/api/credibility",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 20,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"We couldn't read that request. Please try again.\"}"
+    },
+    {
+      "i": 26,
+      "route": "/api/credibility",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 17,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Add a link, a DOI or a file to check.\"}"
+    },
+    {
+      "i": 27,
+      "route": "/api/credibility",
+      "name": "doi: malformed 'abc'",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 14,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"That doesn't look like a DOI. A DOI starts with 10., like 10.1000/xyz123.\"}"
+    },
+    {
+      "i": 28,
+      "route": "/api/credibility",
+      "name": "doi: bad percent-escape '10.1000/%ZZ'",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 171,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 29,
+      "route": "/api/credibility",
+      "name": "doi: well-formed but nonexistent",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 404,
+      "ms": 409,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"We couldn't find the DOI 10.99999/saliksi-nonexistent-xyz in Crossref or OpenAlex. Check it for typos, or paste the article's link instead.\"}"
+    },
+    {
+      "i": 30,
+      "route": "/api/credibility",
+      "name": "url: bad percent-escape 'http://example.com/100%'",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 111,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 31,
+      "route": "/api/credibility",
+      "name": "url: 'not a url'",
+      "category": "malformed-url-doi",
+      "expect": "reject",
+      "llm": true,
+      "status": 200,
+      "ms": 860,
+      "cls": "2xx-accepted-bad-input",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"score\":30,\"verdict\":\"The source cannot be confirmed as reliable, so treat it with caution.\",\"recommendation\":\"Do not rely on this source for critical arguments unless you can find additional verification.\",\"dimensions\":[{\"label\":\"Peer review\",\"score\":30,\"note\":\"No verified information about peer review status; judgment based on lack of evidence.\"},{\"label\":\"Indexing\",\"score\":30,\"note\":\"No indexing details are available; cannot confirm inclusion in recognized databases.\"},{\"label\":\"Publisher\",\"score\":30,\"note\":\"Publisher reputation cannot be assessed from the given information.\"}],\"facts\":[],"
+    },
+    {
+      "i": 32,
+      "route": "/api/credibility",
+      "name": "text: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 87,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 33,
+      "route": "/api/credibility",
+      "name": "text 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 502,
+      "ms": 674,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"The AI didn't send back a usable answer. Please try again.\"}"
+    },
+    {
+      "i": 34,
+      "route": "/api/credibility",
+      "name": "text Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 166,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 35,
+      "route": "/api/defenders/question",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 363,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate question\"}"
+    },
+    {
+      "i": 36,
+      "route": "/api/defenders/question",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 20,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate question\"}"
+    },
+    {
+      "i": 37,
+      "route": "/api/defenders/question",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 23,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Missing document text or panelist role\"}"
+    },
+    {
+      "i": 38,
+      "route": "/api/defenders/question",
+      "name": "text: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 146,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate question\"}"
+    },
+    {
+      "i": 39,
+      "route": "/api/defenders/question",
+      "name": "text 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1066,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"question\":\"What is the central research hypothesis that your paper seeks to test regarding rice farming, and how does the repeated statement in the introduction reflect a specific, measurable claim rather than a generic statement?  Can you articulate the theoretical framework that links this hypothesis to the broader literature on agronomic practices, and explain how your methodology will empirically validate it?\"}"
+    },
+    {
+      "i": 40,
+      "route": "/api/defenders/question",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 809,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"question\":\"Tagapayo ñ: Sa inyong pag‑aral, inilahad ninyo na ang pagbabago ng klima ay may direktang epekto sa ani ng palay sa Nueva Écija at Parañaque, subalit hindi malinaw kung paano ninyo kinontrol o isinama ang mga confounding variables tulad ng pagbabago sa agrikultural na teknolohiya, pestisidyo, at patakaran sa irigasyon sa parehong rehiyon. Maaari ba ninyong ipaliwanag kung anong eksaktong statistical model ang ginamit upang i‑isolate ang climatic variables, at kung paano ninyo siniguro na ang mga coefficient ng temperatura at pag-ulan ay hindi bias dahil sa hindi nasusukat na socio"
+    },
+    {
+      "i": 41,
+      "route": "/api/defenders/evaluate",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 200,
+      "ms": 344,
+      "cls": "2xx-accepted-bad-input",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"heatIncrease\":10,\"reaction\":\"I couldn't quite follow that argument, but we'll accept it for now.\"}"
+    },
+    {
+      "i": 42,
+      "route": "/api/defenders/evaluate",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 200,
+      "ms": 15,
+      "cls": "2xx-accepted-bad-input",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"heatIncrease\":10,\"reaction\":\"I couldn't quite follow that argument, but we'll accept it for now.\"}"
+    },
+    {
+      "i": 43,
+      "route": "/api/defenders/evaluate",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Missing question or answer\"}"
+    },
+    {
+      "i": 44,
+      "route": "/api/defenders/evaluate",
+      "name": "answer 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 841,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"heatIncrease\":10,\"reaction\":\"I couldn't quite follow that argument, but we'll accept it for now.\"}"
+    },
+    {
+      "i": 45,
+      "route": "/api/defenders/evaluate",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 854,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"heatIncrease\":28,\"reaction\":\"Ang sagot mo ay hindi tumugon sa tanong na \\\"Bakit palay?\\\" at naglalaman ng mga hindi kaugnay na teksto at code. Kailangan mong magpaliwanag kung bakit pinili mo ang palay bilang paksa ng pag-aaral, hindi maglagay ng random na karakter o script.\"}"
+    },
+    {
+      "i": 46,
+      "route": "/api/export",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 2491,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 47,
+      "route": "/api/export",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 18,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 48,
+      "route": "/api/export",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 419,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 49,
+      "route": "/api/export",
+      "name": "content: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 247,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 50,
+      "route": "/api/export",
+      "name": "title with emoji",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": false,
+      "status": 500,
+      "ms": 113,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 51,
+      "route": "/api/export",
+      "name": "title with quote + CRLF",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": false,
+      "status": 500,
+      "ms": 109,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate document\"}"
+    },
+    {
+      "i": 52,
+      "route": "/api/export",
+      "name": "title with ñ only",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 42,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "content-disposition": "attachment; filename=\"ParaÃ±aque.docx\""
+      },
+      "body": "<docx 19854 bytes>"
+    },
+    {
+      "i": 53,
+      "route": "/api/export",
+      "name": "content 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 34,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "content-disposition": "attachment; filename=\"long.docx\""
+      },
+      "body": "<docx 69146 bytes>"
+    },
+    {
+      "i": 54,
+      "route": "/api/export",
+      "name": "content Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": false,
+      "status": 200,
+      "ms": 38,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "content-disposition": "attachment; filename=\"tl.docx\""
+      },
+      "body": "<docx 20140 bytes>"
+    },
+    {
+      "i": 55,
+      "route": "/api/extract-pdf",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 1813,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF text\"}"
+    },
+    {
+      "i": 56,
+      "route": "/api/extract-pdf",
+      "name": "JSON instead of multipart",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 37,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF text\"}"
+    },
+    {
+      "i": 57,
+      "route": "/api/extract-pdf",
+      "name": "multipart without file",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 25,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No file provided\"}"
+    },
+    {
+      "i": 58,
+      "route": "/api/extract-pdf",
+      "name": "file field is a string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 95,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF text\"}"
+    },
+    {
+      "i": 59,
+      "route": "/api/extract-pdf",
+      "name": "text file named .pdf",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 781,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF text\"}"
+    },
+    {
+      "i": 60,
+      "route": "/api/extract-pdf",
+      "name": "valid PDF with no text",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 422,
+      "ms": 24,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No readable text found in PDF. Please ensure the PDF is text-searchable.\"}"
+    },
+    {
+      "i": 61,
+      "route": "/api/pdf-info",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 275,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF info\",\"details\":\"Content-Type was not one of \\\"multipart/form-data\\\" or \\\"application/x-www-form-urlencoded\\\".\"}"
+    },
+    {
+      "i": 62,
+      "route": "/api/pdf-info",
+      "name": "JSON instead of multipart",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 20,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF info\",\"details\":\"Content-Type was not one of \\\"multipart/form-data\\\" or \\\"application/x-www-form-urlencoded\\\".\"}"
+    },
+    {
+      "i": 63,
+      "route": "/api/pdf-info",
+      "name": "multipart without file",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No file uploaded\"}"
+    },
+    {
+      "i": 64,
+      "route": "/api/pdf-info",
+      "name": "file field is a string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 109,
+      "cls": "5xx-handled-message",
+      "leak": true,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to extract PDF info\",\"details\":\"file.arrayBuffer is not a function\"}"
+    },
+    {
+      "i": 65,
+      "route": "/api/pdf-info",
+      "name": "text file named .pdf",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 599,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to parse PDF content\"}"
+    },
+    {
+      "i": 66,
+      "route": "/api/pdf-info",
+      "name": "valid PDF with no text",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 422,
+      "ms": 20,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"PDF has no readable text\"}"
+    },
+    {
+      "i": 67,
+      "route": "/api/gaps",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 211,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 68,
+      "route": "/api/gaps",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 23,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 69,
+      "route": "/api/gaps",
+      "name": "{} (no articles)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No articles provided\"}"
+    },
+    {
+      "i": 70,
+      "route": "/api/gaps",
+      "name": "articles: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 101,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 71,
+      "route": "/api/gaps",
+      "name": "articles: [null]",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 116,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 72,
+      "route": "/api/gaps",
+      "name": "abstract 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 672,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to analyze gaps\"}"
+    },
+    {
+      "i": 73,
+      "route": "/api/gaps",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1271,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"gaps\":[{\"title\":\"Lack of quantitative climate impact metrics\",\"severity\":\"CRITICAL\",\"description\":\"The study describes climate change effects qualitatively but does not provide measurable data on temperature rise, rainfall variability, or yield loss percentages for rice farmers in Nueva Écija and Parañaque [1].\",\"sources\":[1]},{\"title\":\"Absence of farmer adaptation strategies assessment\",\"severity\":\"SIGNIFICANT\",\"description\":\"While noting climate impacts, the paper does not investigate which adaptation practices (e.g., drought‑resistant varieties, altered planting dates) are currently emplo"
+    },
+    {
+      "i": 74,
+      "route": "/api/generate-context",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 98,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate context\"}"
+    },
+    {
+      "i": 75,
+      "route": "/api/generate-context",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 27,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate context\"}"
+    },
+    {
+      "i": 76,
+      "route": "/api/generate-context",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 19,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Location and fields are required\"}"
+    },
+    {
+      "i": 77,
+      "route": "/api/generate-context",
+      "name": "fields: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 94,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate context\"}"
+    },
+    {
+      "i": 78,
+      "route": "/api/generate-context",
+      "name": "location 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 1468,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate context\"}"
+    },
+    {
+      "i": 79,
+      "route": "/api/generate-context",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1100,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"problems\":[\"recurrent urban flooding in Parañaque due to clogged drainage canals and insufficient storm‑water management\",\"elevated concentrations of lead and cadmium in Manila Bay sediments adjacent to the Parañaque shoreline\",\"illegal dumping of electronic waste in informal sites within Parañaque leading to soil and groundwater contamination\",\"high levels of particulate matter (PM2.5) and nitrogen oxides from traffic congestion along the C-5 and Roxas Boulevard corridors\",\"decline of mangrove stands in Parañaque Bay caused by shoreline reclamation and encroachment\"],\"resources\":[\"storm‑wat"
+    },
+    {
+      "i": 80,
+      "route": "/api/generate-gap-topics",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 287,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate gap topics\"}"
+    },
+    {
+      "i": 81,
+      "route": "/api/generate-gap-topics",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 19,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate gap topics\"}"
+    },
+    {
+      "i": 82,
+      "route": "/api/generate-gap-topics",
+      "name": "{} (no title)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 17,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Study title is required\"}"
+    },
+    {
+      "i": 83,
+      "route": "/api/generate-gap-topics",
+      "name": "title 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 699,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate gap topics\"}"
+    },
+    {
+      "i": 84,
+      "route": "/api/generate-gap-topics",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1792,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"topics\":[{\"title\":\"Assessing the Differential Impact of Climate Change on Rice Farmers in Rural Nueva Ecija versus Urban Parañaque: A Comparative Longitudinal Study\",\"field\":\"Agricultural Economics\",\"problem\":\"The existing study aggregates data from Nueva Ecija and Parañaque without distinguishing rural versus urban farming contexts, overlooking how climate change effects differ across settlement types. This limits policy relevance for targeted interventions.\",\"opportunity\":\"Conduct a two-year panel survey of rice farmers in selected rural barangays of Nueva Ecija and urban peri‑urban barang"
+    },
+    {
+      "i": 85,
+      "route": "/api/generate-problem-topics",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 92,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate problem topics\"}"
+    },
+    {
+      "i": 86,
+      "route": "/api/generate-problem-topics",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 20,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate problem topics\"}"
+    },
+    {
+      "i": 87,
+      "route": "/api/generate-problem-topics",
+      "name": "{} (no title)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Problem title is required\"}"
+    },
+    {
+      "i": 88,
+      "route": "/api/generate-problem-topics",
+      "name": "title 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 907,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate problem topics\"}"
+    },
+    {
+      "i": 89,
+      "route": "/api/generate-problem-topics",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1379,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"topics\":[{\"title\":\"Assessment of Climate-Resilient Rice Varieties Adoption among Smallholder Farmers in Nueva Ecija\",\"field\":\"Agriculture\",\"problem\":\"Smallholder rice farmers in Nueva Ecija face yield losses due to erratic rainfall and rising temperatures, yet adoption of climate‑resilient varieties remains low.\",\"opportunity\":\"Conduct a mixed‑methods survey and field trials across three barangays to evaluate farmer perceptions, adoption barriers, and yield performance of locally recommended resilient varieties.\",\"resourceLink\":\"Department of Agriculture, Nueva Ecija Agricultural Research St"
+    },
+    {
+      "i": 90,
+      "route": "/api/generate-topics",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 73,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate topics\"}"
+    },
+    {
+      "i": 91,
+      "route": "/api/generate-topics",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 14,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate topics\"}"
+    },
+    {
+      "i": 92,
+      "route": "/api/generate-topics",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 22,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Fields and location are required\"}"
+    },
+    {
+      "i": 93,
+      "route": "/api/generate-topics",
+      "name": "fields: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 133,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate topics\"}"
+    },
+    {
+      "i": 94,
+      "route": "/api/generate-topics",
+      "name": "problems: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 101,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate topics\"}"
+    },
+    {
+      "i": 95,
+      "route": "/api/generate-topics",
+      "name": "location 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 1019,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate topics\"}"
+    },
+    {
+      "i": 96,
+      "route": "/api/generate-topics",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 2402,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"topics\":[{\"title\":\"Assessment of Climate‑Induced Yield Variability in Urban Rice Farms of Parañaque\",\"field\":\"Agham (Agricultural Science)\",\"problem\":\"Urban rice farmers in Parañaque experience fluctuating yields due to rising temperatures and irregular rainfall patterns linked to climate change.\",\"opportunity\":\"Conduct a mixed‑methods study combining field measurements of yield, temperature, and precipitation with farmer surveys to model yield sensitivity to climate variables using regression analysis.\",\"resourceLink\":\"Parañaque City Agriculture Office farm registry and local weather statio"
+    },
+    {
+      "i": 97,
+      "route": "/api/graph",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 228,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 98,
+      "route": "/api/graph",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 17,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 99,
+      "route": "/api/graph",
+      "name": "{} (no articles)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"At least 2 articles required\"}"
+    },
+    {
+      "i": 100,
+      "route": "/api/graph",
+      "name": "articles: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 77,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 101,
+      "route": "/api/graph",
+      "name": "abstract 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 693,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to build knowledge graph\"}"
+    },
+    {
+      "i": 102,
+      "route": "/api/graph",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 2663,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"nodes\":[{\"id\":\"p1\",\"label\":\"Epekto ng pagbabago ng klima\",\"type\":\"paper\",\"x\":0.5,\"y\":0.5,\"connections\":[\"a1\",\"c1\",\"c2\",\"r1\",\"r2\"]},{\"id\":\"p2\",\"label\":\"Palay sa Iloilo\",\"type\":\"paper\",\"x\":0.55,\"y\":0.45,\"connections\":[\"a2\",\"c2\",\"r3\"]},{\"id\":\"a1\",\"label\":\"G. Dela Cruz\",\"type\":\"author\",\"x\":0.2,\"y\":0.2,\"connections\":[\"p1\"]},{\"id\":\"a2\",\"label\":\"Santos\",\"type\":\"author\",\"x\":0.8,\"y\":0.2,\"connections\":[\"p2\"]},{\"id\":\"c1\",\"label\":\"Climate Change\",\"type\":\"concept\",\"x\":0.2,\"y\":0.8,\"connections\":[\"p1\"]},{\"id\":\"c2\",\"label\":\"Rice Farming\",\"type\":\"concept\",\"x\":0.8,\"y\":0.8,\"connections\":[\"p1\",\"p2\"]},{\"id\":\"r1\""
+    },
+    {
+      "i": 103,
+      "route": "/api/layman",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 89,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 104,
+      "route": "/api/layman",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 23,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 105,
+      "route": "/api/layman",
+      "name": "{} (nothing)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 22,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No content provided\"}"
+    },
+    {
+      "i": 106,
+      "route": "/api/layman",
+      "name": "abstract 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 973,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to generate description\"}"
+    },
+    {
+      "i": 107,
+      "route": "/api/layman",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 962,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"description\":\"The study found that climate change is making rice farming harder for growers in Nueva Écija and Parañaque, because higher temperatures and unpredictable rain are lowering crop yields and increasing costs. It also showed that farmers who adopt new water‑saving techniques and more resilient rice varieties can reduce these losses, highlighting the need for better support and training to help them cope with a changing climate.\"}"
+    },
+    {
+      "i": 108,
+      "route": "/api/research",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 19,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Search failed. Please try again.\"}"
+    },
+    {
+      "i": 109,
+      "route": "/api/research",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 19,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Search failed. Please try again.\"}"
+    },
+    {
+      "i": 110,
+      "route": "/api/research",
+      "name": "{} (no query)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Query is required\"}"
+    },
+    {
+      "i": 111,
+      "route": "/api/research",
+      "name": "query: empty string",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Query is required\"}"
+    },
+    {
+      "i": 112,
+      "route": "/api/research",
+      "name": "page: 'abc' (wrong type)",
+      "category": "wrong-type",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1741,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"articles\":[],\"message\":\"No results found. Try a different search term.\"}"
+    },
+    {
+      "i": 113,
+      "route": "/api/research",
+      "name": "query 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1058,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"articles\":[],\"message\":\"No results found. Try a different search term.\"}"
+    },
+    {
+      "i": 114,
+      "route": "/api/research",
+      "name": "query Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1804,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"articles\":[],\"message\":\"No results found. Try a different search term.\"}"
+    },
+    {
+      "i": 115,
+      "route": "/api/suggestions",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 22,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 116,
+      "route": "/api/suggestions",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 26,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 117,
+      "route": "/api/suggestions",
+      "name": "query: number",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 192,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 118,
+      "route": "/api/suggestions",
+      "name": "query 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 867,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"suggestions\":[]}"
+    },
+    {
+      "i": 119,
+      "route": "/api/suggestions",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 819,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"suggestions\":[\"Epekto ng pagbabago ng klima sa ani ng palay sa Nueva Ecija at Parañaque: isang komparatibong pag-aaral\",\"Adaptasyon ng mga magsasaka ng palay sa Nueva Ecija at Parañaque sa pagtaas ng temperatura at pagbabago ng pattern ng ulan\",\"Pagsusuri sa kakayahan ng lokal na pamahalaan ng Nueva Ecija at Parañaque na suportahan ang mga magsasaka laban sa climate‑related na panganib\",\"Pag-aaral ng socio‑ekonomikong epekto ng climate change sa mga pamilya ng magsasaka ng palay sa Nueva Ecija at Parañaque\",\"Epektibong teknolohiyang agrikultural para sa pag‑mitiga ng epekto ng climate change"
+    },
+    {
+      "i": 120,
+      "route": "/api/synthesis",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 75,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 121,
+      "route": "/api/synthesis",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 18,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 122,
+      "route": "/api/synthesis",
+      "name": "{} (no articles)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 18,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"At least 2 articles are required\"}"
+    },
+    {
+      "i": 123,
+      "route": "/api/synthesis",
+      "name": "articles: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 136,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 124,
+      "route": "/api/synthesis",
+      "name": "abstracts 2x25k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 891,
+      "cls": "5xx-rate-limit",
+      "leak": true,
+      "rateLimited": true,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"AI analysis unavailable. Last error: Request too large for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 17607, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\"}"
+    },
+    {
+      "i": 125,
+      "route": "/api/synthesis",
+      "name": "Tagalog/unicode contradiction mode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1110,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"commonFindings\":\"Both sources acknowledge that climate change is a concern for rice farmers, with Article 1 explicitly focusing on Nueva Ecija and Parañaque and Article 2 noting a general decline in rice yields, which is consistent with climate‑related stressors [1][2].\",\"contradictions\":\"No direct contradictions are present in the provided articles; neither Article 1 nor Article 2 present findings that oppose the thesis statement [1][2].\",\"gaps\":\"The articles lack detailed empirical data on how climate variables specifically affect rice farmers in Nueva Ecija and Parañaque, and they do not "
+    },
+    {
+      "i": 126,
+      "route": "/api/writer",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 98,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 127,
+      "route": "/api/writer",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 17,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 128,
+      "route": "/api/writer",
+      "name": "{} (no message)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 15,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No message provided\"}"
+    },
+    {
+      "i": 129,
+      "route": "/api/writer",
+      "name": "history: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 88,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 130,
+      "route": "/api/writer",
+      "name": "context.vaultSources: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 83,
+      "cls": "5xx-unhandled-empty",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "",
+        "content-disposition": null
+      },
+      "body": ""
+    },
+    {
+      "i": 131,
+      "route": "/api/writer",
+      "name": "message 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 921,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to communicate with AI\"}"
+    },
+    {
+      "i": 132,
+      "route": "/api/writer",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 1417,
+      "cls": "2xx-ok",
+      "leak": true,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"response\":\"<DOCUMENT_EDIT>\\n<INSERT_AFTER>START</INSERT_AFTER>\\n<REPLACE_TEXT></REPLACE_TEXT>\\n<NEW_TEXT>Epekto ng pagbabago ng klima sa mga magsasaka ng palay sa Nueva Écija at Parañaque (Dela Cruz, 2023) ay isang mahalagang pag-aaral na sumasalamin sa mga hamon ng agrikultura sa harap ng mga pagbabago sa klima. Ayon kay IPCC (2021), tumataas ang temperatura at nagiging hindi predictable ang pattern ng pag-ulan, na nagdudulot ng pagtaas ng pesteng pananim at pagbabago sa phenology ng palay. Sa konteksto ng Pilipinas, ipinakita ng mga pag-aaral nina Torres et al. (2020) at Ramos at Santos (2"
+    },
+    {
+      "i": 133,
+      "route": "/api/writer/autocomplete",
+      "name": "empty body",
+      "category": "empty",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 79,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to fetch autocomplete\"}"
+    },
+    {
+      "i": 134,
+      "route": "/api/writer/autocomplete",
+      "name": "invalid JSON",
+      "category": "invalid-json",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 18,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to fetch autocomplete\"}"
+    },
+    {
+      "i": 135,
+      "route": "/api/writer/autocomplete",
+      "name": "{} (no prompt)",
+      "category": "missing",
+      "expect": "reject",
+      "llm": false,
+      "status": 400,
+      "ms": 16,
+      "cls": "4xx-clear",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"No prompt provided\"}"
+    },
+    {
+      "i": 136,
+      "route": "/api/writer/autocomplete",
+      "name": "sources: string",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 117,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to fetch autocomplete\"}"
+    },
+    {
+      "i": 137,
+      "route": "/api/writer/autocomplete",
+      "name": "sources: [null]",
+      "category": "wrong-type",
+      "expect": "reject",
+      "llm": false,
+      "status": 500,
+      "ms": 140,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to fetch autocomplete\"}"
+    },
+    {
+      "i": 138,
+      "route": "/api/writer/autocomplete",
+      "name": "prompt 50k chars",
+      "category": "long",
+      "expect": "accept",
+      "llm": true,
+      "status": 500,
+      "ms": 986,
+      "cls": "5xx-handled-message",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"error\":\"Failed to fetch autocomplete\"}"
+    },
+    {
+      "i": 139,
+      "route": "/api/writer/autocomplete",
+      "name": "Tagalog/unicode",
+      "category": "unicode",
+      "expect": "accept",
+      "llm": true,
+      "status": 200,
+      "ms": 704,
+      "cls": "2xx-ok",
+      "leak": false,
+      "rateLimited": false,
+      "headers": {
+        "content-type": "application/json",
+        "content-disposition": null
+      },
+      "body": "{\"suggestion\":\"Ang pagtaas ng temperatura ay nagdudulot ng pagbabago sa panahon ng pagtatanim.\"}"
+    }
+  ]
+}

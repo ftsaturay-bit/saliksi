@@ -1,0 +1,48 @@
+{
+ "id": "O2",
+ "request": {
+  "doi": "10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9"
+ },
+ "status": 200,
+ "ms": 271,
+ "response": {
+  "source": {
+   "title": "Indexing by latent semantic analysis",
+   "authors": [
+    {
+     "firstName": "Scott",
+     "lastName": "Deerwester"
+    },
+    {
+     "firstName": "Susan T.",
+     "lastName": "Dumais"
+    },
+    {
+     "firstName": "George W.",
+     "lastName": "Furnas"
+    },
+    {
+     "firstName": "Thomas K.",
+     "lastName": "Landauer"
+    },
+    {
+     "firstName": "Richard",
+     "lastName": "Harshman"
+    }
+   ],
+   "year": "1990",
+   "journal": "Journal of the American Society for Information Science",
+   "volume": "41",
+   "issue": "6",
+   "pages": "391-407",
+   "doi": "10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+   "url": "https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., & Harshman, R. (1990). Indexing by latent semantic analysis. Journal of the American Society for Information Science, 41(6), 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9",
+  "mla": "Deerwester, Scott, et al. “Indexing by latent semantic analysis.” Journal of the American Society for Information Science, vol. 41, no. 6, 1990, pp. 391-407, https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9.",
+  "chicago": "Deerwester, Scott, Susan T. Dumais, George W. Furnas, Thomas K. Landauer, and Richard Harshman. “Indexing by latent semantic analysis.” Journal of the American Society for Information Science 41, no. 6 (1990): 391–407. https://doi.org/10.1002/(SICI)1097-4571(199009)41:6<391::AID-ASI1>3.0.CO;2-9."
+ }
+}

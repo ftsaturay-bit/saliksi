@@ -1,0 +1,140 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     21
+    ]
+   ],
+   "date-time": "2022-09-21T06:00:39Z",
+   "timestamp": 1663740039831
+  },
+  "reference-count": 0,
+  "publisher": "Ateneo de Manila University",
+  "issue": "39",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "KK"
+  ],
+  "DOI": "10.13185/kk2022.003926",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     20
+    ]
+   ],
+   "date-time": "2022-09-20T06:27:35Z",
+   "timestamp": 1663655255000
+  },
+  "page": "576-610",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "title": [
+   "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement"
+  ],
+  "prefix": "10.13185",
+  "volume": "0",
+  "author": [
+   {
+    "given": "Lance",
+    "family": "Espejo",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "member": "5319",
+  "published-online": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     20
+    ]
+   ]
+  },
+  "container-title": [
+   "Kritika Kultura"
+  ],
+  "original-title": [],
+  "language": "en",
+  "deposited": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     20
+    ]
+   ],
+   "date-time": "2022-09-20T06:28:14Z",
+   "timestamp": 1663655294000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://ajol.ateneo.edu/kk/articles/559/7249/read"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     20
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "39",
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      9,
+      1
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.13185/kk2022.003926",
+  "relation": {},
+  "ISSN": [
+   "2094-6937"
+  ],
+  "issn-type": [
+   {
+    "value": "2094-6937",
+    "type": "print"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     9,
+     20
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,2132 @@
+[
+  {
+    "id": "R1",
+    "doi": "10.1126/science.aac4716",
+    "label": "strong",
+    "category": "reputable",
+    "evidence": "Science (AAAS), Open Science Collaboration 2015 reproducibility study. Flagship peer-reviewed journal; not retracted (Crossref no updates, OpenAlex is_retracted=false).",
+    "status": 200,
+    "ms": 2916,
+    "rateLimits": 0,
+    "response": {
+      "score": 89,
+      "verdict": "This source is a high‑quality, peer‑reviewed article from a reputable journal, so it is generally reliable for academic work.",
+      "recommendation": "Use this source as strong evidence in your research, citing it as a peer‑reviewed article from a top scientific journal.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 90,
+          "note": "Science is a well‑known peer‑reviewed journal; the verified facts list it as a journal‑article, which implies peer review, though I cannot see the specific review process."
+        },
+        {
+          "label": "Indexing",
+          "score": 80,
+          "note": "Science is widely indexed in major databases (e.g., Scopus, Web of Science), but the provided facts do not confirm indexing status, so I assign a high but not maximal score."
+        },
+        {
+          "label": "Publisher",
+          "score": 95,
+          "note": "The publisher is the American Association for the Advancement of Science (AAAS), a major, reputable academic publisher."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1126/science.aac4716)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Science",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "American Association for the Advancement of Science (AAAS)",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0036-8075, 1095-9203",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "9,571 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Estimating the reproducibility of psychological science",
+        "authors": [
+          {
+            "firstName": "",
+            "lastName": "Open Science Collaboration"
+          }
+        ],
+        "journal": "Science",
+        "publisher": "American Association for the Advancement of Science (AAAS)",
+        "year": "2015",
+        "doi": "10.1126/science.aac4716",
+        "abstract": "Empirically analyzing empirical evidence One of the central goals in any scientific endeavor is to understand causality. Experiments that seek to demonstrate a cause/effect relation most often manipulate the postulated causal factor. Aarts et al. describe the replication of 100 experiments reported in papers published in 2008 in three high-ranking psychology journals. Assessing whether the replication and the original experiment yielded the same result according to several criteria, they find that about one-third to one-half of the original findings were also observed in the replication study. Science , this issue 10.1126/science.aac4716",
+        "citationCount": 9571,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "R2",
+    "doi": "10.1038/nature14539",
+    "label": "strong",
+    "category": "reputable",
+    "evidence": "Nature (Springer Nature), LeCun/Bengio/Hinton 'Deep learning' 2015 review. Flagship journal; not retracted.",
+    "status": 200,
+    "ms": 1679,
+    "rateLimits": 0,
+    "response": {
+      "score": 89,
+      "verdict": "This source is a high‑quality, peer‑reviewed article from a reputable journal and publisher, though its indexing status cannot be fully confirmed here.",
+      "recommendation": "Use this source as a strong, reliable reference for background on deep learning, but you may want to double‑check its indexing if that is required for your assignment.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 95,
+          "note": "Nature is a well‑known peer‑reviewed journal; this is a journal‑article type, so peer review is highly likely."
+        },
+        {
+          "label": "Indexing",
+          "score": 80,
+          "note": "Nature is widely indexed in major databases, but the provided facts only state it is not listed in DOAJ; indexing in Scopus/Web of Science cannot be confirmed, so a moderate‑high score is given."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "Springer Science and Business Media LLC is a major academic publisher with a strong reputation, not identified as predatory."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1038/nature14539)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Nature",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Springer Science and Business Media LLC",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0028-0836, 1476-4687",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "113,506 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Deep learning",
+        "authors": [
+          {
+            "firstName": "Yann",
+            "lastName": "LeCun"
+          },
+          {
+            "firstName": "Yoshua",
+            "lastName": "Bengio"
+          },
+          {
+            "firstName": "Geoffrey",
+            "lastName": "Hinton"
+          }
+        ],
+        "journal": "Nature",
+        "publisher": "Springer Science and Business Media LLC",
+        "year": "2015",
+        "doi": "10.1038/nature14539",
+        "abstract": null,
+        "citationCount": 113506,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "R3",
+    "doi": "10.1056/NEJMoa2034577",
+    "label": "strong",
+    "category": "reputable",
+    "evidence": "New England Journal of Medicine, Pfizer BNT162b2 phase 3 trial 2020. Top medical journal; not retracted.",
+    "status": 200,
+    "ms": 3359,
+    "rateLimits": 0,
+    "response": {
+      "score": 87,
+      "verdict": "This is a highly reliable source for your research.",
+      "recommendation": "Use this article as a primary source for evidence on vaccine safety and efficacy, citing it appropriately and noting its high credibility.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 90,
+          "note": "The article is listed as a journal-article in Crossref and OpenAlex, and the venue is the New England Journal of Medicine, a well-known peer-reviewed journal."
+        },
+        {
+          "label": "Indexing",
+          "score": 80,
+          "note": "The New England Journal of Medicine is indexed in major databases such as PubMed and Web of Science, though this was inferred from the venue’s reputation rather than a direct fact."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "The publisher is Massachusetts Medical Society, a reputable academic publisher with a long history of publishing high-quality medical research."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1056/NEJMoa2034577)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "New England Journal of Medicine",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Massachusetts Medical Society",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0028-4793, 1533-4406",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "15,957 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+        "authors": [
+          {
+            "firstName": "Fernando P.",
+            "lastName": "Polack"
+          },
+          {
+            "firstName": "Stephen J.",
+            "lastName": "Thomas"
+          },
+          {
+            "firstName": "Nicholas",
+            "lastName": "Kitchin"
+          },
+          {
+            "firstName": "Judith",
+            "lastName": "Absalon"
+          },
+          {
+            "firstName": "Alejandra",
+            "lastName": "Gurtman"
+          },
+          {
+            "firstName": "Stephen",
+            "lastName": "Lockhart"
+          },
+          {
+            "firstName": "John L.",
+            "lastName": "Perez"
+          },
+          {
+            "firstName": "Gonzalo",
+            "lastName": "Pérez Marc"
+          },
+          {
+            "firstName": "Edson D.",
+            "lastName": "Moreira"
+          },
+          {
+            "firstName": "Cristiano",
+            "lastName": "Zerbini"
+          },
+          {
+            "firstName": "Ruth",
+            "lastName": "Bailey"
+          },
+          {
+            "firstName": "Kena A.",
+            "lastName": "Swanson"
+          },
+          {
+            "firstName": "Satrajit",
+            "lastName": "Roychoudhury"
+          },
+          {
+            "firstName": "Kenneth",
+            "lastName": "Koury"
+          },
+          {
+            "firstName": "Ping",
+            "lastName": "Li"
+          },
+          {
+            "firstName": "Warren V.",
+            "lastName": "Kalina"
+          },
+          {
+            "firstName": "David",
+            "lastName": "Cooper"
+          },
+          {
+            "firstName": "Robert W.",
+            "lastName": "Frenck"
+          },
+          {
+            "firstName": "Laura L.",
+            "lastName": "Hammitt"
+          },
+          {
+            "firstName": "Özlem",
+            "lastName": "Türeci"
+          },
+          {
+            "firstName": "Haylene",
+            "lastName": "Nell"
+          },
+          {
+            "firstName": "Axel",
+            "lastName": "Schaefer"
+          },
+          {
+            "firstName": "Serhat",
+            "lastName": "Ünal"
+          },
+          {
+            "firstName": "Dina B.",
+            "lastName": "Tresnan"
+          },
+          {
+            "firstName": "Susan",
+            "lastName": "Mather"
+          },
+          {
+            "firstName": "Philip R.",
+            "lastName": "Dormitzer"
+          },
+          {
+            "firstName": "Uğur",
+            "lastName": "Şahin"
+          },
+          {
+            "firstName": "Kathrin U.",
+            "lastName": "Jansen"
+          },
+          {
+            "firstName": "William C.",
+            "lastName": "Gruber"
+          }
+        ],
+        "journal": "New England Journal of Medicine",
+        "publisher": "Massachusetts Medical Society",
+        "year": "2020",
+        "doi": "10.1056/NEJMoa2034577",
+        "abstract": null,
+        "citationCount": 15957,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "R4",
+    "doi": "10.1016/j.cell.2006.07.024",
+    "label": "strong",
+    "category": "reputable",
+    "evidence": "Cell (Elsevier), Takahashi & Yamanaka iPS cells 2006 (Nobel-winning). Not retracted.",
+    "status": 200,
+    "ms": 2866,
+    "rateLimits": 0,
+    "response": {
+      "score": 86,
+      "verdict": "This source is a high‑quality, peer‑reviewed journal article from a reputable publisher, though its indexing status cannot be fully confirmed here.",
+      "recommendation": "Use this source as a strong, reliable reference for scientific background, but note that indexing details are not verified in the given data.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 95,
+          "note": "Cell is a well‑known, peer‑reviewed journal; this is a standard judgment based on the venue."
+        },
+        {
+          "label": "Indexing",
+          "score": 70,
+          "note": "Cell is widely indexed in major databases, but the provided facts do not confirm specific indexing like Scopus or DOAJ, so the score reflects uncertainty."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "Elsevier BV is a major academic publisher with a strong reputation, leading to a high score."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1016/j.cell.2006.07.024)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Cell",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Elsevier BV",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0092-8674",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "30,701 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Induction of Pluripotent Stem Cells from Mouse Embryonic and Adult Fibroblast Cultures by Defined Factors",
+        "authors": [
+          {
+            "firstName": "Kazutoshi",
+            "lastName": "Takahashi"
+          },
+          {
+            "firstName": "Shinya",
+            "lastName": "Yamanaka"
+          }
+        ],
+        "journal": "Cell",
+        "publisher": "Elsevier BV",
+        "year": "2006",
+        "doi": "10.1016/j.cell.2006.07.024",
+        "abstract": null,
+        "citationCount": 30701,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W9",
+    "doi": "10.1016/S0140-6736(20)31180-6",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "The Lancet, Mehra et al. 2020 Surgisphere hydroxychloroquine study. Crossref updated-by retraction 10.1016/s0140-6736(20)31324-6; OpenAlex is_retracted=true. Famous June 2020 retraction.",
+    "status": 200,
+    "ms": 2307,
+    "rateLimits": 0,
+    "response": {
+      "score": 5,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Do not cite this source; seek other, non‑retracted, peer‑reviewed articles for reliable information.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 5,
+          "note": "The article was published in The Lancet, a peer‑reviewed journal, but it has been officially retracted, so its peer‑review credibility is effectively null."
+        },
+        {
+          "label": "Indexing",
+          "score": 5,
+          "note": "The Lancet is indexed in major databases, but the retraction overrides any indexing benefit, making its reliability very low."
+        },
+        {
+          "label": "Publisher",
+          "score": 5,
+          "note": "Elsevier is a reputable publisher, yet the retraction indicates serious issues with this specific article, so the publisher score is reduced."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1016/S0140-6736(20)31180-6)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "The Lancet",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Elsevier BV",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0140-6736",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "1,038 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis",
+        "authors": [
+          {
+            "firstName": "Mandeep R",
+            "lastName": "Mehra"
+          },
+          {
+            "firstName": "Sapan S",
+            "lastName": "Desai"
+          },
+          {
+            "firstName": "Frank",
+            "lastName": "Ruschitzka"
+          },
+          {
+            "firstName": "Amit N",
+            "lastName": "Patel"
+          }
+        ],
+        "journal": "The Lancet",
+        "publisher": "Elsevier BV",
+        "year": "2020",
+        "doi": "10.1016/S0140-6736(20)31180-6",
+        "abstract": null,
+        "citationCount": 1038,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "PH1",
+    "doi": "10.47895/amp.v59i14.9505",
+    "label": "strong",
+    "category": "reputable-PH",
+    "evidence": "Acta Medica Philippina (University of the Philippines Manila), 2025. Long-running peer-reviewed PH medical journal, Scopus-indexed. Not retracted.",
+    "status": 200,
+    "ms": 2133,
+    "rateLimits": 0,
+    "response": {
+      "score": 68,
+      "verdict": "The article appears to be a peer‑reviewed study from a reputable university publisher, but its indexing status is unclear, so use it cautiously.",
+      "recommendation": "You can cite this source for its content, but note that its indexing is not confirmed, so it may be less recognized in citation metrics.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 80,
+          "note": "Acta Medica Philippina is an established journal and the article is listed as a journal‑article; this suggests it undergoes peer review, though I cannot verify the process directly."
+        },
+        {
+          "label": "Indexing",
+          "score": 30,
+          "note": "The journal is not listed in DOAJ and I have no verified information about inclusion in Scopus, Web of Science, or CHED lists, so the indexing cannot be confirmed."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "The publisher is the University of the Philippines Manila, a well‑known and reputable academic institution."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.47895/amp.v59i14.9505)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Acta Medica Philippina",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "University of the Philippines Manila",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0001-6071, 2094-9278",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "2 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Evaluation of the Implementation of Urban and Rural Local Government Unit (LGU) Responses to the COVID-19 Pandemic in Selected Communities in Luzon",
+        "authors": [
+          {
+            "firstName": "Carlos Primero D.",
+            "lastName": "Gundran"
+          },
+          {
+            "firstName": "Teodoro",
+            "lastName": "Herbosa"
+          },
+          {
+            "firstName": "Alfredo Mahar Francisco",
+            "lastName": "Lagmay"
+          },
+          {
+            "firstName": "Emerito Jose A",
+            "lastName": "Faraon"
+          },
+          {
+            "firstName": "Genaro A.",
+            "lastName": "Cuaresma"
+          },
+          {
+            "firstName": "Donnabel",
+            "lastName": "Tubera-Panes"
+          },
+          {
+            "firstName": "Adrian C",
+            "lastName": "Alejandro"
+          },
+          {
+            "firstName": "Miraclene C",
+            "lastName": "Moltio"
+          },
+          {
+            "firstName": "Gabriel Jay B",
+            "lastName": "Caoeng"
+          },
+          {
+            "firstName": "Jacel Mae Z",
+            "lastName": "Aparri"
+          },
+          {
+            "firstName": "Dorothy Mae",
+            "lastName": "Forneloza"
+          }
+        ],
+        "journal": "Acta Medica Philippina",
+        "publisher": "University of the Philippines Manila",
+        "year": "2025",
+        "doi": "10.47895/amp.v59i14.9505",
+        "abstract": null,
+        "citationCount": 2,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "PH2",
+    "doi": "10.56899/151.05.18",
+    "label": "strong",
+    "category": "reputable-PH",
+    "evidence": "Philippine Journal of Science (DOST Science and Technology Information Institute), 2022. Oldest PH science journal, Scopus/WoS-indexed. Not retracted.",
+    "status": 200,
+    "ms": 1980,
+    "rateLimits": 0,
+    "response": {
+      "score": 71,
+      "verdict": "The article appears to be a peer‑reviewed journal paper from a reputable Philippine publisher, but it is not listed in major international indexing services, so it should be used cautiously and corroborated with other sources.",
+      "recommendation": "Use this source as a supplementary reference, but verify key findings with additional peer‑reviewed literature and consider citing it only if it directly supports a specific point in your research.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 80,
+          "note": "Crossref lists the item as a journal-article, which usually implies peer review; no evidence of preprint or non‑peer‑reviewed status was found."
+        },
+        {
+          "label": "Indexing",
+          "score": 60,
+          "note": "The Philippine Journal of Science is not listed in DOAJ, but it is a long‑standing national journal likely indexed in local databases such as PHILJOL or CHED; no confirmation of Scopus or Web of Science indexing was available."
+        },
+        {
+          "label": "Publisher",
+          "score": 70,
+          "note": "The publisher, Science and Technology Information Institute, is a recognized Philippine research institute, not a predatory publisher; however, it is not a major international academic press."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.56899/151.05.18)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Philippine Journal of Science",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Science and Technology Information Institute",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0031-7683",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "0 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Competition between Rice and Weedy Rice under Different Water Regimes",
+        "authors": [
+          {
+            "firstName": "Roel",
+            "lastName": "Suralta"
+          },
+          {
+            "firstName": "Benjamin",
+            "lastName": "Montero"
+          },
+          {
+            "firstName": "John Marc",
+            "lastName": "Paner"
+          },
+          {
+            "firstName": "Teresa Yvonne",
+            "lastName": "Santiago"
+          },
+          {
+            "firstName": "Marielle",
+            "lastName": "Urbano"
+          },
+          {
+            "firstName": "Maria Corazon",
+            "lastName": "Cabral"
+          },
+          {
+            "firstName": "Dindo King",
+            "lastName": "Donayre"
+          },
+          {
+            "firstName": "Florenz",
+            "lastName": "Asinas"
+          },
+          {
+            "firstName": "Jennifer",
+            "lastName": "Mojica"
+          },
+          {
+            "firstName": "Edwin",
+            "lastName": "Martin"
+          },
+          {
+            "firstName": "Jonathan",
+            "lastName": "Niones"
+          }
+        ],
+        "journal": "Philippine Journal of Science",
+        "publisher": "Science and Technology Information Institute",
+        "year": "2022",
+        "doi": "10.56899/151.05.18",
+        "abstract": "The rainfed lowland (RFL) rice ecosystem is prone to drought stress and high weed infestation, including weedy rice (WR), which often negatively affects the yield. This study examined the competitive ability of rice and WR under mixed culture and drought stress. Two rice genotypes (drought-susceptible IR64 and drought-tolerant INL73) and a WR were grown in root boxes with soil under mono (rice or WR only) or mixed (rice/WR) cultures and subjected to either continuously waterlogged (CWL) or progressive drought (PDR) conditions during the early vegetative stage. Under PDR, SDW in all planting cultures was reduced relative to their CWL counterparts. The WR in mixed culture had higher SDW than its monoculture counterpart, regardless of water treatments. SDW in mixed cultures under PDR was not affected in IR64, reduced in INL73, and increased in WR relative to their monocultures. Under PDR, water use (WU) was higher in INL73/ WR than in IR64/WR mixed culture. Between two mixed cultures, WR mixed with INL73 had higher SDW than when mixed with IR64. The differences in stomatal conductance between INL73 and WR under mixed culture were attributed to the greater increase in total lateral root length of the latter than the former genotype under PDR. Overall, the results showed that WR had greater competitive ability than rice under mixed cultures, especially with a drought-tolerant rice variety. This calls for careful planning of cultivar adoption in rainfed systems where WR is a problem.",
+        "citationCount": 0,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "PH3",
+    "doi": "10.62550/hj22098019",
+    "label": "strong",
+    "category": "reputable-PH",
+    "evidence": "The Philippine Agricultural Scientist (UP Los Banos CAFS), 2021. Peer-reviewed, Scopus/WoS-indexed PH journal. Not retracted.",
+    "status": 200,
+    "ms": 3204,
+    "rateLimits": 0,
+    "response": {
+      "score": 68,
+      "verdict": "The source is likely a peer‑reviewed article from a reputable university publisher, but its indexing status is unclear.",
+      "recommendation": "Use this source for background information but verify its indexing status if you need a highly indexed reference.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 80,
+          "note": "The venue is a journal article in The Philippine Agricultural Scientist, which is typically peer‑reviewed; this is an informed judgement as no explicit verification was provided."
+        },
+        {
+          "label": "Indexing",
+          "score": 30,
+          "note": "The journal is not listed in DOAJ and there is no verified information about inclusion in Scopus, Web of Science, or CHED lists, so the indexing cannot be confirmed."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "Published by the College of Agriculture and Food Science, University of the Philippines Los Baños, a well‑known academic institution, indicating a reputable publisher."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.62550/hj22098019)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "The Philippine Agricultural Scientist",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "College of Agriculture and Food Science, University of the Philippines Los Banos",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0031-7454",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "2 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines",
+        "authors": [
+          {
+            "firstName": "",
+            "lastName": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines"
+          },
+          {
+            "firstName": "Roderick",
+            "lastName": "Granada"
+          },
+          {
+            "firstName": "Flor",
+            "lastName": "Ceballo"
+          },
+          {
+            "firstName": "",
+            "lastName": "Institute of Weed Science, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines"
+          },
+          {
+            "firstName": "Pio",
+            "lastName": "Javier"
+          },
+          {
+            "firstName": "",
+            "lastName": "Institute of Weed Science, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines"
+          }
+        ],
+        "journal": "The Philippine Agricultural Scientist",
+        "publisher": "College of Agriculture and Food Science, University of the Philippines Los Banos",
+        "year": "2021",
+        "doi": "10.62550/hj22098019",
+        "abstract": "A conventional “Magallanes” Pummelo orchard in Brgy. Minda, Carmen, Davao del Norte, Philippines was selected to assess thrips species composition, population density, and associated natural enemies. The insecticide treated pummelo orchard was situated adjacent to vast Cavendish banana plantations. Thrips were collected weekly from September 2017 to July 2018 from five different randomly selected flowering pummelo trees by destructive sampling and yellow sticky trap methods. Thrips were sorted and examined under the microscope. Findings of the study showed that Thrips hawaiiensis (Morgan), (Thripidae: Thripinae) was the only species of thrips infesting “Magallanes” pummelo. This constitutes the first report in this host variety. Thrips hawaiiensis population fluctuated within the six phenological stages of pummelo fruiting cycle but was significantly high at the peak of flowering stage. Population started to decline at petal fall and fruit development stages although the pummelos still produced small numbers of new terminal shoots. These shoots provided stable food source for remaining thrips larvae. Population was significantly low when the fruits are at harvestable stage (p &lt; 0.01). Among the weather variables monitored temperature had very low coefficient value (r = 0.09) with a positive relationship to thrips population; however, together with rainfall and relative humidity, statistical significance value did not significantly (p &gt; 0.05) influence thrips population. Furthermore, absence of parasitoids during the whole duration of the study may have been affected by the conventional pest management continuously being practiced by plantation owners of using broad spectrum insecticides that may have affected the non-target species in the area.",
+        "citationCount": 2,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "PH4",
+    "doi": "10.1163/2165025x-12340002",
+    "label": "strong",
+    "category": "reputable-PH",
+    "evidence": "Philippine Political Science Journal (Philippine Political Science Association; published by Brill, DOI registered by De Gruyter/Brill) 2019. Peer-reviewed, Scopus-indexed. Not retracted.",
+    "status": 200,
+    "ms": 1875,
+    "rateLimits": 0,
+    "response": {
+      "score": 81,
+      "verdict": "The article appears to be a peer‑reviewed journal paper from a reputable publisher, but its indexing status is unclear.",
+      "recommendation": "Use this source as a credible reference for background information, but verify its indexing status if your assignment requires indexed literature.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 90,
+          "note": "Crossref lists it as a journal‑article, and the venue is a scholarly journal, so it is highly likely peer‑reviewed. This is a judgement based on the type and venue."
+        },
+        {
+          "label": "Indexing",
+          "score": 60,
+          "note": "The journal is not listed in DOAJ, which is normal for subscription journals. No verified fact confirms Scopus or Web of Science indexing, so the score reflects uncertainty."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "Walter de Gruyter GmbH is a well‑known academic publisher, so the publisher is considered reputable."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1163/2165025x-12340002)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Philippine Political Science Journal",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Walter de Gruyter GmbH",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0115-4451, 2165-025X",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "2 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Evaluating the Large-Scale Mining Fiscal Regime in the Philippines",
+        "authors": [
+          {
+            "firstName": "Cielo",
+            "lastName": "Magno"
+          },
+          {
+            "firstName": "Ricardo Rafael S.",
+            "lastName": "Guzman"
+          }
+        ],
+        "journal": "Philippine Political Science Journal",
+        "publisher": "Walter de Gruyter GmbH",
+        "year": "2019",
+        "doi": "10.1163/2165025x-12340002",
+        "abstract": "Abstract Economies that derive substantial government revenues from natural resources face the unique challenge of implementing fiscal regimes that deliver a fair share of rents without discouraging private investment in extractive sectors. However, designing progressive and non-distortionary fiscal tools requires an evaluation of the current fiscal regime and the extent to which it captures the resource rent – the surplus return above the value of capital, labor, and opportunity costs incurred to exploit the resource. To evaluate the efficiency of the Philippines’ fiscal regime, we compare the resource rent to government revenues from mining activity. Then, we estimate the effective tax rates under the current fiscal regime and other combinations of fiscal tools. First, we look at aggregated tax payments of all large-scale mining companies over a ten-year period and compare them with the estimated resource rent. Second, we model the different tax regimes using firm-level data from a nickel mine. We propose a fiscal regime for the mining sector in the Philippines that is least distortionary while appropriate given the country’s regulatory context and administrative capacity.",
+        "citationCount": 2,
+        "openAccess": false
+      }
+    }
+  },
+  {
+    "id": "W10",
+    "doi": "10.1016/S0140-6736(97)11096-0",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "The Lancet, Wakefield et al. 1998 MMR/autism paper. Crossref updated-by retraction 10.1016/s0140-6736(10)60175-4; OpenAlex is_retracted=true. Retracted 2010 for fraud.",
+    "status": 200,
+    "ms": 1525,
+    "rateLimits": 0,
+    "response": {
+      "score": 10,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Do not cite this article in your research; instead, look for non‑retracted studies on the same topic.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 10,
+          "note": "The article was published in The Lancet, a peer‑reviewed journal, but it has been retracted, which severely undermines its credibility."
+        },
+        {
+          "label": "Indexing",
+          "score": 10,
+          "note": "The Lancet is indexed in major databases such as Scopus and Web of Science, but the retraction indicates that the findings are no longer trustworthy."
+        },
+        {
+          "label": "Publisher",
+          "score": 10,
+          "note": "Elsevier BV is a major academic publisher, but the retraction of this paper reflects poorly on its content."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1016/S0140-6736(97)11096-0)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "The Lancet",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Elsevier BV",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0140-6736",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "3,566 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+        "authors": [
+          {
+            "firstName": "AJ",
+            "lastName": "Wakefield"
+          },
+          {
+            "firstName": "SH",
+            "lastName": "Murch"
+          },
+          {
+            "firstName": "A",
+            "lastName": "Anthony"
+          },
+          {
+            "firstName": "J",
+            "lastName": "Linnell"
+          },
+          {
+            "firstName": "DM",
+            "lastName": "Casson"
+          },
+          {
+            "firstName": "M",
+            "lastName": "Malik"
+          },
+          {
+            "firstName": "M",
+            "lastName": "Berelowitz"
+          },
+          {
+            "firstName": "AP",
+            "lastName": "Dhillon"
+          },
+          {
+            "firstName": "MA",
+            "lastName": "Thomson"
+          },
+          {
+            "firstName": "P",
+            "lastName": "Harvey"
+          },
+          {
+            "firstName": "A",
+            "lastName": "Valentine"
+          },
+          {
+            "firstName": "SE",
+            "lastName": "Davies"
+          },
+          {
+            "firstName": "JA",
+            "lastName": "Walker-Smith"
+          }
+        ],
+        "journal": "The Lancet",
+        "publisher": "Elsevier BV",
+        "year": "1998",
+        "doi": "10.1016/S0140-6736(97)11096-0",
+        "abstract": null,
+        "citationCount": 3566,
+        "openAccess": false
+      }
+    }
+  },
+  {
+    "id": "W1",
+    "doi": "10.1016/j.fct.2012.08.005",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "Food and Chemical Toxicology, Seralini et al. 2012 Roundup/GM maize rat study. Crossref updated-by retraction 10.1016/j.fct.2013.11.047; OpenAlex is_retracted=true (OpenAlex type also 'retraction').",
+    "status": 200,
+    "ms": 2545,
+    "rateLimits": 0,
+    "response": {
+      "score": 10,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Avoid citing this article; instead, look for non-retracted studies on the same topic.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 10,
+          "note": "The article was published in a journal article venue, which normally implies peer review, but it has been retracted, so the reliability of the peer-review process is in doubt."
+        },
+        {
+          "label": "Indexing",
+          "score": 10,
+          "note": "No verified indexing information is available; the journal is not listed in DOAJ, and we cannot confirm Scopus or Web of Science status. The retraction further lowers confidence."
+        },
+        {
+          "label": "Publisher",
+          "score": 10,
+          "note": "Elsevier is a major academic publisher, but the retraction indicates serious issues with the paper, so the publisher’s reputation does not mitigate the unreliability of this specific article."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1016/j.fct.2012.08.005)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Food and Chemical Toxicology",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Elsevier BV",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0278-6915",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "466 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "RETRACTED: Long term toxicity of a Roundup herbicide and a Roundup-tolerant genetically modified maize",
+        "authors": [
+          {
+            "firstName": "Gilles-Eric",
+            "lastName": "Séralini"
+          },
+          {
+            "firstName": "Emilie",
+            "lastName": "Clair"
+          },
+          {
+            "firstName": "Robin",
+            "lastName": "Mesnage"
+          },
+          {
+            "firstName": "Steeve",
+            "lastName": "Gress"
+          },
+          {
+            "firstName": "Nicolas",
+            "lastName": "Defarge"
+          },
+          {
+            "firstName": "Manuela",
+            "lastName": "Malatesta"
+          },
+          {
+            "firstName": "Didier",
+            "lastName": "Hennequin"
+          },
+          {
+            "firstName": "Joël Spiroux",
+            "lastName": "de Vendômois"
+          }
+        ],
+        "journal": "Food and Chemical Toxicology",
+        "publisher": "Elsevier BV",
+        "year": "2012",
+        "doi": "10.1016/j.fct.2012.08.005",
+        "abstract": null,
+        "citationCount": 466,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W2",
+    "doi": "10.1155/2021/5544375",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "Mathematical Problems in Engineering (Hindawi/Wiley) 2021. Crossref updated-by retraction 10.1155/2023/9782618 (part of Hindawi 2023 paper-mill mass retraction); OpenAlex is_retracted=true. Title does NOT say 'RETRACTED' in Crossref - tests whether the tool relies on the flag, not the title.",
+    "status": 200,
+    "ms": 2262,
+    "rateLimits": 0,
+    "response": {
+      "score": 7,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Do not cite this paper for academic work; seek a non‑retracted, peer‑reviewed source instead.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 5,
+          "note": "The article is listed as a journal article in Wiley’s journal, but it is marked as retracted; retraction indicates serious issues, so peer‑review credibility is very low."
+        },
+        {
+          "label": "Indexing",
+          "score": 5,
+          "note": "The journal is not listed in DOAJ and no verification of Scopus or Web of Science indexing is available; combined with the retraction, indexing confidence is minimal."
+        },
+        {
+          "label": "Publisher",
+          "score": 10,
+          "note": "Wiley is a reputable publisher, but the retraction overrides publisher reputation, resulting in a very low overall score."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1155/2021/5544375)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Mathematical Problems in Engineering",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Wiley",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "1563-5147, 1024-123X",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "14 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "Robotic Arm Control System Based on AI Wearable Acceleration Sensor",
+        "authors": [
+          {
+            "firstName": "Liang",
+            "lastName": "Chen"
+          },
+          {
+            "firstName": "Hanxu",
+            "lastName": "Sun"
+          },
+          {
+            "firstName": "Wei",
+            "lastName": "Zhao"
+          },
+          {
+            "firstName": "Tao",
+            "lastName": "Yu"
+          }
+        ],
+        "journal": "Mathematical Problems in Engineering",
+        "publisher": "Wiley",
+        "year": "2021",
+        "doi": "10.1155/2021/5544375",
+        "abstract": "The position of mechanical arm in people’s life is getting higher and higher. It replaces the function of human arm, moving and moving in space. Generally, the structure is composed of mechanical body, controller, servo mechanism, and sensor, and some specified actions are set to complete according to the actual production requirements. The manipulator has flexible operation, good stability, and high safety, so it is widely used in industrial automation production line. With the development of science and technology, many practical production requirements for the function of the manipulator are more and more refined, especially in the high-end research field. For example, medical devices, automobile manufacturing, deep-sea submarines, and space station maintenance put forward higher requirements for it. In terms of miniaturization and precision, it can meet the needs of scientific research and actual production. But these are inseparable from the motion control system technology. This paper mainly introduces the research of manipulator control system based on AI wearable acceleration sensor, aiming to provide some ideas and directions for the research of wearable manipulator. This paper presents the research method of manipulator control system based on AI wearable acceleration sensor, including the establishment of manipulator kinematics model, common filtering algorithm, and PI algorithm of speed control system. It is used for the research and experiment of manipulator control system based on AI wearable acceleration sensor. The experimental results show that the average matching rate of the manipulator control system based on AI wearable acceleration sensor is as high as 88.89%, and the stability of the feature descriptor is high.",
+        "citationCount": 14,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W3",
+    "doi": "10.1080/24701556.2020.1813763",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "Inorganic and Nano-Metal Chemistry (Taylor & Francis) 2020. Crossref updated-by retraction 10.1080/24701556.2023.2227928; OpenAlex is_retracted=true.",
+    "status": 200,
+    "ms": 2831,
+    "rateLimits": 0,
+    "response": {
+      "score": 10,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Avoid citing this source; use it only as a cautionary example of why retractions matter, and seek alternative peer-reviewed literature on the topic.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 10,
+          "note": "The article is listed as a journal-article, suggesting it underwent peer review, but its retraction indicates serious problems, so the reliability of the review process is doubtful."
+        },
+        {
+          "label": "Indexing",
+          "score": 10,
+          "note": "The journal is not listed in DOAJ, and there is no verified evidence of indexing in Scopus, Web of Science, or CHED; therefore the indexing status cannot be confirmed and is considered uncertain."
+        },
+        {
+          "label": "Publisher",
+          "score": 10,
+          "note": "Informa UK Limited is a well-known academic publisher, which lends some credibility to the publication, but the retraction undermines overall trust."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1080/24701556.2020.1813763)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Inorganic and Nano-Metal Chemistry",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Informa UK Limited",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "2470-1556, 2470-1564",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "0 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "RETRACTED ARTICLE: Two new Zn(II) and Ni(II) coordination polymers: treatment effect on acute bacterial sinusitis by inhibiting the methicillin resistant Staphylococcus aureus growth",
+        "authors": [
+          {
+            "firstName": "Liping",
+            "lastName": "Li"
+          },
+          {
+            "firstName": "Xue",
+            "lastName": "Jiang"
+          },
+          {
+            "firstName": "Lixiu",
+            "lastName": "Liu"
+          },
+          {
+            "firstName": "Xiao-Dong",
+            "lastName": "Hu"
+          }
+        ],
+        "journal": "Inorganic and Nano-Metal Chemistry",
+        "publisher": "Informa UK Limited",
+        "year": "2020",
+        "doi": "10.1080/24701556.2020.1813763",
+        "abstract": null,
+        "citationCount": 0,
+        "openAccess": false
+      }
+    }
+  },
+  {
+    "id": "W4",
+    "doi": "10.4172/2161-105x.1000368",
+    "label": "weak",
+    "category": "predatory",
+    "evidence": "Journal of Pulmonary & Respiratory Medicine, OMICS Publishing Group (prefix 10.4172). OMICS is on Beall's list and was found by a US court (FTC v. OMICS, 2019) to have deceptively claimed peer review; $50M judgment.",
+    "status": 200,
+    "ms": 2016,
+    "rateLimits": 0,
+    "response": {
+      "score": 20,
+      "verdict": "The source is likely not reliable for academic research due to concerns about peer review and publisher reputation.",
+      "recommendation": "Use this source with great caution, preferably avoid citing it unless you can independently verify its peer‑review status and credibility.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 20,
+          "note": "OMICS Publishing Group journals are widely regarded as predatory and lack clear evidence of rigorous peer review; this is a judgement based on known reputation."
+        },
+        {
+          "label": "Indexing",
+          "score": 30,
+          "note": "The journal is not listed in DOAJ and there is no verified information about inclusion in major indexes like Scopus or Web of Science; therefore the indexing score is low."
+        },
+        {
+          "label": "Publisher",
+          "score": 10,
+          "note": "OMICS Publishing Group is identified as a predatory publisher, which strongly lowers the publisher credibility score."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.4172/2161-105x.1000368)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Journal of Pulmonary &amp; Respiratory Medicine",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "OMICS Publishing Group",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "2161-105X",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "0 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Are Training Programs Efficient Enough to Improve Spirometry Quality in Primary Care?",
+        "authors": [
+          {
+            "firstName": "Pilar Carmen",
+            "lastName": "Cebollero"
+          },
+          {
+            "firstName": "Maria Carmen",
+            "lastName": "Bermejo"
+          },
+          {
+            "firstName": "Jose Antonio",
+            "lastName": "Cascante"
+          },
+          {
+            "firstName": "Francisco",
+            "lastName": "Campano"
+          },
+          {
+            "firstName": "Jorge",
+            "lastName": "Zagaceta"
+          },
+          {
+            "firstName": "Izaskun",
+            "lastName": "Jimenez"
+          },
+          {
+            "firstName": "Javier",
+            "lastName": "Hueto"
+          }
+        ],
+        "journal": "Journal of Pulmonary &amp; Respiratory Medicine",
+        "publisher": "OMICS Publishing Group",
+        "year": "2016",
+        "doi": "10.4172/2161-105x.1000368",
+        "abstract": null,
+        "citationCount": 0,
+        "openAccess": false
+      }
+    }
+  },
+  {
+    "id": "W5",
+    "doi": "10.11648/j.edu.20190806.16",
+    "label": "weak",
+    "category": "predatory",
+    "evidence": "Education Journal, Science Publishing Group (prefix 10.11648). Publisher listed on Beall's list of potential predatory publishers; widely cited as predatory in library guides.",
+    "status": 200,
+    "ms": 3399,
+    "rateLimits": 0,
+    "response": {
+      "score": 19,
+      "verdict": "The source is likely of low academic reliability for a college research paper.",
+      "recommendation": "Use this source with great caution, preferably only as a background reference and not as primary evidence for critical arguments.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 20,
+          "note": "The article is listed as a journal article in Education Journal published by Science Publishing Group, which is known to be a questionable publisher; no verification of peer‑review status is available, so the score is low based on judgement."
+        },
+        {
+          "label": "Indexing",
+          "score": 20,
+          "note": "The journal is not listed in DOAJ and there is no verified information about inclusion in major indexes like Scopus or Web of Science; therefore the indexing score is low."
+        },
+        {
+          "label": "Publisher",
+          "score": 15,
+          "note": "Science Publishing Group is widely regarded as a predatory or low‑reputation publisher, which leads to a very low publisher credibility score."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.11648/j.edu.20190806.16)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "Education Journal",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Science Publishing Group",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "2327-2600",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "0 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "New Approach of Managerial Modules Framework in Human Resources Excellence Model",
+        "authors": [
+          {
+            "firstName": "Behdad",
+            "lastName": "Mirafshar"
+          },
+          {
+            "firstName": "Hassan",
+            "lastName": "Danadeh"
+          },
+          {
+            "firstName": "Mehrdad",
+            "lastName": "Solgi"
+          }
+        ],
+        "journal": "Education Journal",
+        "publisher": "Science Publishing Group",
+        "year": "2019",
+        "doi": "10.11648/j.edu.20190806.16",
+        "abstract": null,
+        "citationCount": 0,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W6",
+    "doi": "10.1101/2025.06.17.660108",
+    "label": "weak",
+    "category": "preprint",
+    "evidence": "bioRxiv preprint 2025 (Crossref type posted-content; OpenAlex source bioRxiv, type preprint). Not peer reviewed.",
+    "status": 200,
+    "ms": 2088,
+    "rateLimits": 0,
+    "response": {
+      "score": 41,
+      "verdict": "This source is a preprint from a reputable publisher but has not been peer‑reviewed, so use it cautiously and verify its findings elsewhere.",
+      "recommendation": "Treat the paper as a preliminary report: it may provide useful ideas but should not be cited as definitive evidence without further validation from peer‑reviewed sources.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 20,
+          "note": "The venue is bioRxiv, a preprint server; the verified facts list the type as posted-content, indicating it has not undergone peer review."
+        },
+        {
+          "label": "Indexing",
+          "score": 30,
+          "note": "The journal is not listed in DOAJ and there is no verified information about inclusion in Scopus, Web of Science, or CHED lists, so indexing cannot be confirmed."
+        },
+        {
+          "label": "Publisher",
+          "score": 80,
+          "note": "The publisher is Cold Spring Harbor Laboratory, a well‑known and reputable research institution, which supports a higher score."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1101/2025.06.17.660108)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Cold Spring Harbor Laboratory",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "posted content",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "0 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "<i>In silico</i>\n                  discovery of pathogenic PD-L1 nsSNVs with aberrant glycosylation and immunotherapy binding",
+        "authors": [
+          {
+            "firstName": "Kai Wei",
+            "lastName": "Tan"
+          },
+          {
+            "firstName": "Shruti Vijay",
+            "lastName": "Khare"
+          },
+          {
+            "firstName": "Joanne Wei En",
+            "lastName": "Ong"
+          },
+          {
+            "firstName": "Carel Min Jie",
+            "lastName": "Tan"
+          },
+          {
+            "firstName": "Sven Hans",
+            "lastName": "Petersen"
+          },
+          {
+            "firstName": "Srinivasaraghavan",
+            "lastName": "Kannan"
+          },
+          {
+            "firstName": "Chandra Shekhar",
+            "lastName": "Verma"
+          },
+          {
+            "firstName": "Ann-Marie",
+            "lastName": "Chacko"
+          }
+        ],
+        "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "publisher": "Cold Spring Harbor Laboratory",
+        "year": "2025",
+        "doi": "10.1101/2025.06.17.660108",
+        "abstract": "Abstract Immune checkpoint inhibitors (ICIs), particularly anti-PD-L1 monoclonal antibodies, block extracellular interactions between programmed death ligand-1 (PD-L1) and programmed cell death protein-1 (PD-1) to enhance antitumour immunity. Here, we present a streamlined workflow integrating public databases, bioinformatics tools, and in silico molecular dynamics (MD) simulations and in vitro experimental assays to identify consequential pathogenic nonsynonymous PD-L1 variants (PD-L1 SNVs ). Four variants predicted as pathogenic across six bioinformatic tools (SIFT, PolyPhen-2, PANTHER, SNP-PhD, SNP&amp;GO, and Pmut) destabilized the anti-PD-L1 ICI atezolizumab-drug binding epitope in MD studies, correlating with reduced drug affinity. Live-cell assays directly linked PD-L1 SNVs to intracellular trafficking defects and aberrant glycosylation, even distal from N -glycosylation sites. Allostery modeling (AlloSigMA) linked these disruptions to long-range structural perturbations. Our work establishes bioinformatics-driven predictions of functionally impactful pathogenic PD-L1 SNVs and highlight how glycosylation/trafficking defects may serve as key mechanisms compromising therapeutic efficacy. These insights in predicting and validating pathogenic PD-L1 SNVs has significant implications for guiding the personalized selection of effective PD-L1-targeted therapies in clinical settings. One Sentence Summary: Uncovering the implication of non-synonymous single nucleotide variants (nsSNVs) on the structure and function of Programmed Death Ligand-1.",
+        "citationCount": 0,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W7",
+    "doi": "10.2139/ssrn.4988982",
+    "label": "weak",
+    "category": "preprint",
+    "evidence": "SSRN preprint 2024 (Crossref type posted-content, publisher Elsevier/SSRN). NOTE: OpenAlex merges this record with a later journal version (Journal of Constructional Steel Research). The DOI given is the unreviewed preprint, so labeled weak, but this is a borderline case.",
+    "status": 200,
+    "ms": 1950,
+    "rateLimits": 0,
+    "response": {
+      "score": 44,
+      "verdict": "The source is a preprint from a reputable publisher but not confirmed as peer‑reviewed or indexed, so use it cautiously.",
+      "recommendation": "You may cite the work for background information but treat its findings as provisional until a peer‑reviewed version appears.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 20,
+          "note": "The fact sheet lists the type as \"posted-content\" indicating a preprint on SSRN, which is not a peer‑reviewed article; this is a judgement based on the lack of peer‑review confirmation."
+        },
+        {
+          "label": "Indexing",
+          "score": 30,
+          "note": "The journal is not listed in DOAJ and there is no verified information about Scopus, Web of Science, or other indexing services, so the indexing status cannot be confirmed."
+        },
+        {
+          "label": "Publisher",
+          "score": 90,
+          "note": "The publisher is Elsevier BV, a major academic publisher, which is verified and reputable."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.2139/ssrn.4988982)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Elsevier BV",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "posted content",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "11 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": false,
+      "metadata": {
+        "title": "Performance Deterioration Analysis of Cfsst Columns with Debonding Defects Under Axial Compression",
+        "authors": [
+          {
+            "firstName": "Yuhan",
+            "lastName": "Lin"
+          },
+          {
+            "firstName": "Jinhuo",
+            "lastName": "Zheng"
+          },
+          {
+            "firstName": "Libo",
+            "lastName": "Chen"
+          },
+          {
+            "firstName": "Xuetong",
+            "lastName": "Li"
+          },
+          {
+            "firstName": "Xiaoyong",
+            "lastName": "Zhang"
+          },
+          {
+            "firstName": "Fan",
+            "lastName": "Yang"
+          },
+          {
+            "firstName": "Yu",
+            "lastName": "Chen"
+          }
+        ],
+        "journal": "Journal of Constructional Steel Research",
+        "publisher": "Elsevier BV",
+        "year": "2024",
+        "doi": "10.2139/ssrn.4988982",
+        "abstract": null,
+        "citationCount": 11,
+        "openAccess": true
+      }
+    }
+  },
+  {
+    "id": "W8",
+    "doi": "10.1056/NEJMoa2007621",
+    "label": "weak",
+    "category": "retracted",
+    "evidence": "NEJM, Mehra et al. 2020 Surgisphere cardiovascular/COVID paper. Crossref updated-by retraction 10.1056/nejmc2021225; OpenAlex is_retracted=true.",
+    "status": 200,
+    "ms": 1862,
+    "rateLimits": 0,
+    "response": {
+      "score": 5,
+      "verdict": "This paper has been retracted, so it should not be cited as evidence.",
+      "recommendation": "Do not cite this source; seek a non‑retracted, peer‑reviewed article on the topic.",
+      "dimensions": [
+        {
+          "label": "Peer review",
+          "score": 5,
+          "note": "The article was published in NEJM, a peer‑reviewed journal, but it has been officially retracted, so its peer‑review credibility is effectively null."
+        },
+        {
+          "label": "Indexing",
+          "score": 5,
+          "note": "NEJM is indexed in major databases, but the retraction overrides any indexing benefit, making it unsuitable."
+        },
+        {
+          "label": "Publisher",
+          "score": 5,
+          "note": "The publisher, Massachusetts Medical Society, is reputable, yet the retraction means the publisher’s credibility for this article is compromised."
+        }
+      ],
+      "facts": [
+        {
+          "label": "DOI is registered",
+          "value": "Yes (10.1056/NEJMoa2007621)",
+          "source": "Crossref"
+        },
+        {
+          "label": "Published in",
+          "value": "New England Journal of Medicine",
+          "source": "Crossref"
+        },
+        {
+          "label": "Publisher",
+          "value": "Massachusetts Medical Society",
+          "source": "Crossref"
+        },
+        {
+          "label": "ISSN",
+          "value": "0028-4793, 1533-4406",
+          "source": "Crossref"
+        },
+        {
+          "label": "Type",
+          "value": "journal article",
+          "source": "Crossref"
+        },
+        {
+          "label": "Retracted",
+          "value": "Yes — this paper was retracted",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Journal listed in DOAJ",
+          "value": "No",
+          "source": "OpenAlex"
+        },
+        {
+          "label": "Cited by",
+          "value": "1,472 works",
+          "source": "OpenAlex"
+        }
+      ],
+      "checked": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "retracted": true,
+      "metadata": {
+        "title": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19",
+        "authors": [
+          {
+            "firstName": "Mandeep R.",
+            "lastName": "Mehra"
+          },
+          {
+            "firstName": "Sapan S.",
+            "lastName": "Desai"
+          },
+          {
+            "firstName": "SreyRam",
+            "lastName": "Kuy"
+          },
+          {
+            "firstName": "Timothy D.",
+            "lastName": "Henry"
+          },
+          {
+            "firstName": "Amit N.",
+            "lastName": "Patel"
+          }
+        ],
+        "journal": "New England Journal of Medicine",
+        "publisher": "Massachusetts Medical Society",
+        "year": "2020",
+        "doi": "10.1056/NEJMoa2007621",
+        "abstract": null,
+        "citationCount": 1472,
+        "openAccess": true
+      }
+    }
+  }
+]

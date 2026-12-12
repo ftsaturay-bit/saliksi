@@ -1,0 +1,157 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     11
+    ]
+   ],
+   "date-time": "2026-12-11T23:39:10Z",
+   "timestamp": 1797032350054,
+   "version": "4.11.3"
+  },
+  "publisher-location": "Washington",
+  "reference-count": 0,
+  "publisher": "American Psychological Association",
+  "isbn-type": [
+   {
+    "value": "1433810050",
+    "type": "print"
+   },
+   {
+    "value": "9781433810053",
+    "type": "print"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "published-print": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "DOI": "10.1037/13620-004",
+  "type": "book-chapter",
+  "created": {
+   "date-parts": [
+    [
+     2012,
+     3,
+     5
+    ]
+   ],
+   "date-time": "2012-03-05T19:14:36Z",
+   "timestamp": 1330974876000
+  },
+  "page": "57-71",
+  "source": "Crossref",
+  "is-referenced-by-count": 6815,
+  "title": [
+   "Thematic analysis."
+  ],
+  "prefix": "10.1037",
+  "author": [
+   {
+    "given": "Virginia",
+    "family": "Braun",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Victoria",
+    "family": "Clarke",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "15",
+  "container-title": [
+   "APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological."
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "http://psycnet.apa.org/books/13620/004.pdf",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2024,
+     2,
+     23
+    ]
+   ],
+   "date-time": "2024-02-23T13:24:11Z",
+   "timestamp": 1708694651000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://content.apa.org/books/13620-004"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "ISBN": [
+   "1433810050",
+   "9781433810053"
+  ],
+  "references-count": 0,
+  "alternative-id": [
+   "2011-23864-004",
+   "2011-23864-000"
+  ],
+  "URL": "https://doi.org/10.1037/13620-004",
+  "relation": {
+   "is-part-of": [
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1037/13620-000",
+     "asserted-by": "object"
+    }
+   ]
+  },
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  }
+ }
+}

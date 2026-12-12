@@ -1,0 +1,36 @@
+{
+ "id": "O1",
+ "request": {
+  "doi": "10.1111/j.2041-210x.2012.00261.x"
+ },
+ "status": 200,
+ "ms": 268,
+ "response": {
+  "source": {
+   "title": "A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models",
+   "authors": [
+    {
+     "firstName": "Shinichi",
+     "lastName": "Nakagawa"
+    },
+    {
+     "firstName": "Holger",
+     "lastName": "Schielzeth"
+    }
+   ],
+   "year": "2013",
+   "journal": "Methods in Ecology and Evolution",
+   "volume": "4",
+   "issue": "2",
+   "pages": "133-142",
+   "doi": "10.1111/j.2041-210x.2012.00261.x",
+   "url": "https://doi.org/10.1111/j.2041-210x.2012.00261.x",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Nakagawa, S., & Schielzeth, H. (2013). A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models. Methods in Ecology and Evolution, 4(2), 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x",
+  "mla": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” Methods in Ecology and Evolution, vol. 4, no. 2, 2013, pp. 133-142, https://doi.org/10.1111/j.2041-210x.2012.00261.x.",
+  "chicago": "Nakagawa, Shinichi, and Holger Schielzeth. “A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models.” Methods in Ecology and Evolution 4, no. 2 (2013): 133–142. https://doi.org/10.1111/j.2041-210x.2012.00261.x."
+ }
+}

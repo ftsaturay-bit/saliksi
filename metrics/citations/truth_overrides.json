@@ -1,0 +1,100 @@
+{
+  "_comment": "Hand-written parts of the ground truth that CrossRef cannot supply: APA sentence-case titles, MLA/Chicago title-case titles (first variant = preferred; any listed variant is accepted), corrections where the CrossRef deposit itself is wrong (affiliations deposited as authors, bogus volume '0'), and publisher names for book/proceedings formats. Everything else is derived from raw/crossref/<id>.json by check.mjs.",
+  "PH1": {
+    "apa": ["Diversity of bird species in urban green spaces of Davao City, Mindanao, Philippines"],
+    "tc": ["Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines"]
+  },
+  "PH2": {
+    "apa": ["Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century Aeta and Ilongot in Eastern Central Luzon",
+            "Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century Aeta and Ilongot in eastern Central Luzon"],
+    "tc": ["Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon"]
+  },
+  "PH3": {
+    "apa": ["Good work through decent work: Practices of sixteen unionized firms in the Philippines"],
+    "tc": ["Good Work through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+           "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines"],
+    "container": "DLSU Business & Economics Review"
+  },
+  "PH4": {
+    "apa": ["Engaging the family in recovery: Outcomes of a community-based family intervention"],
+    "tc": ["Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention"],
+    "dropAuthorNames": ["Ateneo de Manila University", "University of the Philippines"],
+    "crossrefDataError": "Two affiliations (Ateneo de Manila University, University of the Philippines) are deposited in CrossRef as authors."
+  },
+  "PH5": {
+    "apa": ["Identity and population density of Thrips hawaiiensis (Insecta: Thysanoptera) in conventional “Magallanes” pummelo orchard in Carmen, Davao del Norte, Philippines",
+            "Identity and population density of Thrips hawaiiensis (Insecta: Thysanoptera) in conventional \"Magallanes\" pummelo orchard in Carmen, Davao del Norte, Philippines"],
+    "tc": ["Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional ‘Magallanes’ Pummelo Orchard in Carmen, Davao del Norte, Philippines"],
+    "dropAllNameOnly": true,
+    "crossrefDataError": "Three affiliation strings are deposited in CrossRef as authors ('name' entries); the real authors are Granada, Ceballo, Javier."
+  },
+  "PH6": {
+    "apa": ["The place of literary criticism in the Marxist-Leninist-Maoist praxis of the Philippine National Democratic Movement",
+            "The place of literary criticism in the Marxist-Leninist-Maoist praxis of the Philippine national democratic movement"],
+    "tc": ["The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement"],
+    "volume": null,
+    "crossrefDataError": "Volume is deposited as '0'; Kritika Kultura numbers issues only (issue 39)."
+  },
+  "J1": { "apa": ["Deep learning"], "tc": ["Deep Learning"] },
+  "J2": {
+    "apa": ["Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being"],
+    "tc": ["Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being"]
+  },
+  "J3": { "apa": ["Why most published research findings are false"], "tc": ["Why Most Published Research Findings Are False"] },
+  "J4": { "apa": ["Reflecting on reflexive thematic analysis"], "tc": ["Reflecting on Reflexive Thematic Analysis"] },
+  "M1": {
+    "apa": ["Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China"],
+    "tc": ["Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China"]
+  },
+  "M2": {
+    "apa": ["Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine", "Safety and efficacy of the BNT162b2 mRNA COVID-19 vaccine"],
+    "tc": ["Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine"]
+  },
+  "M3": {
+    "apa": ["Highly accurate protein structure prediction with AlphaFold"],
+    "tc": ["Highly Accurate Protein Structure Prediction with AlphaFold"]
+  },
+  "C1": {
+    "apa": ["U-Net: Convolutional networks for biomedical image segmentation"],
+    "tc": ["U-Net: Convolutional Networks for Biomedical Image Segmentation"],
+    "container": "Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015",
+    "publisher": ["Springer"]
+  },
+  "C2": {
+    "apa": ["Thematic analysis"],
+    "tc": ["Thematic Analysis"],
+    "container": "APA handbook of research methods in psychology",
+    "publisher": ["American Psychological Association"]
+  },
+  "P1": {
+    "apa": ["Deep residual learning for image recognition"],
+    "tc": ["Deep Residual Learning for Image Recognition"],
+    "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "publisher": ["IEEE"]
+  },
+  "P2": {
+    "apa": ["BERT: Pre-training of deep bidirectional transformers for language understanding"],
+    "tc": ["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+           "BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding"],
+    "container": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies",
+    "publisher": ["Association for Computational Linguistics"]
+  },
+  "P3": {
+    "apa": ["XGBoost: A scalable tree boosting system"],
+    "tc": ["XGBoost: A Scalable Tree Boosting System"],
+    "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "publisher": ["ACM", "Association for Computing Machinery"]
+  },
+  "O1": {
+    "apa": ["A general and simple method for obtaining R2 from generalized linear mixed-effects models",
+            "A general and simple method for obtaining R² from generalized linear mixed-effects models",
+            "A general and simple method for obtaining R^2 from generalized linear mixed-effects models"],
+    "tc": ["A General and Simple Method for Obtaining R2 from Generalized Linear Mixed-Effects Models",
+           "A General and Simple Method for Obtaining R² from Generalized Linear Mixed-Effects Models",
+           "A General and Simple Method for Obtaining R^2 from Generalized Linear Mixed-Effects Models"]
+  },
+  "O2": {
+    "apa": ["Indexing by latent semantic analysis"],
+    "tc": ["Indexing by Latent Semantic Analysis"]
+  }
+}

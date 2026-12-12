@@ -1,0 +1,22 @@
+{
+ "id": "X1",
+ "request": {
+  "doi": "10.99999/this-doi-does-not-exist.2024.xyz"
+ },
+ "status": 200,
+ "ms": 936,
+ "response": {
+  "source": {
+   "title": "",
+   "authors": [],
+   "doi": "10.99999/this-doi-does-not-exist.2024.xyz",
+   "url": "https://doi.org/10.99999/this-doi-does-not-exist.2024.xyz",
+   "kind": "article"
+  },
+  "origin": "none",
+  "note": "No database had details for this DOI. Check that it's typed correctly, or fill in the details yourself.",
+  "apa": ". (n.d.). https://doi.org/10.99999/this-doi-does-not-exist.2024.xyz",
+  "mla": "“.” https://doi.org/10.99999/this-doi-does-not-exist.2024.xyz.",
+  "chicago": "“.” n.d. https://doi.org/10.99999/this-doi-does-not-exist.2024.xyz."
+ }
+}

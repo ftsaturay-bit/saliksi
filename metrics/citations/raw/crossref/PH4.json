@@ -1,0 +1,245 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     7
+    ]
+   ],
+   "date-time": "2026-11-07T07:11:16Z",
+   "timestamp": 1794035476157,
+   "version": "4.8.0"
+  },
+  "reference-count": 0,
+  "publisher": "Psychological Association of the Philippines",
+  "issue": "1",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "PJP"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     1
+    ]
+   ]
+  },
+  "DOI": "10.31710/pjp/0052.01.06",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2019,
+     10,
+     2
+    ]
+   ],
+   "date-time": "2019-10-02T01:11:51Z",
+   "timestamp": 1569978711000
+  },
+  "page": "155-183",
+  "source": "Crossref",
+  "is-referenced-by-count": 10,
+  "title": [
+   "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention"
+  ],
+  "prefix": "10.31710",
+  "volume": "52",
+  "author": [
+   {
+    "name": "Ateneo de Manila University",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Katrine",
+    "family": "Bunagan",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Chantal Ellis",
+    "family": "Tabo",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Violeta",
+    "family": "Bautista",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Maria Isabel",
+    "family": "Melgar",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Trixia Anne",
+    "family": "Co",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ma. Regina",
+    "family": "Hechanova",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "name": "University of the Philippines",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "16869",
+  "published-online": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     1
+    ]
+   ]
+  },
+  "container-title": [
+   "Philippine Journal of Psychology"
+  ],
+  "original-title": [],
+  "deposited": {
+   "date-parts": [
+    [
+     2022,
+     6,
+     14
+    ]
+   ],
+   "date-time": "2022-06-14T08:28:33Z",
+   "timestamp": 1655195313000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://www.pap.ph/assets/files/journals/engaging-the-family-in-recovery-outcomes-of-a-communitybased-family-intervention.pdf"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     1
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "1",
+   "published-online": {
+    "date-parts": [
+     [
+      2019,
+      6,
+      1
+     ]
+    ]
+   },
+   "published-print": {
+    "date-parts": [
+     [
+      2019,
+      6,
+      1
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.31710/pjp/0052.01.06",
+  "relation": {},
+  "ISSN": [
+   "0115-3153",
+   "2244-1298"
+  ],
+  "issn-type": [
+   {
+    "value": "0115-3153",
+    "type": "print"
+   },
+   {
+    "value": "2244-1298",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     1
+    ]
+   ]
+  }
+ }
+}

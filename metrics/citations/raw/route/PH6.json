@@ -1,0 +1,32 @@
+{
+ "id": "PH6",
+ "request": {
+  "doi": "10.13185/kk2022.003926"
+ },
+ "status": 200,
+ "ms": 281,
+ "response": {
+  "source": {
+   "title": "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement",
+   "authors": [
+    {
+     "firstName": "Lance",
+     "lastName": "Espejo"
+    }
+   ],
+   "year": "2022",
+   "journal": "Kritika Kultura",
+   "volume": "0",
+   "issue": "39",
+   "pages": "576-610",
+   "doi": "10.13185/kk2022.003926",
+   "url": "https://doi.org/10.13185/kk2022.003926",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Espejo, L. (2022). The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement. Kritika Kultura, 0(39), 576–610. https://doi.org/10.13185/kk2022.003926",
+  "mla": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” Kritika Kultura, vol. 0, no. 39, 2022, pp. 576-610, https://doi.org/10.13185/kk2022.003926.",
+  "chicago": "Espejo, Lance. “The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement.” Kritika Kultura 0, no. 39 (2022): 576–610. https://doi.org/10.13185/kk2022.003926."
+ }
+}

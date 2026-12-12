@@ -1,0 +1,22 @@
+[
+  {
+    "route": "/api/credibility",
+    "name": "text with a percent sign",
+    "body": {
+      "text": "Rice yields in Iloilo fell by 20% of the 2015 level, according to the study."
+    },
+    "status": 500,
+    "ms": 477,
+    "response": ""
+  },
+  {
+    "route": "/api/credibility",
+    "name": "url with a percent sign",
+    "body": {
+      "url": "https://example.com/report?share=50%"
+    },
+    "status": 500,
+    "ms": 195,
+    "response": ""
+  }
+]

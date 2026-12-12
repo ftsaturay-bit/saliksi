@@ -1,0 +1,245 @@
+{
+ "format": "MLA",
+ "status": 200,
+ "ms": 1368,
+ "request": {
+  "sources": [
+   {
+    "id": "PH4",
+    "title": "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention",
+    "authors": [
+     {
+      "firstName": "Ateneo de Manila",
+      "lastName": "University"
+     },
+     {
+      "firstName": "Katrine",
+      "lastName": "Bunagan"
+     },
+     {
+      "firstName": "Chantal Ellis",
+      "lastName": "Tabo"
+     },
+     {
+      "firstName": "Violeta",
+      "lastName": "Bautista"
+     },
+     {
+      "firstName": "Maria Isabel",
+      "lastName": "Melgar"
+     },
+     {
+      "firstName": "Trixia Anne",
+      "lastName": "Co"
+     },
+     {
+      "firstName": "Ma. Regina",
+      "lastName": "Hechanova"
+     },
+     {
+      "firstName": "University of the",
+      "lastName": "Philippines"
+     }
+    ],
+    "year": "2019",
+    "journal": "Philippine Journal of Psychology",
+    "doi": "10.31710/pjp/0052.01.06",
+    "url": "https://doi.org/10.31710/pjp/0052.01.06"
+   },
+   {
+    "id": "J1",
+    "title": "Deep learning",
+    "authors": [
+     {
+      "firstName": "Yann",
+      "lastName": "LeCun"
+     },
+     {
+      "firstName": "Yoshua",
+      "lastName": "Bengio"
+     },
+     {
+      "firstName": "Geoffrey",
+      "lastName": "Hinton"
+     }
+    ],
+    "year": "2015",
+    "journal": "Nature",
+    "doi": "10.1038/nature14539",
+    "url": "https://doi.org/10.1038/nature14539"
+   },
+   {
+    "id": "M1",
+    "title": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+    "authors": [
+     {
+      "firstName": "Chaolin",
+      "lastName": "Huang"
+     },
+     {
+      "firstName": "Yeming",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Xingwang",
+      "lastName": "Li"
+     },
+     {
+      "firstName": "Lili",
+      "lastName": "Ren"
+     },
+     {
+      "firstName": "Jianping",
+      "lastName": "Zhao"
+     },
+     {
+      "firstName": "Yi",
+      "lastName": "Hu"
+     },
+     {
+      "firstName": "Li",
+      "lastName": "Zhang"
+     },
+     {
+      "firstName": "Guohui",
+      "lastName": "Fan"
+     },
+     {
+      "firstName": "Jiuyang",
+      "lastName": "Xu"
+     },
+     {
+      "firstName": "Xiaoying",
+      "lastName": "Gu"
+     },
+     {
+      "firstName": "Zhenshun",
+      "lastName": "Cheng"
+     },
+     {
+      "firstName": "Ting",
+      "lastName": "Yu"
+     },
+     {
+      "firstName": "Jiaan",
+      "lastName": "Xia"
+     },
+     {
+      "firstName": "Yuan",
+      "lastName": "Wei"
+     },
+     {
+      "firstName": "Wenjuan",
+      "lastName": "Wu"
+     },
+     {
+      "firstName": "Xuelei",
+      "lastName": "Xie"
+     },
+     {
+      "firstName": "Wen",
+      "lastName": "Yin"
+     },
+     {
+      "firstName": "Hui",
+      "lastName": "Li"
+     },
+     {
+      "firstName": "Min",
+      "lastName": "Liu"
+     },
+     {
+      "firstName": "Yan",
+      "lastName": "Xiao"
+     },
+     {
+      "firstName": "Hong",
+      "lastName": "Gao"
+     },
+     {
+      "firstName": "Li",
+      "lastName": "Guo"
+     },
+     {
+      "firstName": "Jungang",
+      "lastName": "Xie"
+     },
+     {
+      "firstName": "Guangfa",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Rongmeng",
+      "lastName": "Jiang"
+     },
+     {
+      "firstName": "Zhancheng",
+      "lastName": "Gao"
+     },
+     {
+      "firstName": "Qi",
+      "lastName": "Jin"
+     },
+     {
+      "firstName": "Jianwei",
+      "lastName": "Wang"
+     },
+     {
+      "firstName": "Bin",
+      "lastName": "Cao"
+     }
+    ],
+    "year": "2020",
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(20)30183-5",
+    "url": "https://doi.org/10.1016/S0140-6736(20)30183-5"
+   },
+   {
+    "id": "P3",
+    "title": "XGBoost",
+    "authors": [
+     {
+      "firstName": "Tianqi",
+      "lastName": "Chen"
+     },
+     {
+      "firstName": "Carlos",
+      "lastName": "Guestrin"
+     }
+    ],
+    "year": "2016",
+    "journal": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "doi": "10.1145/2939672.2939785",
+    "url": "https://doi.org/10.1145/2939672.2939785"
+   },
+   {
+    "id": "O1",
+    "title": "A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models",
+    "authors": [
+     {
+      "firstName": "Shinichi",
+      "lastName": "Nakagawa"
+     },
+     {
+      "firstName": "Holger",
+      "lastName": "Schielzeth"
+     }
+    ],
+    "year": "2013",
+    "journal": "Methods in Ecology and Evolution",
+    "doi": "10.1111/j.2041-210x.2012.00261.x",
+    "url": "https://doi.org/10.1111/j.2041-210x.2012.00261.x"
+   }
+  ],
+  "format": "MLA"
+ },
+ "response": {
+  "entries": [
+   "Bunagan, Katrine, et al. “Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention.” *Philippine Journal of Psychology*, 2019, https://doi.org/10.31710/pjp/0052.01.06.",
+   "LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton. “Deep Learning.” *Nature*, 2015, doi:10.1038/nature14539.",
+   "Huang, Chaolin, et al. “Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China.” *The Lancet*, 2020, doi:10.1016/S0140-6736(20)30183-5.",
+   "Chen, Tianqi, and Carlos Guestrin. “XGBoost.” *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, ACM, 2016, doi:10.1145/2939672.2939785.",
+   "Nakagawa, Shinichi, and Holger Schielzeth. “A General and Simple Method for Obtaining R² from Generalized Linear Mixed‑Effects Models.” *Methods in Ecology and Evolution*, 2013, https://doi.org/10.1111/j.2041-210x.2012.00261.x."
+  ]
+ }
+}

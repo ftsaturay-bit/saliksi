@@ -1,0 +1,442 @@
+[
+  {
+    "query": "dengue vector control Philippines",
+    "route": "synthesis",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 16,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "that recent trends, including the COVID‑19 pandemic, have impacted dengue incide",
+        "inInput": true
+      },
+      {
+        "num": "2",
+        "pct": true,
+        "ctx": "lly, the systematic review reports only 2% of studies are modeling efforts, cont",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": ". No paper directly assesses post‑COVID‑19 resurgence interventions beyond gener",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "dengue vector control Philippines",
+    "route": "gaps",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 18,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "2",
+        "pct": true,
+        "ctx": " systematic review in identifies only 2% of studies as modeling efforts, indic",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "ta. Insufficient analysis of post‑COVID‑19 vector control program resilience CRI",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "ts the resurgence of dengue after COVID‑19 restrictions but does not assess how ",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "dengue vector control Philippines",
+    "route": "gapTopics",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "12",
+        "pct": false,
+        "ctx": "erstanding of sustainability. Conduct a 12-month follow‑up survey and observatio",
+        "inInput": true
+      },
+      {
+        "num": "12",
+        "pct": false,
+        "ctx": "ly spot checks and analyze changes over 12 months Temporal Comparative Analysis ",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "dengue vector control Philippines",
+    "route": "layman",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "mangrove carbon sequestration",
+    "route": "synthesis",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 18,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "4,031",
+        "pct": false,
+        "ctx": " quantifies a very high carbon stock of 4,031.04 Mg·Ha⁻¹ in a Philippine site, A",
+        "inInput": true
+      },
+      {
+        "num": "628.10",
+        "pct": false,
+        "ctx": "ticle 4 reports a much lower storage of 628.10 tons C·ha⁻¹ for West Kalimantan, ",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "mangrove carbon sequestration",
+    "route": "gaps",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 17,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "mangrove carbon sequestration",
+    "route": "gapTopics",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "mangrove carbon sequestration",
+    "route": "layman",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "4,000",
+        "pct": false,
+        "ctx": "ukol River stores a lot of carbon—about 4,000 tons per hectare—and releases a hu",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "online learning Filipino students pandemic",
+    "route": "synthesis",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 12,
+    "badBrackets": [],
+    "authorYear": [
+      {
+        "name": "Barrot",
+        "year": "2021",
+        "raw": "Barrot et al. (2021)",
+        "nameKnown": true,
+        "yearKnown": true,
+        "sameArticle": true,
+        "yearInText": true
+      },
+      {
+        "name": "Giray",
+        "year": "2022",
+        "raw": "Giray et al. (2022)",
+        "nameKnown": true,
+        "yearKnown": true,
+        "sameArticle": true,
+        "yearInText": true
+      },
+      {
+        "name": "Illescas",
+        "year": "2023",
+        "raw": "Illescas et al. (2023)",
+        "nameKnown": true,
+        "yearKnown": true,
+        "sameArticle": true,
+        "yearInText": true
+      },
+      {
+        "name": "Lim",
+        "year": "2022",
+        "raw": "Lim et al. (2022)",
+        "nameKnown": true,
+        "yearKnown": true,
+        "sameArticle": true,
+        "yearInText": true
+      }
+    ],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "five studies acknowledge that the COVID-19 pandemic forced a rapid shift to onli",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": " students' online learning during COVID‑19, confirming widespread challenges in ",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "online learning Filipino students pandemic",
+    "route": "gaps",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 25,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "online learning Filipino students pandemic",
+    "route": "gapTopics",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "asures for Online Learning During COVID-19 in the Philippines Education Policy T",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "a document analysis of university COVID-19 response policies combined with key i",
+        "inInput": true
+      },
+      {
+        "num": "19",
+        "pct": false,
+        "ctx": "ffectiveness and gaps. University COVID-19 response policy archives Undergraduat",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "online learning Filipino students pandemic",
+    "route": "layman",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "microplastics in fish",
+    "route": "synthesis",
+    "status": 200,
+    "N": 3,
+    "bracketCount": 8,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "microplastics in fish",
+    "route": "gaps",
+    "status": 200,
+    "N": 3,
+    "bracketCount": 21,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "55",
+        "pct": true,
+        "ctx": "ices CRITICAL Article 3 highlights that 55% of studies were unsuitable due to me",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "microplastics in fish",
+    "route": "gapTopics",
+    "status": 200,
+    "N": 3,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "100",
+        "pct": false,
+        "ctx": "dminister a structured questionnaire to 100 households, coupled with fish sample",
+        "inInput": false
+      }
+    ]
+  },
+  {
+    "query": "microplastics in fish",
+    "route": "layman",
+    "status": 200,
+    "N": 3,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "typhoon disaster preparedness community",
+    "route": "synthesis",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 10,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  },
+  {
+    "query": "typhoon disaster preparedness community",
+    "route": "gaps",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 8,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "21",
+        "pct": false,
+        "ctx": " investigate whether younger residents (21–30) prefer alternative media such as ",
+        "inInput": true
+      },
+      {
+        "num": "30",
+        "pct": false,
+        "ctx": "vestigate whether younger residents (21–30) prefer alternative media such as soc",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "typhoon disaster preparedness community",
+    "route": "gapTopics",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [
+      {
+        "name": "Census",
+        "year": "2020",
+        "raw": "Census 2020",
+        "nameKnown": false,
+        "yearKnown": true,
+        "sameArticle": false,
+        "yearInText": true
+      }
+    ],
+    "dois": [],
+    "numbers": [
+      {
+        "num": "120",
+        "pct": false,
+        "ctx": "yphoon events. Track the same cohort of 120 respondents over three consecutive t",
+        "inInput": false
+      },
+      {
+        "num": "200",
+        "pct": false,
+        "ctx": "nance influence on preparedness. Survey 200 barangay officials across ten Mindan",
+        "inInput": false
+      },
+      {
+        "num": "21",
+        "pct": false,
+        "ctx": " research sampled mainly residents aged 21–30 from high‑risk areas but excluded ",
+        "inInput": true
+      },
+      {
+        "num": "30",
+        "pct": false,
+        "ctx": "search sampled mainly residents aged 21–30 from high‑risk areas but excluded vul",
+        "inInput": true
+      },
+      {
+        "num": "150",
+        "pct": false,
+        "ctx": "antly. Use purposive sampling to select 150 informal settlers across three Manil",
+        "inInput": false
+      },
+      {
+        "num": "10",
+        "pct": false,
+        "ctx": "een rural and urban communities. Select 10 rural and 10 urban barangays in Bicol",
+        "inInput": true
+      },
+      {
+        "num": "10",
+        "pct": false,
+        "ctx": " urban communities. Select 10 rural and 10 urban barangays in Bicol, administer ",
+        "inInput": true
+      }
+    ]
+  },
+  {
+    "query": "typhoon disaster preparedness community",
+    "route": "layman",
+    "status": 200,
+    "N": 5,
+    "bracketCount": 0,
+    "badBrackets": [],
+    "authorYear": [],
+    "dois": [],
+    "numbers": []
+  }
+]

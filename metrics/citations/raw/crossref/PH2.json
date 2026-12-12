@@ -1,0 +1,133 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     10,
+     18
+    ]
+   ],
+   "date-time": "2026-10-18T03:17:17Z",
+   "timestamp": 1792293437656,
+   "version": "4.4.0"
+  },
+  "reference-count": 0,
+  "publisher": "Project MUSE",
+  "issue": "1",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Philippine Studies"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "DOI": "10.1353/phs.2015.0007",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2015,
+     3,
+     8
+    ]
+   ],
+   "date-time": "2015-03-08T09:00:18Z",
+   "timestamp": 1425805218000
+  },
+  "page": "3-38",
+  "source": "Crossref",
+  "is-referenced-by-count": 2,
+  "title": [
+   "Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon"
+  ],
+  "prefix": "10.1353",
+  "volume": "63",
+  "author": [
+   {
+    "given": "Mark",
+    "family": "Dizon",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "147",
+  "container-title": [
+   "Philippine Studies: Historical and Ethnographic Viewpoints"
+  ],
+  "original-title": [],
+  "language": "en",
+  "deposited": {
+   "date-parts": [
+    [
+     2015,
+     3,
+     8
+    ]
+   ],
+   "date-time": "2015-03-08T09:00:20Z",
+   "timestamp": 1425805220000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://muse.jhu.edu/content/crossref/journals/philippine_studies/v063/63.1.dizon.html"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "1",
+   "published-print": {
+    "date-parts": [
+     [
+      2015
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.1353/phs.2015.0007",
+  "relation": {},
+  "ISSN": [
+   "2244-1638"
+  ],
+  "issn-type": [
+   {
+    "value": "2244-1638",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  }
+ }
+}

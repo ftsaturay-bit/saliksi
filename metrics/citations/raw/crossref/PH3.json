@@ -1,0 +1,145 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     4
+    ]
+   ],
+   "date-time": "2026-11-04T10:30:40Z",
+   "timestamp": 1793788240186,
+   "version": "4.6.1"
+  },
+  "reference-count": 0,
+  "publisher": "De La Salle University",
+  "issue": "1",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "DLSU Business &amp; Economics Review"
+  ],
+  "abstract": "<jats:p>This paper aims to describe the good work, through the decent work practices of 16 unionized firms, in the hotel, banking, airline, and broadcast industries in the Philippines, as stipulated in their Collective Bargaining Agreements (CBAs), and based on five Decent Work Agenda dimensions. This study is primarily founded on the Social Doctrine of the Church on Human Work; the ILO’s Decent Work Agenda as incorporated in Ghai’s (2006) model; and the theory of Collective Bargaining of Edralin (2003). Results showed that there are many good work, through decent work practices of unionized firms, in the aspects of opportunities for work, productive work, equity in work, security at work, and representation at work, as provided in their CBAs. Findings also revealed that collective bargaining is a powerful vehicle that can help ensure that the implementation of the five dimensions of decent work in the workplace can lead to the securing of just wages, strengthening of unions, inclusion of the poor working people in society, and workers having a chance to a life of human dignity. A union is strong primarily because of its membership’s solidarity, vigilance, and capacity to mobilize, which together with the protection afforded by legislation to workers, help persuade, if not pressure employers to manage their firms diligently and in good faith. At the policy level, it is recommend that the labor relations framework currently used by the DOLE be amended to more effectively implement decent work practices and promote collective bargaining.</jats:p>",
+  "DOI": "10.59588/2243-786x.1678",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2025,
+     12,
+     3
+    ]
+   ],
+   "date-time": "2025-12-03T06:38:01Z",
+   "timestamp": 1764743881000
+  },
+  "source": "Crossref",
+  "is-referenced-by-count": 3,
+  "title": [
+   "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines"
+  ],
+  "prefix": "10.59588",
+  "volume": "26",
+  "author": [
+   {
+    "given": "Divina M.",
+    "family": "Edralin",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "De La Salle University, Manila Philippines"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "39028",
+  "published-online": {
+   "date-parts": [
+    [
+     2016,
+     7,
+     1
+    ]
+   ]
+  },
+  "container-title": [
+   "DLSU Business &amp; Economics Review"
+  ],
+  "original-title": [],
+  "language": "en",
+  "deposited": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     4
+    ]
+   ],
+   "date-time": "2026-11-04T10:16:43Z",
+   "timestamp": 1793787403000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     7,
+     1
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "1",
+   "published-online": {
+    "date-parts": [
+     [
+      2016,
+      7,
+      1
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.59588/2243-786x.1678",
+  "relation": {},
+  "ISSN": [
+   "2243-786X"
+  ],
+  "issn-type": [
+   {
+    "value": "2243-786X",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2016,
+     7,
+     1
+    ]
+   ]
+  }
+ }
+}

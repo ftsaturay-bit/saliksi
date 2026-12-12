@@ -1,0 +1,9 @@
+{
+ "id": "X2",
+ "request": {},
+ "status": 400,
+ "ms": 15,
+ "response": {
+  "error": "Enter a link or DOI, choose a file, or pick an article from your Library."
+ }
+}

@@ -1,0 +1,8 @@
+[
+ {"id":"U1","url":"https://www.nature.com/articles/nature14539","truthId":"J1","note":"Publisher page, no DOI in URL"},
+ {"id":"U2","url":"https://pubmed.ncbi.nlm.nih.gov/31986264/","truthId":"M1","note":"PubMed record, no DOI in URL"},
+ {"id":"U3","url":"https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3","truthId":"PH3","note":"Philippine journal (DLSU, bepress), no DOI in URL"},
+ {"id":"U4","url":"https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines","truthId":"PH1","note":"Philippine Journal of Science article page"},
+ {"id":"U5","url":"https://arxiv.org/abs/1706.03762","truthId":"ARXIV","note":"arXiv preprint (Attention Is All You Need); not in CrossRef as a journal article"},
+ {"id":"U6","url":"https://www.tandfonline.com/doi/full/10.1080/2159676X.2019.1628806","truthId":"J4","note":"Publisher URL that contains the DOI (bonus case)"}
+]

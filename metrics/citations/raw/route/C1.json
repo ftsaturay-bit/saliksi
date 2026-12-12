@@ -1,0 +1,38 @@
+{
+ "id": "C1",
+ "request": {
+  "doi": "10.1007/978-3-319-24574-4_28"
+ },
+ "status": 200,
+ "ms": 267,
+ "response": {
+  "source": {
+   "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+   "authors": [
+    {
+     "firstName": "Olaf",
+     "lastName": "Ronneberger"
+    },
+    {
+     "firstName": "Philipp",
+     "lastName": "Fischer"
+    },
+    {
+     "firstName": "Thomas",
+     "lastName": "Brox"
+    }
+   ],
+   "year": "2015",
+   "journal": "Lecture Notes in Computer Science",
+   "pages": "234-241",
+   "doi": "10.1007/978-3-319-24574-4_28",
+   "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. Lecture Notes in Computer Science, 234–241. https://doi.org/10.1007/978-3-319-24574-4_28",
+  "mla": "Ronneberger, Olaf, et al. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” Lecture Notes in Computer Science, 2015, pp. 234-241, https://doi.org/10.1007/978-3-319-24574-4_28.",
+  "chicago": "Ronneberger, Olaf, Philipp Fischer, and Thomas Brox. “U-Net: Convolutional Networks for Biomedical Image Segmentation.” Lecture Notes in Computer Science (2015): 234–241. https://doi.org/10.1007/978-3-319-24574-4_28."
+ }
+}

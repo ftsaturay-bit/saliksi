@@ -1,0 +1,118 @@
+{
+  "base": "http://localhost:3000",
+  "ranAt": "2026-12-12T00:36:29.057Z",
+  "upstreamPage101": [
+    {
+      "url": "https://api.openalex.org/works?search=climate%20change&per-page=15&page=101",
+      "status": 200,
+      "ms": 2297,
+      "head": "{\"meta\": {\"notice\": \"No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/ap"
+    },
+    {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=climate%20change&limit=10&offset=1000&fields=title",
+      "status": 429,
+      "ms": 624,
+      "head": "{\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+    }
+  ],
+  "fallbackPage101": {
+    "body": {
+      "query": "climate change",
+      "page": 101
+    },
+    "status": 200,
+    "ms": 3216,
+    "articles": 10,
+    "sources": {
+      "OpenAlex": 10
+    },
+    "unrated": 0,
+    "message": null
+  },
+  "single": {
+    "body": {
+      "query": "dengue vector control Philippines"
+    },
+    "status": 200,
+    "ms": 4668,
+    "articles": 10,
+    "sources": {
+      "OpenAlex (PH)": 6,
+      "OpenAlex": 4
+    },
+    "unrated": 0,
+    "message": null
+  },
+  "concurrent": [
+    {
+      "body": {
+        "query": "mangrove reforestation Visayas"
+      },
+      "status": 200,
+      "ms": 5642,
+      "articles": 10,
+      "sources": {
+        "OpenAlex (PH)": 6,
+        "OpenAlex": 4
+      },
+      "unrated": 7,
+      "message": null
+    },
+    {
+      "body": {
+        "query": "rice yield climate variability Luzon"
+      },
+      "status": 200,
+      "ms": 5715,
+      "articles": 10,
+      "sources": {
+        "OpenAlex (PH)": 5,
+        "OpenAlex": 5
+      },
+      "unrated": 7,
+      "message": null
+    },
+    {
+      "body": {
+        "query": "senior high school mathematics anxiety"
+      },
+      "status": 200,
+      "ms": 5716,
+      "articles": 10,
+      "sources": {
+        "OpenAlex (PH)": 3,
+        "OpenAlex": 7
+      },
+      "unrated": 4,
+      "message": null
+    },
+    {
+      "body": {
+        "query": "coconut coir fiber composite"
+      },
+      "status": 200,
+      "ms": 5752,
+      "articles": 10,
+      "sources": {
+        "OpenAlex": 10
+      },
+      "unrated": 8,
+      "message": null
+    },
+    {
+      "body": {
+        "query": "typhoon disaster preparedness households"
+      },
+      "status": 200,
+      "ms": 5663,
+      "articles": 10,
+      "sources": {
+        "OpenAlex (PH)": 2,
+        "OpenAlex": 8
+      },
+      "unrated": 2,
+      "message": null
+    }
+  ],
+  "concurrentWallMs": 5754
+}

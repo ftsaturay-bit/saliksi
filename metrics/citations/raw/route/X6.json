@@ -1,0 +1,9 @@
+{
+ "id": "X6",
+ "request": "{not json",
+ "status": 400,
+ "ms": 26,
+ "response": {
+  "error": "The request couldn't be read."
+ }
+}

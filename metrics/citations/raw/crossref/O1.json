@@ -1,0 +1,476 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     11
+    ]
+   ],
+   "date-time": "2026-12-11T23:37:28Z",
+   "timestamp": 1797032248905,
+   "version": "4.11.3"
+  },
+  "reference-count": 44,
+  "publisher": "Wiley",
+  "issue": "2",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2012,
+       12,
+       3
+      ]
+     ],
+     "date-time": "2012-12-03T00:00:00Z",
+     "timestamp": 1354492800000
+    },
+    "content-version": "vor",
+    "delay-in-days": 0,
+    "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Methods Ecol Evol"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2013,
+     2
+    ]
+   ]
+  },
+  "abstract": "<jats:title>Summary</jats:title>\n                  <jats:p>\n                    <jats:list>\n                      <jats:list-item>\n                        <jats:p>\n                          The use of both linear and generalized linear mixed‐effects models (\n                          <jats:styled-content style=\"fixed-case\">LMM</jats:styled-content>\n                          s and\n                          <jats:styled-content style=\"fixed-case\">GLMM</jats:styled-content>\n                          s) has become popular not only in social and medical sciences, but also in biological sciences, especially in the field of ecology and evolution. Information criteria, such as Akaike Information Criterion (\n                          <jats:styled-content style=\"fixed-case\">AIC</jats:styled-content>\n                          ), are usually presented as model comparison tools for mixed‐effects models.\n                        </jats:p>\n                      </jats:list-item>\n                      <jats:list-item>\n                        <jats:p>\n                          The presentation of ‘variance explained’ (\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          ) as a relevant summarizing statistic of mixed‐effects models, however, is rare, even though\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          is routinely reported for linear models (\n                          <jats:styled-content style=\"fixed-case\">LM</jats:styled-content>\n                          s) and also generalized linear models (\n                          <jats:styled-content style=\"fixed-case\">GLM</jats:styled-content>\n                          s).\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          has the extremely useful property of providing an absolute value for the goodness‐of‐fit of a model, which cannot be given by the information criteria. As a summary statistic that describes the amount of variance explained,\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          can also be a quantity of biological interest.\n                        </jats:p>\n                      </jats:list-item>\n                      <jats:list-item>\n                        <jats:p>\n                          One reason for the under‐appreciation of\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for mixed‐effects models lies in the fact that\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          can be defined in a number of ways. Furthermore, most definitions of\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for mixed‐effects have theoretical problems (e.g. decreased or negative\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          values in larger models) and/or their use is hindered by practical difficulties (e.g. implementation).\n                        </jats:p>\n                      </jats:list-item>\n                      <jats:list-item>\n                        <jats:p>\n                          Here, we make a case for the importance of reporting\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for mixed‐effects models. We first provide the common definitions of\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for\n                          <jats:styled-content style=\"fixed-case\">LM</jats:styled-content>\n                          s and\n                          <jats:styled-content style=\"fixed-case\">GLM</jats:styled-content>\n                          s and discuss the key problems associated with calculating\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for mixed‐effects models. We then recommend a general and simple method for calculating two types of\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          (marginal and conditional\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          ) for both\n                          <jats:styled-content style=\"fixed-case\">LMM</jats:styled-content>\n                          s and\n                          <jats:styled-content style=\"fixed-case\">GLMM</jats:styled-content>\n                          s, which are less susceptible to common problems.\n                        </jats:p>\n                      </jats:list-item>\n                      <jats:list-item>\n                        <jats:p>\n                          This method is illustrated by examples and can be widely employed by researchers in any fields of research, regardless of software packages used for fitting mixed‐effects models. The proposed method has the potential to facilitate the presentation of\n                          <jats:italic>R</jats:italic>\n                          <jats:sup>2</jats:sup>\n                          for a wide range of circumstances.\n                        </jats:p>\n                      </jats:list-item>\n                    </jats:list>\n                  </jats:p>",
+  "DOI": "10.1111/j.2041-210x.2012.00261.x",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2012,
+     12,
+     3
+    ]
+   ],
+   "date-time": "2012-12-03T19:56:57Z",
+   "timestamp": 1354564617000
+  },
+  "page": "133-142",
+  "source": "Crossref",
+  "is-referenced-by-count": 9924,
+  "title": [
+   "A general and simple method for obtaining\n                    <i>R</i>\n                    <sup>2</sup>\n                    from generalized linear mixed‐effects models"
+  ],
+  "prefix": "10.1111",
+  "volume": "4",
+  "author": [
+   {
+    "given": "Shinichi",
+    "family": "Nakagawa",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "National Centre for Growth and Development, Department of Zoology University of Otago 340 Great King Street, Dunedin 9054 New Zealand"
+     },
+     {
+      "name": "Department of Behavioral Ecology and Evolutionary Genetics Max Planck Institute for Ornithology Eberhard‐Gwinner‐Straße, 82319 Seewiesen Germany"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Holger",
+    "family": "Schielzeth",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Evolutionary Biology Bielefeld University Morgenbreede 45, 33615, Bielefeld Germany"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "311",
+  "published-online": {
+   "date-parts": [
+    [
+     2012,
+     12,
+     3
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "e_1_2_9_2_1",
+    "first-page": "267",
+    "volume-title": "2nd International Symposium on Information Theory",
+    "author": "Akaike H.",
+    "year": "1973"
+   },
+   {
+    "key": "e_1_2_9_3_1",
+    "unstructured": "Bates D. Maechler M.&Bolker B.(2011)lme4: linear mixed‐effects models. R package version 0.999375‐42.http://CRAN.R-project.org/package=lme4."
+   },
+   {
+    "key": "e_1_2_9_4_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1016/j.tree.2008.10.008"
+   },
+   {
+    "key": "e_1_2_9_5_1",
+    "volume-title": "Hierarchical Linear Models",
+    "author": "Bryk A.S.",
+    "year": "1992"
+   },
+   {
+    "key": "e_1_2_9_6_1",
+    "volume-title": "Model Selection and Multimodel Inference: A Practical Information‐Theoretic Approach",
+    "author": "Burnham K.P.",
+    "year": "2002"
+   },
+   {
+    "key": "e_1_2_9_7_1",
+    "first-page": "209",
+    "article-title": "R‐squared measures for count data regression models with applications to health‐care utilization",
+    "volume": "14",
+    "author": "Cameron A.C.",
+    "year": "1996",
+    "journal-title": "Journal of Business & Economic Statistics"
+   },
+   {
+    "key": "e_1_2_9_8_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1016/S0304-4076(96)01818-0"
+   },
+   {
+    "key": "e_1_2_9_9_1",
+    "volume-title": "Model Selection and Model Averaging",
+    "author": "Claeskens G.",
+    "year": "2009"
+   },
+   {
+    "key": "e_1_2_9_10_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1201/9781584887218"
+   },
+   {
+    "key": "e_1_2_9_11_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1086/661244"
+   },
+   {
+    "key": "e_1_2_9_12_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1002/9781118625590"
+   },
+   {
+    "key": "e_1_2_9_13_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1002/sim.3429"
+   },
+   {
+    "key": "e_1_2_9_14_1",
+    "volume-title": "Data Analysis Using Regression and Multilevel/Hierarchical Models",
+    "author": "Gelman A.",
+    "year": "2007"
+   },
+   {
+    "key": "e_1_2_9_15_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1198/004017005000000517"
+   },
+   {
+    "key": "e_1_2_9_16_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1207/S15328031US0104_02"
+   },
+   {
+    "key": "e_1_2_9_17_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/j.1420-9101.2010.02210.x"
+   },
+   {
+    "key": "e_1_2_9_18_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.18637/jss.v033.i02"
+   },
+   {
+    "key": "e_1_2_9_19_1",
+    "first-page": "231",
+    "volume-title": "Handbook of Advanced Multilevel Analysis",
+    "author": "Hamaker E.L.",
+    "year": "2011"
+   },
+   {
+    "key": "e_1_2_9_20_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1016/j.jspi.2007.11.010"
+   },
+   {
+    "key": "e_1_2_9_21_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.2307/2683704"
+   },
+   {
+    "key": "e_1_2_9_22_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1080/02664760802124422"
+   },
+   {
+    "key": "e_1_2_9_23_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1017/CBO9780511810176"
+   },
+   {
+    "key": "e_1_2_9_24_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.2307/2685605"
+   },
+   {
+    "key": "e_1_2_9_25_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1136/jech.2004.028035"
+   },
+   {
+    "key": "e_1_2_9_26_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1136/jech.2004.023929"
+   },
+   {
+    "key": "e_1_2_9_27_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1093/biomet/78.3.691"
+   },
+   {
+    "key": "e_1_2_9_28_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/j.1469-185X.2007.00027.x"
+   },
+   {
+    "key": "e_1_2_9_29_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/j.1469-185X.2010.00141.x"
+   },
+   {
+    "key": "e_1_2_9_30_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1016/j.csda.2007.06.006"
+   },
+   {
+    "key": "e_1_2_9_31_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1007/978-1-4419-0318-1"
+   },
+   {
+    "key": "e_1_2_9_32_1",
+    "volume-title": "R: A Language and Environment for Statistical Computing",
+    "author": "R Development Core Team",
+    "year": "2012"
+   },
+   {
+    "key": "e_1_2_9_33_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.2307/2112482"
+   },
+   {
+    "key": "e_1_2_9_34_1",
+    "first-page": "219",
+    "volume-title": "Handbook of Advanced Multilevel Analysis",
+    "author": "Roberts J.K.",
+    "year": "2011"
+   },
+   {
+    "key": "e_1_2_9_35_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/j.2041-210X.2010.00012.x"
+   },
+   {
+    "key": "e_1_2_9_36_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1093/beheco/arn145"
+   },
+   {
+    "key": "e_1_2_9_37_1",
+    "article-title": "Nested by design: model fitting and interpretation in a mixed model era",
+    "author": "Schielzeth H.",
+    "year": "2012",
+    "journal-title": "Methods in Ecology and Evolution"
+   },
+   {
+    "key": "e_1_2_9_38_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1214/aos/1176344136"
+   },
+   {
+    "key": "e_1_2_9_39_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1177/0049124194022003004"
+   },
+   {
+    "key": "e_1_2_9_40_1",
+    "volume-title": "Multilevel Analysis: An Introduction to Basic and Advanced Multilevel Modeling",
+    "author": "Snijders T.",
+    "year": "1999"
+   },
+   {
+    "key": "e_1_2_9_41_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1007/978-3-642-04898-2_387"
+   },
+   {
+    "key": "e_1_2_9_42_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1111/1467-9868.00353"
+   },
+   {
+    "key": "e_1_2_9_43_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1198/tast.2009.08210"
+   },
+   {
+    "key": "e_1_2_9_44_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.2307/2532896"
+   },
+   {
+    "key": "e_1_2_9_45_1",
+    "doi-asserted-by": "publisher",
+    "DOI": "10.1002/sim.1572"
+   }
+  ],
+  "container-title": [
+   "Methods in Ecology and Evolution"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.2041-210x.2012.00261.x",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://besjournals.onlinelibrary.wiley.com/doi/pdf/10.1111/j.2041-210x.2012.00261.x",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2023,
+     10,
+     30
+    ]
+   ],
+   "date-time": "2023-10-30T05:15:19Z",
+   "timestamp": 1698642919000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210x.2012.00261.x"
+   }
+  },
+  "subtitle": [],
+  "editor": [
+   {
+    "given": "Robert B.",
+    "family": "O'Hara",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "editor"
+     }
+    ]
+   }
+  ],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2012,
+     12,
+     3
+    ]
+   ]
+  },
+  "references-count": 44,
+  "journal-issue": {
+   "issue": "2",
+   "published-print": {
+    "date-parts": [
+     [
+      2013,
+      2
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "10.1111/j.2041-210x.2012.00261.x"
+  ],
+  "URL": "https://doi.org/10.1111/j.2041-210x.2012.00261.x",
+  "archive": [
+   "Portico"
+  ],
+  "relation": {
+   "has-review": [
+    {
+     "id-type": "doi",
+     "id": "10.3410/f.717986707.793472279",
+     "asserted-by": "object"
+    }
+   ]
+  },
+  "ISSN": [
+   "2041-210X",
+   "2041-210X"
+  ],
+  "issn-type": [
+   {
+    "value": "2041-210X",
+    "type": "print"
+   },
+   {
+    "value": "2041-210X",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2012,
+     12,
+     3
+    ]
+   ]
+  }
+ }
+}

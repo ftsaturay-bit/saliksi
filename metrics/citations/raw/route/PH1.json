@@ -1,0 +1,59 @@
+{
+ "id": "PH1",
+ "request": {
+  "doi": "10.56899/151.05.32"
+ },
+ "status": 200,
+ "ms": 979,
+ "response": {
+  "source": {
+   "title": "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines",
+   "authors": [
+    {
+     "firstName": "John Paul",
+     "lastName": "Banzon"
+    },
+    {
+     "firstName": "Benito Anthony",
+     "lastName": "Pingoy"
+    },
+    {
+     "firstName": "Virgilio",
+     "lastName": "de la Rosa"
+    },
+    {
+     "firstName": "Maria Catherine",
+     "lastName": "Otero"
+    },
+    {
+     "firstName": "Treaseur",
+     "lastName": "Susulan"
+    },
+    {
+     "firstName": "Marian Dara",
+     "lastName": "Tagoon"
+    },
+    {
+     "firstName": "Elsa May",
+     "lastName": "Delima-Baron"
+    },
+    {
+     "firstName": "Jayson",
+     "lastName": "Ibanez"
+    }
+   ],
+   "year": "2022",
+   "journal": "Philippine Journal of Science",
+   "volume": "151",
+   "issue": "5",
+   "doi": "10.56899/151.05.32",
+   "url": "https://doi.org/10.56899/151.05.32",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Banzon, J. P., Pingoy, B. A., de la Rosa, V., Otero, M. C., Susulan, T., Tagoon, M. D., Delima-Baron, E. M., & Ibanez, J. (2022). Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines. Philippine Journal of Science, 151(5). https://doi.org/10.56899/151.05.32",
+  "mla": "Banzon, John Paul, et al. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” Philippine Journal of Science, vol. 151, no. 5, 2022, https://doi.org/10.56899/151.05.32.",
+  "chicago": "Banzon, John Paul, Benito Anthony Pingoy, Virgilio de la Rosa, Maria Catherine Otero, Treaseur Susulan, Marian Dara Tagoon, Elsa May Delima-Baron, and Jayson Ibanez. “Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines.” Philippine Journal of Science 151, no. 5 (2022). https://doi.org/10.56899/151.05.32."
+ }
+}

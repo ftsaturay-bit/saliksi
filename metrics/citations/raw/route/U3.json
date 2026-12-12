@@ -1,0 +1,27 @@
+{
+ "id": "U3",
+ "request": {
+  "url": "https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3"
+ },
+ "status": 200,
+ "ms": 1486,
+ "response": {
+  "source": {
+   "title": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+   "authors": [
+    {
+     "firstName": "Divina M.",
+     "lastName": "Edralin"
+    }
+   ],
+   "journal": "Animo Repository",
+   "url": "https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3",
+   "kind": "webpage"
+  },
+  "origin": "page",
+  "note": "",
+  "apa": "Edralin, D. M. (n.d.). Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines. Animo Repository. https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3",
+  "mla": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” Animo Repository, animorepository.dlsu.edu.ph/ber/vol26/iss1/3.",
+  "chicago": "Edralin, Divina M. “Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines.” Animo Repository. n.d. https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3."
+ }
+}

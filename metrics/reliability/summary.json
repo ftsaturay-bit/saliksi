@@ -1,0 +1,31 @@
+{
+  "totalCases": 140,
+  "graceful": 57,
+  "gracefulPct": "40.7%",
+  "graceful4xx": 27,
+  "graceful2xx": 30,
+  "expectReject": 94,
+  "expectRejectGot4xxClear": 27,
+  "status5xx": 79,
+  "status5xxEmptyBody": 27,
+  "status5xxOversizedLLM": 13,
+  "status5xxOversizedLLMConfirmedByMessage": 2,
+  "status5xxExcludingOversized": 66,
+  "hangs": 0,
+  "silentAccept2xx": 4,
+  "leaks": 8,
+  "leakCases": [
+    "/api/bibliography | empty body | {\"error\":\"Unexpected end of JSON input\"}",
+    "/api/bibliography | invalid JSON | {\"error\":\"Expected property name or '}' in JSON at position 1 (line 1 column 2)\"}",
+    "/api/bibliography | {} (no sources) | {\"error\":\"Cannot read properties of undefined (reading 'map')\"}",
+    "/api/bibliography | sources: string | {\"error\":\"sources.map is not a function\"}",
+    "/api/bibliography | sources: [null] | {\"error\":\"Cannot read properties of null (reading 'authors')\"}",
+    "/api/bibliography | title 50k chars | {\"error\":\"AI analysis unavailable. Last error: Request too large for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_",
+    "/api/pdf-info | file field is a string | {\"error\":\"Failed to extract PDF info\",\"details\":\"file.arrayBuffer is not a function\"}",
+    "/api/synthesis | abstracts 2x25k chars | {\"error\":\"AI analysis unavailable. Last error: Request too large for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_"
+  ],
+  "maxMs": 2663,
+  "medianMs": 99,
+  "gracefulPctExcludingOversized": "44.9%",
+  "expectRejectPct": "28.7%"
+}

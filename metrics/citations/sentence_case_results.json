@@ -1,0 +1,162 @@
+[
+ {
+  "id": "PH1",
+  "original": "Diversity of Bird Species in Urban Green Spaces of Davao City, Mindanao, Philippines",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Diversity of bird species in urban green spaces of davao city, mindanao, philippines",
+  "convertOk": false
+ },
+ {
+  "id": "PH2",
+  "original": "Sumpong: Spirit Beliefs, Murder, and Religious Change among Eighteenth-Century Aeta and Ilongot in Eastern Central Luzon",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Sumpong: Spirit beliefs, murder, and religious change among eighteenth-century aeta and ilongot in eastern central luzon",
+  "convertOk": false
+ },
+ {
+  "id": "PH3",
+  "original": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Good work through decent work: Practices of sixteen unionized firms in the philippines",
+  "convertOk": false
+ },
+ {
+  "id": "PH4",
+  "original": "Engaging the Family in Recovery: Outcomes of a Community-Based Family Intervention",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Engaging the family in recovery: Outcomes of a community-based family intervention",
+  "convertOk": true
+ },
+ {
+  "id": "PH5",
+  "original": "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Identity and population density of thrips hawaiiensis (insecta: Thysanoptera) in conventional “magallanes” pummelo orchard in carmen, davao del norte, philippines",
+  "convertOk": false
+ },
+ {
+  "id": "PH6",
+  "original": "The Place of Literary Criticism in the Marxist-Leninist-Maoist Praxis of the Philippine National Democratic Movement",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "The place of literary criticism in the Marxist-Leninist-Maoist praxis of the philippine national democratic movement",
+  "convertOk": false
+ },
+ {
+  "id": "J1",
+  "original": "Deep learning",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Deep learning",
+  "convertOk": true
+ },
+ {
+  "id": "J2",
+  "original": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+  "convertOk": true
+ },
+ {
+  "id": "J3",
+  "original": "Why Most Published Research Findings Are False",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Why most published research findings are false",
+  "convertOk": true
+ },
+ {
+  "id": "J4",
+  "original": "Reflecting on reflexive thematic analysis",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Reflecting on reflexive thematic analysis",
+  "convertOk": true
+ },
+ {
+  "id": "M1",
+  "original": "Clinical features of patients infected with 2019 novel coronavirus in Wuhan, China",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Clinical features of patients infected with 2019 novel coronavirus in wuhan, china",
+  "convertOk": false
+ },
+ {
+  "id": "M2",
+  "original": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine",
+  "convertOk": true
+ },
+ {
+  "id": "M3",
+  "original": "Highly accurate protein structure prediction with AlphaFold",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Highly accurate protein structure prediction with alphafold",
+  "convertOk": false
+ },
+ {
+  "id": "C1",
+  "original": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "U-net: Convolutional networks for biomedical image segmentation",
+  "convertOk": false
+ },
+ {
+  "id": "C2",
+  "original": "Thematic analysis.",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Thematic analysis",
+  "convertOk": true
+ },
+ {
+  "id": "P1",
+  "original": "Deep Residual Learning for Image Recognition",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "Deep residual learning for image recognition",
+  "convertOk": true
+ },
+ {
+  "id": "P2",
+  "original": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "alreadyOk": false,
+  "hintShown": true,
+  "converted": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+  "convertOk": true
+ },
+ {
+  "id": "P3",
+  "original": "XGBoost",
+  "alreadyOk": false,
+  "hintShown": false,
+  "converted": "XGBoost",
+  "convertOk": false
+ },
+ {
+  "id": "O1",
+  "original": "A general and simple method for obtaining\n                    R\n                    2\n                    from generalized linear mixed‐effects models",
+  "alreadyOk": false,
+  "hintShown": false,
+  "converted": "A general and simple method for obtaining r 2 from generalized linear mixed-effects models",
+  "convertOk": false
+ },
+ {
+  "id": "O2",
+  "original": "Indexing by latent semantic analysis",
+  "alreadyOk": true,
+  "hintShown": false,
+  "converted": "Indexing by latent semantic analysis",
+  "convertOk": true
+ }
+]

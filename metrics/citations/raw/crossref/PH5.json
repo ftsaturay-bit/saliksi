@@ -1,0 +1,216 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2024,
+     12,
+     3
+    ]
+   ],
+   "date-time": "2024-12-03T02:10:10Z",
+   "timestamp": 1733191810906,
+   "version": "3.30.0"
+  },
+  "reference-count": 0,
+  "publisher": "College of Agriculture and Food Science, University of the Philippines Los Banos",
+  "issue": "3",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Philipp Agric Scientist"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     1
+    ]
+   ]
+  },
+  "abstract": "<jats:p>A conventional “Magallanes” Pummelo orchard in Brgy. Minda, Carmen, Davao del Norte, Philippines was selected to assess thrips species composition, population density, and associated natural enemies. The insecticide treated pummelo orchard was situated adjacent to vast Cavendish banana plantations. Thrips were collected weekly from September 2017 to July 2018 from five different randomly selected flowering pummelo trees by destructive sampling and yellow sticky trap methods. Thrips were sorted and examined under the microscope. Findings of the study showed that Thrips hawaiiensis (Morgan), (Thripidae: Thripinae) was the only species of thrips infesting “Magallanes” pummelo. This constitutes the first report in this host variety. Thrips hawaiiensis population fluctuated within the six phenological stages of pummelo fruiting cycle but was significantly high at the peak of flowering stage. Population started to decline at petal fall and fruit development stages although the pummelos still produced small numbers of new terminal shoots. These shoots provided stable food source for remaining thrips larvae. Population was significantly low when the fruits are at harvestable stage (p &lt; 0.01). Among the weather variables monitored temperature had very low coefficient value (r = 0.09) with a positive relationship to thrips population; however, together with rainfall and relative humidity, statistical significance value did not significantly (p &gt; 0.05) influence thrips population. Furthermore, absence of parasitoids during the whole duration of the study may have been affected by the conventional pest management continuously being practiced by plantation owners of using broad spectrum insecticides that may have affected the non-target species in the area.</jats:p>",
+  "DOI": "10.62550/hj22098019",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2024,
+     12,
+     3
+    ]
+   ],
+   "date-time": "2024-12-03T01:54:25Z",
+   "timestamp": 1733190865000
+  },
+  "page": "238-247",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "title": [
+   "Identity and Population Density of Thrips hawaiiensis (Insecta: Thysanoptera) in Conventional “Magallanes” Pummelo Orchard in Carmen, Davao del Norte, Philippines"
+  ],
+  "prefix": "10.62550",
+  "volume": "104",
+  "author": [
+   {
+    "name": "Entomology and Nematology Research and Development Department, Research Information and Compliance Division-Tagum Agricultural Development Company, Inc. Panabo City, Davao del Norte, 8105 Philippines",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Roderick",
+    "family": "Granada",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Flor",
+    "family": "Ceballo",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "name": "Institute of Weed Science, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Pio",
+    "family": "Javier",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "name": "Institute of Weed Science, Entomology, and Plant Pathology, College of Agriculture and Food Science, University of the Philippines Los Baños, College, Laguna 4031 Philippines",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "member": "48719",
+  "published-online": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     1
+    ]
+   ]
+  },
+  "container-title": [
+   "The Philippine Agricultural Scientist"
+  ],
+  "original-title": [],
+  "deposited": {
+   "date-parts": [
+    [
+     2024,
+     12,
+     3
+    ]
+   ],
+   "date-time": "2024-12-03T01:54:26Z",
+   "timestamp": 1733190866000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://pas.uplb.edu.ph/journal-issues/identity-and-population-density-of-thrips-hawaiiensis-insecta-thysanoptera-in-conventional-magallanes-pummelo-orchard-in-carmen-davao-del-norte-philippines/"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     1
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "3",
+   "published-online": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      1
+     ]
+    ]
+   },
+   "published-print": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      1
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.62550/hj22098019",
+  "relation": {},
+  "ISSN": [
+   "0031-7454"
+  ],
+  "issn-type": [
+   {
+    "value": "0031-7454",
+    "type": "print"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     1
+    ]
+   ]
+  }
+ }
+}

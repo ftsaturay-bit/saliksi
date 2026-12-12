@@ -1,0 +1,22 @@
+{
+ "id": "X5",
+ "request": {
+  "url": "https://www.gmanetwork.com/news/"
+ },
+ "status": 200,
+ "ms": 133,
+ "response": {
+  "source": {
+   "title": "Latest Philippine News Today | GMA News Online",
+   "authors": [],
+   "journal": "GMA News Online",
+   "url": "https://www.gmanetwork.com/news/",
+   "kind": "webpage"
+  },
+  "origin": "page",
+  "note": "",
+  "apa": "Latest Philippine News Today | GMA News Online. (n.d.). GMA News Online. https://www.gmanetwork.com/news/",
+  "mla": "“Latest Philippine News Today | GMA News Online.” GMA News Online, www.gmanetwork.com/news/.",
+  "chicago": "“Latest Philippine News Today | GMA News Online.” GMA News Online. n.d. https://www.gmanetwork.com/news/."
+ }
+}

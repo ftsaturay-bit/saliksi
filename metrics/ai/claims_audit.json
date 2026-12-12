@@ -1,0 +1,33 @@
+{
+  "_method": "Manual judgement (by the measuring agent, reading the input abstracts that were sent to the route) of every sentence in /api/synthesis and every gap + topSuggestion in /api/gaps. Codes: S = supported by the cited article(s)' abstract; P = partly supported (over-generalised, e.g. 'all five studies...' when some cited articles do not say it, or not verifiable from the abstract given); U = unsupported / attributed to an article that does not say it; UNCITED = synthesis sentence with no [n] or 'Article n' reference. Absence claims ('paper X does not do Y') are marked S when consistent with the abstract (full texts were not read). Raw text: dump with `node dump_claims.mjs <1-5>`.",
+  "Q1 dengue vector control Philippines": {
+    "synthesis": { "S1": "P - 'all papers emphasize vector control and surveillance' cites [1-5]; [3] (research-trends review) and [5] (economic cost) do not", "S2": "U - says COVID-19 impacted dengue incidence citing [4,5]; [5] is a 2014 paper and cannot mention COVID", "S3": "S", "S4": "S (2% modelling studies is in [3])", "S5": "S", "S6": "S", "S7": "S", "S8": "UNCITED", "S9": "UNCITED", "S10": "UNCITED" },
+    "gaps": { "G1": "S", "G2": "S", "G3": "S", "G4": "S", "G5": "S", "G-top": "S" },
+    "layman": "S"
+  },
+  "Q2 mangrove carbon sequestration": {
+    "synthesis": { "S1": "P - 'all five' stress conservation/restoration; [2] is a deep-time geology paper", "S2": "S", "S3": "S (4,031.04 Mg/ha and 628.10 t C/ha both verbatim from [1],[4])", "S4": "S", "S5": "S (cites 'Article 5', 'Articles 1 and 4' in words)", "S6": "S", "S7": "S", "S8": "S", "S9": "S" },
+    "gaps": { "G1": "S", "G2": "S", "G3": "S", "G4": "S", "G5": "S", "G6": "S", "G-top": "S" },
+    "layman": "S ('about 4,000 tons per hectare' = 4,031 Mg/ha from the abstract; note the source figure itself is implausibly high and the AI repeats it uncritically)"
+  },
+  "Q3 online learning Filipino students pandemic": {
+    "synthesis": { "S1": "P - 'all five ... emphasis on technology, mental health, coping' cites [1-5]; [3] is an SEM study of intentions", "S2": "S", "S3": "S (Barrot et al. 2021 vs Giray et al. 2022 - names, years and findings correct)", "S4": "S (Illescas et al. 2023, Lim et al. 2022 correct)", "S5": "UNCITED", "S6": "UNCITED", "S7": "UNCITED", "S8": "UNCITED", "S9": "UNCITED", "S10": "UNCITED" },
+    "gaps": { "G1": "S", "G2": "S", "G3": "S", "G4": "P - says the protocol 'proposes cross-sectional analysis'; not stated in the abstract", "G5": "S", "G6": "S", "G-top": "S" },
+    "layman": "S"
+  },
+  "Q4 microplastics in fish (only 3 articles had abstracts)": {
+    "synthesis": { "S1": "P - 'all three' say ingestion via GI tract; [1] does not", "S2": "S", "S3": "S", "S4": "S", "S5": "UNCITED", "S6": "UNCITED", "S7": "UNCITED", "S8": "UNCITED", "S9": "UNCITED", "S10": "UNCITED" },
+    "gaps": { "G1": "S", "G2": "U - 'Both Article 1 and Article 2 note microplastics are mainly found in GI tracts'; Article 1's abstract says nothing about GI tract", "G3": "S (polyethylene, rayon correct)", "G4": "S", "G5": "S", "G6": "S (55% correct)", "G-top": "S" },
+    "layman": "S"
+  },
+  "Q5 typhoon disaster preparedness community": {
+    "synthesis": { "S1": "P - 'all five studies' show preparedness enhances evacuation outcomes; [2] (humor) and [3] (awareness survey) do not measure outcomes", "S2": "S", "S3": "S (treats [4] and [5] as two Japanese case studies; they are the same study in English and Japanese - input duplication from /api/research)", "S4": "S (r=0.449 moderate correlation, 2020 Zambales, Batangas positive ratings all correct)", "S5": "UNCITED", "S6": "UNCITED", "S7": "UNCITED", "S8": "UNCITED", "S9": "UNCITED" },
+    "gaps": { "G1": "S", "G2": "S", "G3": "S", "G4": "S", "G5": "S", "G6": "P - 'Article 2 suggests incorporating humor'; abstract is truncated, cannot verify", "G-top": "S" },
+    "layman": "S"
+  },
+  "totals": {
+    "synthesis_cited_claims": 28, "synthesis_S": 22, "synthesis_P": 5, "synthesis_U": 1, "synthesis_uncited_sentences": 20, "synthesis_total_sentences": 48,
+    "gaps_claims": 34, "gaps_S": 31, "gaps_P": 2, "gaps_U": 1,
+    "layman_summaries": 5, "layman_S": 5
+  }
+}

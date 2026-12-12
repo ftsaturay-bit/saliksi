@@ -1,0 +1,36 @@
+{
+ "id": "J2",
+ "request": {
+  "doi": "10.1037/0003-066X.55.1.68"
+ },
+ "status": 200,
+ "ms": 279,
+ "response": {
+  "source": {
+   "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.",
+   "authors": [
+    {
+     "firstName": "Richard M.",
+     "lastName": "Ryan"
+    },
+    {
+     "firstName": "Edward L.",
+     "lastName": "Deci"
+    }
+   ],
+   "year": "2000",
+   "journal": "American Psychologist",
+   "volume": "55",
+   "issue": "1",
+   "pages": "68-78",
+   "doi": "10.1037/0003-066X.55.1.68",
+   "url": "https://doi.org/10.1037/0003-066X.55.1.68",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78. https://doi.org/10.1037/0003-066X.55.1.68",
+  "mla": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” American Psychologist, vol. 55, no. 1, 2000, pp. 68-78, https://doi.org/10.1037/0003-066X.55.1.68.",
+  "chicago": "Ryan, Richard M., and Edward L. Deci. “Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being.” American Psychologist 55, no. 1 (2000): 68–78. https://doi.org/10.1037/0003-066X.55.1.68."
+ }
+}

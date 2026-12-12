@@ -1,0 +1,261 @@
+{
+ "urls": [
+  {
+   "id": "U1",
+   "url": "https://www.nature.com/articles/nature14539",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "extracted": {
+    "title": "Client Challenge",
+    "authors": 0,
+    "kind": "webpage"
+   },
+   "fields": {
+    "title": false,
+    "authors": false,
+    "year": false,
+    "container": false,
+    "volume": false,
+    "issue": false,
+    "pages": false,
+    "doi": false
+   },
+   "fieldsOk": "0/8",
+   "apa": "Client Challenge. (n.d.). https://www.nature.com/articles/nature14539"
+  },
+  {
+   "id": "U2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31986264/",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "extracted": {
+    "title": "pubmed.ncbi.nlm.nih.gov",
+    "authors": 0,
+    "kind": "webpage"
+   },
+   "fields": {
+    "title": false,
+    "authors": false,
+    "year": false,
+    "container": false,
+    "volume": false,
+    "issue": false,
+    "pages": false,
+    "doi": false
+   },
+   "fieldsOk": "0/8",
+   "apa": "pubmed.ncbi.nlm.nih.gov. (n.d.). https://pubmed.ncbi.nlm.nih.gov/31986264/"
+  },
+  {
+   "id": "U3",
+   "url": "https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "extracted": {
+    "title": "Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines",
+    "authors": 1,
+    "journal": "Animo Repository",
+    "kind": "webpage"
+   },
+   "fields": {
+    "title": true,
+    "authors": true,
+    "year": false,
+    "container": false,
+    "volume": false,
+    "issue": false,
+    "doi": false
+   },
+   "fieldsOk": "2/7",
+   "apa": "Edralin, D. M. (n.d.). Good Work Through Decent Work: Practices of Sixteen Unionized Firms in the Philippines. Animo Repository. https://animorepository.dlsu.edu.ph/ber/vol26/iss1/3"
+  },
+  {
+   "id": "U4",
+   "url": "https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "none",
+   "note": "This page doesn't publish citation details. Fill them in from the page itself.",
+   "extracted": {
+    "title": "",
+    "authors": 0,
+    "kind": "webpage"
+   },
+   "fields": {
+    "title": false,
+    "authors": false,
+    "year": false,
+    "container": false,
+    "volume": false,
+    "issue": false,
+    "doi": false
+   },
+   "fieldsOk": "0/7",
+   "apa": ". (n.d.). https://philjournalsci.dost.gov.ph/115-vol-151-no-5-october-2022/1713-diversity-of-bird-species-in-urban-green-spaces-of-davao-city-mindanao-philippines"
+  },
+  {
+   "id": "U5",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "extracted": {
+    "title": "Attention Is All You Need",
+    "authors": 8,
+    "year": "2017",
+    "journal": "arXiv.org",
+    "kind": "article"
+   },
+   "fields": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "container": false,
+    "doi": false
+   },
+   "fieldsOk": "3/5",
+   "apa": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. arXiv.org. https://arxiv.org/abs/1706.03762"
+  },
+  {
+   "id": "U6",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/2159676X.2019.1628806",
+   "sentAs": "doi",
+   "status": 200,
+   "origin": "crossref",
+   "note": "",
+   "extracted": {
+    "title": "Reflecting on reflexive thematic analysis",
+    "authors": 2,
+    "year": "2019",
+    "journal": "Qualitative Research in Sport, Exercise and Health",
+    "volume": "11",
+    "issue": "4",
+    "pages": "589-597",
+    "doi": "10.1080/2159676X.2019.1628806",
+    "kind": "article"
+   },
+   "fields": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "fieldsOk": "8/8",
+   "apa": "Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806"
+  },
+  {
+   "id": "U6-asurl",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/2159676X.2019.1628806",
+   "sentAs": "url",
+   "status": 200,
+   "origin": "crossref",
+   "note": "",
+   "extracted": {
+    "title": "Reflecting on reflexive thematic analysis",
+    "authors": 2,
+    "year": "2019",
+    "journal": "Qualitative Research in Sport, Exercise and Health",
+    "volume": "11",
+    "issue": "4",
+    "pages": "589-597",
+    "doi": "10.1080/2159676X.2019.1628806",
+    "kind": "article"
+   },
+   "fields": {
+    "title": true,
+    "authors": true,
+    "year": true,
+    "container": true,
+    "volume": true,
+    "issue": true,
+    "pages": true,
+    "doi": true
+   },
+   "fieldsOk": "8/8",
+   "apa": "Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806"
+  }
+ ],
+ "invalid": [
+  {
+   "id": "X1",
+   "label": "garbage DOI",
+   "request": {
+    "doi": "10.99999/this-doi-does-not-exist.2024.xyz"
+   },
+   "status": 200,
+   "origin": "none",
+   "note": "No database had details for this DOI. Check that it's typed correctly, or fill in the details yourself.",
+   "error": null,
+   "apa": ". (n.d.). https://doi.org/10.99999/this-doi-does-not-exist.2024.xyz"
+  },
+  {
+   "id": "X2",
+   "label": "empty input",
+   "request": {},
+   "status": 400,
+   "origin": null,
+   "note": null,
+   "error": "Enter a link or DOI, choose a file, or pick an article from your Library.",
+   "apa": null
+  },
+  {
+   "id": "X3",
+   "label": "empty strings",
+   "request": {
+    "url": "",
+    "doi": "",
+    "text": ""
+   },
+   "status": 400,
+   "origin": null,
+   "note": null,
+   "error": "Enter a link or DOI, choose a file, or pick an article from your Library.",
+   "apa": null
+  },
+  {
+   "id": "X4",
+   "label": "non-academic URL",
+   "request": {
+    "url": "https://www.example.com/"
+   },
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "error": null,
+   "apa": "Example Domain. (n.d.). https://www.example.com/"
+  },
+  {
+   "id": "X5",
+   "label": "non-academic URL (news/home page)",
+   "request": {
+    "url": "https://www.gmanetwork.com/news/"
+   },
+   "status": 200,
+   "origin": "page",
+   "note": "",
+   "error": null,
+   "apa": "Latest Philippine News Today | GMA News Online. (n.d.). GMA News Online. https://www.gmanetwork.com/news/"
+  },
+  {
+   "id": "X6",
+   "label": "malformed JSON body",
+   "request": "{not json",
+   "status": 400,
+   "origin": null,
+   "note": null,
+   "error": "The request couldn't be read.",
+   "apa": null
+  }
+ ]
+}

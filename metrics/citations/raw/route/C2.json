@@ -1,0 +1,34 @@
+{
+ "id": "C2",
+ "request": {
+  "doi": "10.1037/13620-004"
+ },
+ "status": 200,
+ "ms": 266,
+ "response": {
+  "source": {
+   "title": "Thematic analysis.",
+   "authors": [
+    {
+     "firstName": "Virginia",
+     "lastName": "Braun"
+    },
+    {
+     "firstName": "Victoria",
+     "lastName": "Clarke"
+    }
+   ],
+   "year": "2012",
+   "journal": "APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological.",
+   "pages": "57-71",
+   "doi": "10.1037/13620-004",
+   "url": "https://doi.org/10.1037/13620-004",
+   "kind": "article"
+  },
+  "origin": "crossref",
+  "note": "",
+  "apa": "Braun, V., & Clarke, V. (2012). Thematic analysis. APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological., 57–71. https://doi.org/10.1037/13620-004",
+  "mla": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological., 2012, pp. 57-71, https://doi.org/10.1037/13620-004.",
+  "chicago": "Braun, Virginia, and Victoria Clarke. “Thematic analysis.” APA handbook of research methods in psychology, Vol 2: Research designs: Quantitative, qualitative, neuropsychological, and biological. (2012): 57–71. https://doi.org/10.1037/13620-004."
+ }
+}

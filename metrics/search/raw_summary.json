@@ -1,0 +1,361 @@
+{
+  "ranAt": "2026-12-12T00:31:35.683Z",
+  "warmup": {
+    "secs": 4.271,
+    "status": 200
+  },
+  "runs": [
+    {
+      "query": "flood risk Metro Manila",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 2.369,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_00_flood-risk-Metro-Manila.json"
+    },
+    {
+      "query": "K-12 senior high school outcomes Philippines",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.626,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_01_K-12-senior-high-school-outcomes-Philippines.json"
+    },
+    {
+      "query": "Filipino nurses migration",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.731,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_02_Filipino-nurses-migration.json"
+    },
+    {
+      "query": "typhoon Haiyan recovery Leyte",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 2.98,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_03_typhoon-Haiyan-recovery-Leyte.json"
+    },
+    {
+      "query": "mother tongue-based multilingual education Philippines",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 4.136,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_04_mother-tongue-based-multilingual-education-Philipp.json"
+    },
+    {
+      "query": "dengue outbreak Philippines",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 4.567,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_05_dengue-outbreak-Philippines.json"
+    },
+    {
+      "query": "coral reef degradation Philippines",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.751,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_06_coral-reef-degradation-Philippines.json"
+    },
+    {
+      "query": "Overseas Filipino Workers remittances household",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.588,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_07_Overseas-Filipino-Workers-remittances-household.json"
+    },
+    {
+      "query": "jeepney modernization program",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.872,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_08_jeepney-modernization-program.json"
+    },
+    {
+      "query": "rice production climate change Philippines",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 4.461,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_09_rice-production-climate-change-Philippines.json"
+    },
+    {
+      "query": "mental health of Filipino college students",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.129,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_10_mental-health-of-Filipino-college-students.json"
+    },
+    {
+      "query": "Taal volcano eruption impact",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.124,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "all_11_Taal-volcano-eruption-impact.json"
+    },
+    {
+      "query": "microplastics freshwater",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.18,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_12_microplastics-freshwater.json"
+    },
+    {
+      "query": "social media use and adolescent depression",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.619,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_13_social-media-use-and-adolescent-depression.json"
+    },
+    {
+      "query": "machine learning crop yield prediction",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.382,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_14_machine-learning-crop-yield-prediction.json"
+    },
+    {
+      "query": "effects of sleep deprivation on academic performance",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.146,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_15_effects-of-sleep-deprivation-on-academic-performan.json"
+    },
+    {
+      "query": "renewable energy adoption developing countries",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 4.083,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_16_renewable-energy-adoption-developing-countries.json"
+    },
+    {
+      "query": "antibiotic resistance in hospitals",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.65,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_17_antibiotic-resistance-in-hospitals.json"
+    },
+    {
+      "query": "online learning during COVID-19 pandemic",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 3.829,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_18_online-learning-during-COVID-19-pandemic.json"
+    },
+    {
+      "query": "urban heat island mitigation",
+      "localSourcesOnly": false,
+      "status": 200,
+      "secs": 2.983,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "general",
+      "file": "all_19_urban-heat-island-mitigation.json"
+    },
+    {
+      "query": "flood risk Metro Manila",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.611,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_20_flood-risk-Metro-Manila.json"
+    },
+    {
+      "query": "K-12 senior high school outcomes Philippines",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.558,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_21_K-12-senior-high-school-outcomes-Philippines.json"
+    },
+    {
+      "query": "Filipino nurses migration",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 4.057,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_22_Filipino-nurses-migration.json"
+    },
+    {
+      "query": "typhoon Haiyan recovery Leyte",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.011,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_23_typhoon-Haiyan-recovery-Leyte.json"
+    },
+    {
+      "query": "mother tongue-based multilingual education Philippines",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 4.684,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_24_mother-tongue-based-multilingual-education-Philipp.json"
+    },
+    {
+      "query": "dengue outbreak Philippines",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.412,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_25_dengue-outbreak-Philippines.json"
+    },
+    {
+      "query": "coral reef degradation Philippines",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 2.93,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_26_coral-reef-degradation-Philippines.json"
+    },
+    {
+      "query": "Overseas Filipino Workers remittances household",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.029,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_27_Overseas-Filipino-Workers-remittances-household.json"
+    },
+    {
+      "query": "jeepney modernization program",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.278,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_28_jeepney-modernization-program.json"
+    },
+    {
+      "query": "rice production climate change Philippines",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.465,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_29_rice-production-climate-change-Philippines.json"
+    },
+    {
+      "query": "mental health of Filipino college students",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 3.454,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_30_mental-health-of-Filipino-college-students.json"
+    },
+    {
+      "query": "Taal volcano eruption impact",
+      "localSourcesOnly": true,
+      "status": 200,
+      "secs": 4.17,
+      "ok": true,
+      "err": null,
+      "n": 10,
+      "group": "ph",
+      "file": "local_31_Taal-volcano-eruption-impact.json"
+    }
+  ]
+}
